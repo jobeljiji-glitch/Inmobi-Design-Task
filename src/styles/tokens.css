@@ -99,3 +99,10 @@
   --lock-cricket-bg: linear-gradient(160deg, #1F3B2C 0%, #12241A 60%, #0B1610 100%);         /* dark tonal green */
   --lock-dot: rgba(255, 255, 255, 0.5);
 }
+
+/* Added in src only (see docs/decisions.md): A1 look hub, step 04. The hero reuses the lock clock scrim under its
+   app bar; the shimmer is the 1.2 s "regenerating" sweep after "Doesn't look like me?". */
+:root {
+  --hero-shimmer: linear-gradient(100deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.38) 50%, rgba(255,255,255,0) 70%);
+  --hero-aspect: 0.5581;                                            /* renders are 1536 × 2752 */
+}

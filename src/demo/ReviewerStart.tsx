@@ -1,9 +1,21 @@
 import { Link } from 'react-router-dom'
-import { Icon } from '../ds'
+import { Button, Icon, Switch } from '../ds'
+import type { EdgeFlags } from '../logic/types'
+import { dispatch, useProto } from '../store/useProto'
 import { pageScreens, phoneScreens } from './screens'
 
-/** R0: reviewer start, outside the phone frame. Edge toggles and reset arrive with the store. */
+/** Reviewer-only labels (outside the phone, not product copy). */
+const edgeLabels: Record<keyof EdgeFlags, { label: string; sub: string }> = {
+  priceChanged: { label: 'Price changed', sub: 'Checkout: ₹1,699 → ₹1,759' },
+  soldOut: { label: 'Sold out in L', sub: 'Checkout swaps to the closest match' },
+  cutOffPassed: { label: 'Delivery cut-off passed', sub: 'Nothing arrives before Friday' },
+  familyTryAnother: { label: 'Family says try another', sub: 'Simulated votes come back "Try another"' },
+  ownedWorks: { label: 'Something he owns works', sub: 'Look hub: "No need to buy" banner' },
+}
+
+/** R0: reviewer start, outside the phone frame: start, jump list, edge states, reset. */
 export function ReviewerStart() {
+  const edges = useProto((s) => s.edges)
   return (
     <div className="min-h-full bg-surface px-4 py-8 text-on-surface">
       <div className="mx-auto max-w-[560px]">
@@ -17,6 +29,23 @@ export function ReviewerStart() {
           <Icon name="play_arrow" size="m" />
           Start prototype
         </Link>
+
+        <h2 className="type-title-m mt-8">Edge states</h2>
+        <div className="mt-2 flex flex-col rounded-m bg-surface-container-low px-4">
+          {(Object.keys(edgeLabels) as (keyof EdgeFlags)[]).map((k) => (
+            <Switch
+              key={k}
+              label={edgeLabels[k].label}
+              sub={edgeLabels[k].sub}
+              checked={edges[k] ?? false}
+              onChange={(value) => dispatch({ type: 'setEdge', edge: k, value })}
+            />
+          ))}
+        </div>
+        <Button variant="outlined" icon="restart_alt" className="mt-3" onClick={() => dispatch({ type: 'reset' })}>
+          Reset prototype
+        </Button>
+
         <h2 className="type-title-m mt-8">Jump to a screen</h2>
         <ul className="mt-2 flex flex-col gap-2">
           {[...phoneScreens, ...pageScreens].map((s) => (

@@ -66,7 +66,8 @@
     overflow: hidden;
     border-radius: calc(var(--frame-radius) - var(--bezel-w));
   }
-  .phone-safe { position: absolute; inset: 0; }
+  /* Size container so screens can size against the screen itself (A1 hero = 62cqh, like the unlock clip). */
+  .phone-safe { position: absolute; inset: 0; container-type: size; }
   @media (max-width: 499.98px) {
     .phone-stage { padding: 0; display: block; }
     .phone-bezel { padding: 0; border-radius: 0; box-shadow: none; }
@@ -91,4 +92,24 @@
   .lock-clock-band { height: calc(var(--status-h) + 2rem + 1.5rem + 5.5rem); }
   /* 03 full-bleed: anchored bottom so his feet and the card area stay put. */
   .lock-hero { object-position: 50% 100%; }
+}
+
+/* A1 look hub (src/screens/app/look) */
+@layer components {
+  /* The top 62 % of the screen, exactly where the unlock clip stops. */
+  .hero-frame { height: 62cqh; }
+  /* The render laid out the way the lock screen lays it out (cover, anchored bottom, full screen height), so the crop
+     is pixel-identical; tags are then placed in the render's own % coordinates. */
+  .hero-canvas {
+    --w: max(100cqw, calc(100cqh * var(--hero-aspect)));
+    position: absolute;
+    left: 50%;
+    width: var(--w);
+    height: calc(var(--w) / var(--hero-aspect));
+    top: calc(100cqh - var(--w) / var(--hero-aspect));
+    transform: translateX(-50%);
+  }
+  .hero-recrop { transform: scale(1.08); transform-origin: 50% 30%; }
+  .hero-bar-band { height: calc(var(--status-h) + var(--app-bar-h) + 1.25rem); }
+  .hero-shimmer { background: var(--hero-shimmer); background-size: 250% 100%; }
 }

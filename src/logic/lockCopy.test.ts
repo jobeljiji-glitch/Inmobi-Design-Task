@@ -38,6 +38,15 @@ describe('lock-screen copy', () => {
     expect(copy.lockExtra.ambient).toBe('Look ready for the wedding')
   })
 
+  it('A1 price helpers reproduce §8 verbatim for j1, and swap labels match look.json prices', () => {
+    const [j1, ...rest] = look.products
+    expect(copy.a1Extra.tagNew(j1.price)).toBe(copy.a1.tag.new)
+    expect(copy.a1Extra.rowWorth(j1.price)).toBe(copy.a1.row.worth)
+    expect(copy.a1Extra.worthPrice(j1.price, j1.store)).toBe(copy.worth.price)
+    for (const p of [j1, ...rest])
+      expect(copy.swap[p.id as 'j1' | 'j2' | 'j3'].endsWith(copy.a1Extra.tagNew(p.price).slice(6))).toBe(true)
+  })
+
   it('keeps the names inside the app', () => {
     expect(copy.a1.title).toBe("Rohan's wedding")
     expect(copy.wa.message).toContain('Rohan')

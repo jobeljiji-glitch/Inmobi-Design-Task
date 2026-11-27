@@ -21,7 +21,9 @@ const look: Record<ChipVariant, string> = {
 /** 32 dp chip with icon + label. Interactive chips get a 48 dp hit area. */
 export function Chip({ icon, label, variant = 'tonal', selected, onClick, className = '' }: Props) {
   const body = (
-    <span className={`type-label-l inline-flex min-h-8 items-center gap-2 py-1 pl-2 pr-3 ${look[variant]}`}>
+    <span
+      className={`type-label-l inline-flex min-h-8 items-center gap-2 py-1 pl-2 pr-3 group-focus-visible:ring-2 group-focus-visible:ring-primary group-focus-visible:ring-offset-2 group-focus-visible:ring-offset-surface ${look[variant]}`}
+    >
       <Icon name={icon} size="s" fill={variant !== 'outlined'} />
       <span>{label}</span>
     </span>
@@ -32,7 +34,7 @@ export function Chip({ icon, label, variant = 'tonal', selected, onClick, classN
       type="button"
       aria-pressed={selected}
       onClick={onClick}
-      className={`inline-flex min-h-touch items-center rounded-s focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${className}`}
+      className={`group inline-flex min-h-touch items-center rounded-s focus-visible:outline-none ${className}`}
     >
       {body}
     </button>

@@ -39,3 +39,15 @@
 - 27 Nov: PhoneFrame is route-aware: /lock/* is full-bleed with a white status bar (no time) and gesture pill; the lock column starts below the status bar so 200 % text scrolls instead of running under it.
 - 27 Nov: GlanceCard long-press now cancels after 8 px of movement so a swipe never opens the menu.
 - 27 Nov: A8 privacy — no family names on the lock screen. LS1 headline → "Wedding next weekend: add a jacket" ("just" dropped to stay ≤ 6 words, QA B1), LS2 eyebrow → "SANGEET · SAT 6 DEC", ambient pill → "Look ready for the wedding". Names stay inside the app (behind unlock) and in the family vote message.
+- 27 Nov: A1 hero matches the unlock clip instead of the kit's "focal 50% 38%": top 62cqh of the screen, the render laid out as on the lock screen (cover, anchored bottom, full screen height; .hero-canvas), so the crop is pixel-identical. .phone-safe is a size container for this.
+- 27 Nov: A1 draws its own status + app bar over the hero (PhoneFrame HERO_ROUTES): white on the lock clock scrim, sized to the bar so it grows with 200 % text; turns into a surface bar once the hero scrolls away. TopAppBar gained tone="overlay".
+- 27 Nov: A1 order is toggle → Worth it? / Fit rows → Why, so both doubts are visible without scrolling at 360 × 800 (kit lists Why first).
+- 27 Nov: Only j1 has a wedding render (06). With j2/j3 chosen, Wedding shows that jacket's sangeet render and its sangeet alt; the wedding "why" copy still shows.
+- 27 Nov: "Not me" → Fix it re-crops the current render (scale 1.08, origin 50% 30%) after a 1.2 s shimmer, since image 10 doesn't exist; state previewRetired (reset clears it).
+- 27 Nov: A1 copy not in §8 lives in copy.a1Extra: price helpers (tagNew, rowWorth, worthPrice: §8 strings verbatim for j1, tested), "Why this look", "Swapped to the … jacket." + Undo, Cancel, "Illustrative", sparkline/packshot alt text.
+- 27 Nov: Sheets use ?sheet= with a pushed history entry (Android back closes); a directly loaded sheet closes by replace. Fit → Not me replaces instead of stacking.
+- 27 Nov: Worth it? sparkline is a single flat series (look.json priceHistoryIllustrative, or flat at the chosen price), no axis/legend, end dot + price, "Illustrative" tag; aria-label instead of a hover layer.
+- 27 Nov: Swap cards use the tight packshot crops (products/jN-jacket.jpg, no model face); the r1 row uses products/r1.jpg.
+- 27 Nov: New edge flag ownedWorks (reviewer toggle on /) shows a1.ownedAlt as a tonal banner above the action bar. Reviewer start now has switches for every edge state + Reset.
+- 27 Nov: Interactive chips draw their focus ring on the chip itself (ring), not the 48 dp hit area.
+- 27 Nov: Known limit: at 200 % text the hero labels and tags overlap on the fixed-size image; labels are pointer-events-none so the jacket tag stays tappable, and every label stays readable.

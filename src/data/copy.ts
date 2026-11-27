@@ -1,3 +1,5 @@
+import { formatINR } from '../logic/money'
+
 /**
  * Copy deck: every string from BUILD_KIT §8, verbatim, grouped by screen.
  * Cells that list options (separated by " · " or " / " in the kit) are arrays here.
@@ -79,6 +81,33 @@ export const copy = {
       sangeet: 'Preview: you in a woven Nehru jacket over your cream kurta at an evening sangeet.',
       wedding: 'Preview: you in the same jacket over a white shirt at a morning wedding.',
     },
+  },
+  /**
+   * Not in BUILD_KIT §8: A1 strings added in step 04 (see docs/decisions.md). The price helpers produce the §8
+   * strings verbatim for j1 (tested) and follow the chosen jacket after a swap.
+   */
+  a1Extra: {
+    tagNew: (price: number) => `New · ${formatINR(price)}`,
+    rowWorth: (price: number) => `Worth it? · ${formatINR(price)}`,
+    worthPrice: (price: number, store: string) => `${formatINR(price)} on ${store}`,
+    tagNewAria: (price: number) => `New jacket, ${formatINR(price)}. Try a different jacket`,
+    yoursAria: 'Yours: your cream kurta, already owned',
+    styledBy: 'Styled by Glance AI',
+    toggleLabel: 'Event',
+    whyTitle: 'Why this look',
+    swapped: (label: string) => `Swapped to ${label}.`,
+    /** swap.jN split into its parts: "Usual · Maroon cotton · ₹1,699" → { label, desc, price }. */
+    swapParts: (id: string) => {
+      const [label, desc, price] = copy.swap[id as 'j1' | 'j2' | 'j3'].split(' · ')
+      return { label, desc, price }
+    },
+    undo: 'Undo',
+    cancel: 'Cancel',
+    illustrative: 'Illustrative',
+    sparkAria: (price: number) => `Illustrative 30-day price: flat at ${formatINR(price)}.`,
+    regenerating: 'Making a new preview…',
+    packshotAlt: (name: string) => `Product photo: ${name}.`,
+    sizeAria: 'Your size: L',
   },
   worth: {
     title: 'Is it worth it?',

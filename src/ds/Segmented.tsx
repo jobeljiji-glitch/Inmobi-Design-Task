@@ -40,7 +40,7 @@ export function Segmented<T extends string>({ label, options, value, onChange, c
             onClick={() => onChange(o)}
             onKeyDown={(e) => onKey(e, i)}
             className={[
-              'type-label-l flex min-h-touch flex-1 items-center justify-center gap-2 px-3 py-2',
+              'type-label-l flex min-h-touch min-w-0 flex-1 items-center justify-center gap-2 break-words px-3 py-2 text-center',
               'first:rounded-l-full last:rounded-r-full',
               i > 0 ? 'border-l border-outline' : '',
               'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
