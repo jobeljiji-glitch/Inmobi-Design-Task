@@ -41,6 +41,27 @@ export function BottomSheet({ open, onClose, title, hideTitle = false, children 
     }
   }, [open])
 
+  // If focus falls out of the sheet (e.g. the focused button turns disabled), Esc must still close it
+  // and Tab must come back inside: the trap below only sees keys that start inside the sheet.
+  const closeRef = useRef(onClose)
+  useEffect(() => {
+    closeRef.current = onClose
+  })
+  useEffect(() => {
+    if (!open) return
+    const onDocKey = (e: globalThis.KeyboardEvent) => {
+      const s = sheet.current
+      if (!s || s.contains(document.activeElement)) return
+      if (e.key === 'Escape') closeRef.current()
+      else if (e.key === 'Tab') {
+        e.preventDefault()
+        ;(s.querySelector<HTMLElement>(FOCUSABLE) ?? s).focus()
+      }
+    }
+    document.addEventListener('keydown', onDocKey)
+    return () => document.removeEventListener('keydown', onDocKey)
+  }, [open])
+
   const onKeyDown = (e: KeyboardEvent) => {
     if (e.key === 'Escape') {
       e.stopPropagation()

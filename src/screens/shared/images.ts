@@ -20,7 +20,8 @@ export const SIZES = {
 } as const
 
 /** Loading presets: heroes are the LCP, so eager + high priority; everything else lazy. */
-export const HERO_LOAD = { loading: 'eager', fetchPriority: 'high', decoding: 'async' } as const
+// React 18 only passes the lowercase DOM attribute through (camelCase fetchPriority warns and is dropped).
+export const HERO_LOAD = { loading: 'eager', fetchpriority: 'high', decoding: 'async' } as const
 export const LAZY_LOAD = { loading: 'lazy', decoding: 'async' } as const
 
 /** A look render by key from src/logic/look.ts heroFor(), e.g. '03-sangeet-j1'. */

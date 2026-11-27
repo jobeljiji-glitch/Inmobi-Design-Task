@@ -52,6 +52,7 @@
     display: inline-block;
     width: 1em;
     height: 1em;
+    flex-shrink: 0;
     overflow: hidden;
   }
   /* Ligature names must never show: icons stay transparent until the font is ready (main.tsx). */
