@@ -8,13 +8,13 @@ export const copy = {
   },
   ls1: {
     eyebrow: 'SAT 6 – SUN 7 DEC',
-    headline: "Rohan's wedding: just add a jacket",
+    headline: 'Wedding next weekend: add a jacket',
     sub: 'Goes over your cream kurta',
     cta: 'See the look',
     dismiss: 'Not now',
   },
   ls2: {
-    eyebrow: "ROHAN'S WEDDING",
+    eyebrow: 'SANGEET · SAT 6 DEC',
     headline: 'Family says yes',
     sub: '3 of 3 · arrives Wed if you order today',
     cta: 'Buy in L',
@@ -40,7 +40,7 @@ export const copy = {
   lockExtra: {
     ls3Dismiss: 'Not now',
     /** "Show me less" mode: one quiet pill on the family photo instead of the card. */
-    ambient: "Look ready for Rohan's wedding",
+    ambient: 'Look ready for the wedding',
     /** Snackbar lines for the other long-press items (Not now uses longpress.undoMessage). */
     done: {
       notForEvent: 'Hidden for this event.',

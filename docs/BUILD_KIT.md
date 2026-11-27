@@ -313,11 +313,11 @@ The palette takes its warmth from the sangeet image (marigold and dusk). Every t
 | --- | --- |
 | lock.label | Styled by Glance AI |
 | ls1.eyebrow | SAT 6 – SUN 7 DEC |
-| ls1.headline | Rohan's wedding: just add a jacket |
+| ls1.headline | Wedding next weekend: add a jacket |
 | ls1.sub | Goes over your cream kurta |
 | ls1.cta | See the look |
 | ls1.dismiss | Not now |
-| ls2.eyebrow | ROHAN'S WEDDING |
+| ls2.eyebrow | SANGEET · SAT 6 DEC |
 | ls2.headline | Family says yes |
 | ls2.sub | 3 of 3 · arrives Wed if you order today |
 | ls2.cta | Buy in L |
@@ -628,7 +628,7 @@ Read sections 3 (A0, A5), 8.
 - A0 consent: 3 permission cards (photo, events, orders), each with a toggle, a one-line purpose and "Learn more"; Continue.
 - A5 settings: segmented "Only for real moments / Show me less / Off", Hide my photo switch, Quiet hours row, Data & permissions row. Reach it from the A1 overflow menu and from the long-press menu "Turn off on lock screen" (opens A5 with Off focused, not silently off).
 - Hide my photo ON → every lock screen uses image 08 (flat-lay) in place of the person image; app screens unchanged.
-- Show me less → LS1 becomes the ambient chip variant: family wallpaper plus a small pill "Look ready for Rohan's wedding".
+- Show me less → LS1 becomes the ambient chip variant: family wallpaper plus a small pill "Look ready for the wedding".
 Acceptance: each mode visibly changes the lock screens; settings persist until Reset.
 ```
 
@@ -706,7 +706,7 @@ Keep it scannable: max 70ch text width, real headings, alt text on every image.
 
 **Decision notes (3–5 lines each)**
 
-1. **Lock screen leads with the moment, not the product.** Sanjay never browses; a date forces the purchase. "Rohan's wedding: just add a jacket" is readable in two seconds and tells him the reason and the effort before he sees a price. The price stays behind unlock, because a price on a public screen reads as an ad and exposes his spending.
+1. **Lock screen leads with the moment, not the product.** Sanjay never browses; a date forces the purchase. "Wedding next weekend: add a jacket" is readable in two seconds and tells him the reason and the effort before he sees a price. The price stays behind unlock, because a price on a public screen reads as an ad and exposes his spending.
 2. **One new piece, not an outfit.** His blocker is "is it worth it?", not "do I like it?". Building on the kurta he owns makes the purchase small and believable, and "Yours, not added" in checkout proves we mean it. We'd rather sell one jacket he keeps than three he returns.
 3. **Doubts answered on one screen.** The Look hub opens the answers to "why", "worth it" and "will it fit" as sheets, so he never loses his place. Showing a cheaper rival (₹1,148) and our commission is what makes "lowest price we found" credible.
 4. **Honest render.** No slimming; "Preview, not a photo"; fit notes by area; a one-tap "doesn't look like me" that retires the bad render. A flattering image wins the tap and loses the return.

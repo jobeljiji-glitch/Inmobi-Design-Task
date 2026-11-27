@@ -9,6 +9,6 @@ export const lockImages = {
   look: img('sanjay/03-sangeet-j1.png'),
   /** 07: the family photo, his own wallpaper. If it ever goes missing the warm gradient token shows. */
   family: img('wallpaper/07-family-beach.png'),
-  // TODO(08): swap to sanjay/08-flatlay-j1 once generated. Packshot stand-in for hide-my-photo mode.
-  flatlay: img('products/j1-jacket.jpg'),
+  /** 08: flat-lay of the jacket over the kurta, for hide-my-photo mode. */
+  flatlay: img('sanjay/08-flatlay-j1.png'),
 }
