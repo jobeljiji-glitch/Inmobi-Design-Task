@@ -49,6 +49,11 @@ export const copy = {
       fewer: "You'll see fewer of these.",
     },
     deckLabel: 'Glance cards',
+    /** Step 11 notification card: one-time hint under the card, and the focusable twin of long-press. */
+    hint: 'Swipe to dismiss · hold for options',
+    moreOptions: 'More options',
+    /** Decorative lock-screen shortcuts (simulated, do nothing). */
+    shortcuts: { flashlight: 'Flashlight (simulated)', camera: 'Camera (simulated)', unlock: 'Locked' },
     dotLabel: (i: number, n: number) => `Glance card ${i} of ${n}`,
     cricket: {
       eyebrow: 'LIVE · CRICKET',

@@ -177,4 +177,9 @@
   /* Elevation: quieter */
   --e-3: 0 2px 8px rgba(0,0,0,.08);
   --e-bar: 0 -1px 0 var(--md-outline-variant);
+
+  /* Lock layout: the render sits 4 % up so the whole outfit clears the card; the bottom scrim is shorter
+     (the card carries its own glass). */
+  --look-shift: -4cqh;
+  --lock-scrim-bottom: linear-gradient(0deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 30%);
 }

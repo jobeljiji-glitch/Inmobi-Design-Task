@@ -19,6 +19,8 @@ export type ProtoState = {
   edges: EdgeFlags
   /** "Doesn't look like me?" retired the first render; A1 shows the regenerated (re-cropped) one. */
   previewRetired: boolean
+  /** The one-time lock hint ("Swipe to dismiss · hold for options") has been seen and acted on. */
+  lockHintSeen: boolean
   /** Snapshot restored by `undo` (every dismiss and swap is undoable). */
   undo?: Pick<ProtoState, 'settings' | 'cardHistory' | 'swapChoice'>
 }
@@ -40,6 +42,7 @@ export type Action =
   | { type: 'setConsent'; patch: Partial<Consent> }
   | { type: 'setEdge'; edge: keyof EdgeFlags; value: boolean }
   | { type: 'retirePreview' }
+  | { type: 'lockHintSeen' }
   | { type: 'reset' }
 
 export const initialSettings: Settings = {
@@ -61,6 +64,7 @@ export const initialState: ProtoState = {
   cardHistory: [],
   edges: { priceChanged: false, soldOut: false, cutOffPassed: false, familyTryAnother: false, ownedWorks: false },
   previewRetired: false,
+  lockHintSeen: false,
 }
 
 export const nowOf = (s: ProtoState): Instant => SCENARIO_TIMES[s.point]
@@ -87,7 +91,7 @@ export function reducer(s: ProtoState, a: Action): ProtoState {
         settings = { ...settings, stoppedEventIds: [...new Set([...settings.stoppedEventIds, s.eventId])] }
       if (a.action === 'fewer') settings = { ...settings, showMode: 'less' }
       // 'turnOff' only records intent: the UI opens Settings with Off focused, never silently off.
-      return { ...s, undo: snapshot(s), cardHistory, settings }
+      return { ...s, undo: snapshot(s), cardHistory, settings, lockHintSeen: true }
     }
     case 'undo':
       return s.undo ? { ...s, ...s.undo, undo: undefined } : s
@@ -122,6 +126,8 @@ export function reducer(s: ProtoState, a: Action): ProtoState {
       return { ...s, edges: { ...s.edges, [a.edge]: a.value } }
     case 'retirePreview':
       return { ...s, previewRetired: true }
+    case 'lockHintSeen':
+      return s.lockHintSeen ? s : { ...s, lockHintSeen: true }
     case 'reset':
       return initialState
   }

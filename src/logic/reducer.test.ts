@@ -7,6 +7,16 @@ import { family } from './fixtures'
 const run = (...actions: Action[]): ProtoState => actions.reduce(reducer, initialState)
 
 describe('reducer', () => {
+  it('the one-time lock hint is seen after a dismiss (and stays seen after Undo) or when marked', () => {
+    expect(initialState.lockHintSeen).toBe(false)
+    const d = run({ type: 'dismiss', action: 'notNow', card: 'ls1' })
+    expect(d.lockHintSeen).toBe(true)
+    expect(reducer(d, { type: 'undo' }).lockHintSeen).toBe(true)
+    const m = run({ type: 'lockHintSeen' })
+    expect(m.lockHintSeen).toBe(true)
+    expect(reducer(m, { type: 'lockHintSeen' })).toBe(m)
+    expect(reducer(m, { type: 'reset' }).lockHintSeen).toBe(false)
+  })
   it('scenario clock moves between time points', () => {
     expect(nowOf(initialState)).toBe('2026-11-28T19:42')
     expect(nowOf(run({ type: 'setPoint', point: 'ls0' }))).toBe('2026-12-07T08:15')

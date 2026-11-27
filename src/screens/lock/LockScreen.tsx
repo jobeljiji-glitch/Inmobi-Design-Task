@@ -14,6 +14,7 @@ import { lockImages } from './assets'
 import { HERO_LOAD, SIZES } from '../shared/images'
 import { CricketCard } from './CricketCard'
 import { LockDeck } from './LockDeck'
+import { LockShortcuts } from './LockShortcuts'
 import { LongPressMenu } from './LongPressMenu'
 import { UnlockTransition } from './UnlockTransition'
 
@@ -49,9 +50,10 @@ type Unlock = { to: string | null; hero: boolean; phase: 'pulse' | 'expand' }
 type Snack = { message: string } | null
 
 /**
- * LS0–LS3. Layers, bottom to top: image → bottom scrim → clock scrim → clock → card stack
- * (chip + Glance card, cricket card) with page dots → snackbar → unlock overlay. Status and gesture bars come
- * from PhoneFrame. The clock + card column scrolls, so at 200 % text the card grows instead of clipping.
+ * LS0–LS3. Layers, bottom to top: image → bottom scrim → clock scrim → clock → card stack (notification-sized
+ * Glance card, cricket card) with page dots and the one-time hint → snackbar → shortcuts → unlock overlay. With a
+ * card the clock is Android's compact one, top-left; without (LS0, ambient pill) the large centred clock.
+ * Status and gesture bars come from PhoneFrame. The column scrolls, so at 200 % text the card grows, never clips.
  */
 export function LockScreen() {
   const { n } = useParams()
@@ -94,6 +96,8 @@ function Lock({ point }: { point: ScenarioPoint }) {
   const card = point === 'ls0' ? null : cardFor(point, g2)
   const showLook = view === 'card' && page === 0
   const clock = lockClockParts(point)
+  /** Android shrinks the clock to the top-left when a card is on the lock screen. */
+  const compact = view === 'card'
   const fade = reduce ? { duration: 0 } : { duration: 0.3, ease: [0.2, 0, 0, 1] as const }
   /** Card entrance: fade + 12 dp rise, 300 ms, emphasized (prompt 08). */
   const enter = reduce ? { duration: 0 } : { duration: 0.3, ease: [0.05, 0.7, 0.1, 1] as const }
@@ -126,6 +130,10 @@ function Lock({ point }: { point: ScenarioPoint }) {
             : copy.lockExtra.done.fewer,
     })
   }
+  const openMenu = () => {
+    setMenu(true)
+    dispatch({ type: 'lockHintSeen' })
+  }
   const onUndo = () => {
     dispatch({ type: 'undo' })
     setSnack(null)
@@ -143,8 +151,8 @@ function Lock({ point }: { point: ScenarioPoint }) {
               headline={card.headline}
               sub={card.sub}
               primary={{ label: card.cta, onClick: () => startUnlock(card.to, card.hero) }}
-              secondary={{ label: card.dismiss, onClick: () => onDismiss('notNow') }}
-              onMore={() => setMenu(true)}
+              dismiss={{ label: card.dismiss, onClick: () => onDismiss('notNow') }}
+              onMore={openMenu}
             />
           ),
         }
@@ -189,10 +197,19 @@ function Lock({ point }: { point: ScenarioPoint }) {
               <img
                 {...lockImages.look}
                 sizes={SIZES.screen}
-                {...HERO_LOAD}
-                alt={copy.a1.alt.sangeet}
-                className="lock-hero h-full w-full object-cover"
+                alt=""
+                aria-hidden="true"
+                className="absolute inset-0 h-full w-full scale-110 object-cover object-bottom blur-2xl brightness-75"
               />
+              <div className="look-canvas">
+                <img
+                  {...lockImages.look}
+                  sizes={SIZES.screen}
+                  {...HERO_LOAD}
+                  alt={copy.a1.alt.sangeet}
+                  className="look-canvas-img h-full w-full object-cover"
+                />
+              </div>
             </motion.div>
           )
         ) : (
@@ -238,18 +255,18 @@ function Lock({ point }: { point: ScenarioPoint }) {
         {/* 2 · Scrims: bottom (under the card) and a clock band behind the status bar + clock, on every state. */}
         <div className="pointer-events-none absolute inset-0 bg-lock-scrim-bottom" aria-hidden="true" />
         <div className="pointer-events-none absolute inset-x-0 top-0" aria-hidden="true">
-          <div className="lock-clock-band bg-lock-scrim-clock" />
+          <div className={`${compact ? 'lock-clock-band-compact' : 'lock-clock-band'} bg-lock-scrim-clock`} />
           {/* Short fade over the look (his face starts right under the clock), long and soft over the family photo. */}
           <div className={`${showLook && !showFlatLay(s.settings) ? 'h-10' : 'h-20'} bg-lock-scrim-clock-fade transition-[height] duration-medium`} />
         </div>
 
         {/* 3–4 · Clock and the card stack. Scrolls at large text sizes rather than clipping. */}
         {/* Starts below the status bar so scrolled content (200 % text) never runs under the status icons. */}
-        <div className="absolute inset-x-0 bottom-0 top-status flex flex-col overflow-y-auto pb-gesture">
-          <LockClock date={clock.date} time={clock.time} className="mt-8 shrink-0" />
+        <div className="lock-column absolute inset-x-0 bottom-0 top-status flex flex-col overflow-y-auto">
+          <LockClock date={clock.date} time={clock.time} compact={compact} className={`${compact ? 'mt-2' : 'mt-8'} shrink-0`} />
 
           {/* The card steps aside while unlocking so the fingerprint and hint stand alone. */}
-          <motion.div className="mt-auto pb-2 pt-6" animate={{ opacity: unlock ? 0 : 1 }} transition={fade}>
+          <motion.div className="mt-auto pt-4" animate={{ opacity: unlock ? 0 : 1 }} transition={fade}>
             <AnimatePresence mode="wait">
               {view === 'card' && cards.length > 0 && (
                 <motion.div
@@ -259,6 +276,9 @@ function Lock({ point }: { point: ScenarioPoint }) {
                   exit={{ opacity: 0, transition: fade }}
                 >
                   <LockDeck cards={cards} index={page} onIndex={setPage} />
+                  {!s.lockHintSeen && page === 0 && card && (
+                    <p className="type-caption -mt-1 text-center text-lock-text-muted">{copy.lockExtra.hint}</p>
+                  )}
                 </motion.div>
               )}
               {view === 'pill' && (
@@ -285,6 +305,10 @@ function Lock({ point }: { point: ScenarioPoint }) {
             />
           </motion.div>
         </div>
+      </motion.div>
+
+      <motion.div animate={{ opacity: unlock ? 0 : 1 }} transition={fade}>
+        <LockShortcuts />
       </motion.div>
 
       {/* While unlocking, the screen takes no more taps. */}

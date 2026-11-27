@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
-import { animate, motion, useMotionValue, useReducedMotion, type PanInfo } from 'motion/react'
+import { animate, motion, useMotionValue, useReducedMotion } from 'motion/react'
 import { copy } from '../../data/copy'
 
 type Props = {
@@ -8,11 +8,9 @@ type Props = {
   onIndex: (i: number) => void
 }
 
-const SWIPE_PX = 48
-
 /**
- * The Glance stack: swipe left / right (or ←/→, or the dots) between cards. Off-screen cards are inert.
- * Cards align at the bottom so a shorter card doesn't float.
+ * The Glance stack: the dots (or ←/→) page between cards. A sideways swipe on a card dismisses it, like an Android
+ * notification, so the deck itself doesn't drag. Off-screen cards are inert. Cards align at the bottom.
  */
 export function LockDeck({ cards, index, onIndex }: Props) {
   const box = useRef<HTMLDivElement>(null)
@@ -38,34 +36,23 @@ export function LockDeck({ cards, index, onIndex }: Props) {
   }, [index, w, reduce, x])
 
   const go = (i: number) => onIndex(Math.max(0, Math.min(n - 1, i)))
-  const onDragEnd = (_: unknown, info: PanInfo) => {
-    const dx = info.offset.x
-    if (dx < -SWIPE_PX || info.velocity.x < -400) go(index + 1)
-    else if (dx > SWIPE_PX || info.velocity.x > 400) go(index - 1)
-    else animate(x, -index * w, { type: 'spring', stiffness: 400, damping: 40 })
-  }
   const onKeyDown = (e: KeyboardEvent) => {
     if (e.key === 'ArrowRight') go(index + 1)
     else if (e.key === 'ArrowLeft') go(index - 1)
   }
 
   return (
-    <section aria-roledescription="carousel" aria-label={copy.lockExtra.deckLabel} onKeyDown={onKeyDown} className={n > 1 ? '' : 'pb-4'}>
+    <section aria-roledescription="carousel" aria-label={copy.lockExtra.deckLabel} onKeyDown={onKeyDown} >
       <div ref={box} className="overflow-hidden">
         <motion.div
           className="flex items-end"
           style={{ x }}
-          drag={n > 1 ? 'x' : false}
-          dragConstraints={{ left: -(n - 1) * w, right: 0 }}
-          dragElastic={0.15}
-          dragMomentum={false}
-          onDragEnd={onDragEnd}
         >
           {cards.map((c, i) => (
             <div
               key={c.key}
               ref={(el) => (pages.current[i] = el)}
-              className="w-full shrink-0 px-4"
+              className="w-full shrink-0 px-3"
               aria-hidden={i !== index}
             >
               {c.node}
@@ -74,7 +61,7 @@ export function LockDeck({ cards, index, onIndex }: Props) {
         </motion.div>
       </div>
       {n > 1 && (
-        <div className="flex justify-center gap-2">
+        <div className="-my-3 flex justify-center">
           {cards.map((c, i) => (
             <button
               key={c.key}
@@ -84,7 +71,7 @@ export function LockDeck({ cards, index, onIndex }: Props) {
               onClick={() => go(i)}
               className="flex h-touch w-touch items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-lock-text"
             >
-              <span className={`h-2 rounded-full transition-all duration-short ${i === index ? 'w-4 bg-lock-text' : 'w-2 bg-lock-dot'}`} />
+              <span className={`h-[0.375rem] rounded-full transition-all duration-short ${i === index ? 'w-3 bg-lock-text' : 'w-[0.375rem] bg-lock-dot'}`} />
             </button>
           ))}
         </div>

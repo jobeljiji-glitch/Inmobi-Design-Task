@@ -128,24 +128,38 @@
   /* Solid clock band: status bar + 32 dp + date line + clock (ends at 176 dp). rem parts grow with text size so the
      scrim always covers the clock. */
   .lock-clock-band { height: calc(var(--status-h) + 2rem + 1.5rem + 5.5rem); }
-  /* 03 full-bleed: anchored bottom so his feet and the card area stay put. */
-  .lock-hero { object-position: 50% 100%; }
+  /* Compact clock (with a card): status + 8 dp + date 20 + time 60. */
+  .lock-clock-band-compact { height: calc(var(--status-h) + 0.5rem + 1.25rem + 3.75rem); }
+  /* Clock + card column ends above the shortcut row (gesture bar + 8 + 44 + 8). */
+  .lock-column { padding-bottom: calc(var(--gesture-h) + 0.5rem + var(--lock-shortcut) + 0.5rem); }
+  /* Step 11: the render at full screen width (≈ 0.8 × cover at 360 × 800), nudged up 4 % so head to mojaris sit
+     between the compact clock and the notification card. Its lower edge fades into a blurred copy of itself.
+     The A1 hero (.hero-canvas) uses the identical box, so the unlock clip lands on the same pixels. */
+  .look-canvas {
+    position: absolute;
+    left: 0;
+    width: 100cqw;
+    height: calc(100cqw / var(--hero-aspect));
+    top: var(--look-shift);
+  }
+  .look-canvas-img {
+    -webkit-mask-image: linear-gradient(180deg, #000 86%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 86%, transparent 100%);
+  }
 }
 
 /* A1 look hub (src/screens/app/look) */
 @layer components {
-  /* The top 62 % of the screen, exactly where the unlock clip stops. */
-  .hero-frame { height: 62cqh; }
+  /* The top 68 % of the screen, exactly where the unlock clip stops. */
+  .hero-frame { height: 68cqh; }
   /* The render laid out the way the lock screen lays it out (cover, anchored bottom, full screen height), so the crop
      is pixel-identical; tags are then placed in the render's own % coordinates. */
   .hero-canvas {
-    --w: max(100cqw, calc(100cqh * var(--hero-aspect)));
     position: absolute;
-    left: 50%;
-    width: var(--w);
-    height: calc(var(--w) / var(--hero-aspect));
-    top: calc(100cqh - var(--w) / var(--hero-aspect));
-    transform: translateX(-50%);
+    left: 0;
+    width: 100cqw;
+    height: calc(100cqw / var(--hero-aspect));
+    top: var(--look-shift);
   }
   .hero-recrop { transform: scale(1.08); transform-origin: 50% 30%; }
   .hero-bar-band { height: calc(var(--status-h) + var(--app-bar-h) + 1.25rem); }

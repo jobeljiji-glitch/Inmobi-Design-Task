@@ -15,7 +15,7 @@ type Props = {
 }
 
 /**
- * UN: fingerprint 56 dp above the gesture bar with the unlock hint, a 400 ms pulse, then (when going to the
+ * UN: fingerprint centred on the lock shortcut row's fingerprint area with the unlock hint, a 400 ms pulse, then (when going to the
  * look) the caller expands the image into the A1 hero. Reduced motion: no pulse, no expand, straight through.
  */
 export function UnlockTransition({ onDone, expanding, onPulseEnd }: Props) {
@@ -45,7 +45,7 @@ export function UnlockTransition({ onDone, expanding, onPulseEnd }: Props) {
   return (
     <motion.div
       className="absolute inset-x-0 z-40 flex flex-col items-center gap-3 text-lock-text"
-      style={{ bottom: 'calc(var(--gesture-h) + 56px)' }}
+      style={{ bottom: 'calc(var(--gesture-h) + 0.5rem + var(--lock-shortcut) / 2 - 2rem)' }}
       role="status"
       aria-live="polite"
       initial={{ opacity: 0 }}

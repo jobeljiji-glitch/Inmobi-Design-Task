@@ -141,7 +141,7 @@ export function DesignSystem() {
               headline={copy.ls1.headline}
               sub={copy.ls1.sub}
               primary={{ label: copy.ls1.cta }}
-              secondary={{ label: copy.ls1.dismiss, onClick: () => setSnack(true) }}
+              dismiss={{ label: copy.ls1.dismiss, onClick: () => setSnack(true) }}
               onMore={() => setMenu(true)}
             />
             <div className="h-12" />
@@ -160,7 +160,7 @@ export function DesignSystem() {
                 headline={copy.ls2.headline}
                 sub={copy.ls2.sub}
                 primary={{ label: copy.ls2.cta }}
-                secondary={{ label: copy.ls1.dismiss }}
+                dismiss={{ label: copy.ls1.dismiss }}
                 onMore={() => setMenu(true)}
               />
             </LockBackdrop>
@@ -170,6 +170,7 @@ export function DesignSystem() {
                 headline={copy.ls3.headline}
                 sub={copy.ls3.sub}
                 primary={{ label: copy.ls3.cta }}
+                dismiss={{ label: copy.lockExtra.ls3Dismiss }}
               />
             </LockBackdrop>
           </div>
