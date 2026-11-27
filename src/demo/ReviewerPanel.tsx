@@ -104,6 +104,14 @@ export function ReviewerPanel({ inFrame = false, onNavigate, hideTitle = false }
           <Icon name="play_arrow" size="m" />
           Start prototype
         </Link>
+        <Link
+          to="/case"
+          onClick={onNavigate}
+          className="type-label-l inline-flex h-touch items-center gap-2 rounded-full bg-secondary-container px-6 text-on-secondary-container"
+        >
+          <Icon name="menu_book" size="m" />
+          Read the case study
+        </Link>
         <Button variant="outlined" icon="restart_alt" onClick={reset}>
           Reset
         </Button>

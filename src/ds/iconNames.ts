@@ -6,7 +6,7 @@ export const ICON_NAMES = [
   'battery_full', 'chat', 'check', 'check_circle', 'checkroom', 'chevron_right', 'close',
   'compare_arrows', 'done_all', 'event', 'event_busy', 'expand_less', 'expand_more', 'face',
   'fingerprint', 'group', 'groups', 'home', 'how_to_vote', 'info', 'link', 'local_shipping', 'lock',
-  'mail', 'more_horiz', 'more_vert', 'palette', 'person_alert', 'play_arrow', 'progress_activity',
+  'mail', 'menu_book', 'more_horiz', 'more_vert', 'palette', 'person_alert', 'open_in_new', 'picture_as_pdf', 'play_arrow', 'progress_activity', 'qr_code_2',
   'radio_button_checked', 'radio_button_unchecked', 'refresh', 'remove_circle_outline',
   'restart_alt', 'savings', 'schedule', 'sell', 'send', 'settings', 'share', 'shield_person',
   'shopping_bag', 'signal_cellular_alt', 'sms', 'sports_cricket', 'steps', 'storefront',
