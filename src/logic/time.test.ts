@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { addDays, addHours, daysBetween, hourOf } from './time'
+import { addDays, addHours, daysBetween, formatDay, hourOf } from './time'
 
 describe('time helpers', () => {
   it('adds hours across midnight and months', () => {
@@ -13,5 +13,17 @@ describe('time helpers', () => {
   it('adds days and reads the hour', () => {
     expect(addDays('2026-12-04', -2)).toBe('2026-12-02')
     expect(hourOf('2026-12-01T18:58')).toBe(18)
+  })
+})
+
+describe('formatDay (story calendar, BUILD_KIT weekdays)', () => {
+  it('matches the kit: Sat 29 Nov, Mon 1 Dec, Wed 3 Dec, Fri 5 Dec, Mon 8 Dec', () => {
+    expect(['2026-11-29', '2026-12-01', '2026-12-03', '2026-12-05', '2026-12-08'].map(formatDay)).toEqual([
+      'Sat 29 Nov',
+      'Mon 1 Dec',
+      'Wed 3 Dec',
+      'Fri 5 Dec',
+      'Mon 8 Dec',
+    ])
   })
 })

@@ -2,7 +2,7 @@ import { create } from 'zustand'
 import { createJSONStorage, persist, type StateStorage } from 'zustand/middleware'
 import { initialState, nowOf, reducer, type Action, type ProtoState } from '../logic/reducer'
 import { canShowCard } from '../logic/caps'
-import { checkout, cutoffFor } from '../logic/checkout'
+import { checkout, cutoffFor, ownedFor } from '../logic/checkout'
 import { CHANGED_PRICE } from '../logic/scenario'
 import { glance2, voteSummary } from '../logic/votes'
 import type { OwnedItem, Product } from '../logic/types'
@@ -87,7 +87,7 @@ export const selectCheckout = (s: ProtoState) =>
     {
       product: productById(s.swapChoice),
       size: look.user.size,
-      ownedInLook: (look.owned as OwnedItem[]).filter((o) => o.usedIn.includes('sangeet')),
+      ownedInLook: ownedFor(look.owned as OwnedItem[], 'sangeet'),
       catalog: products,
       now: nowOf(s),
       cutoff: CUTOFF,

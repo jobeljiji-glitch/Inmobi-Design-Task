@@ -28,10 +28,13 @@ export function lockView(input: {
   eventId: string
   /** LS2 needs the votes in (votes.ts glance2().show). Off by default, so LS2 never claims a yes it doesn't have. */
   glance2Show?: boolean
+  /** LS3 (Sat 5 pm) is opt-in: only if he bought and ticked "Remind me" at checkout. Off by default. */
+  reminderOn?: boolean
 }): LockView {
   const { point, history, now, settings, eventId } = input
   if (point === 'ls0') return 'wallpaper'
   if (point === 'ls2' && !input.glance2Show) return 'wallpaper'
+  if (point === 'ls3' && !input.reminderOn) return 'wallpaper'
   const d = canShowCard(historyBefore(history, point, now), now, settings, eventId)
   if (!d.show) return 'wallpaper'
   return d.variant === 'chip' ? 'pill' : 'card'

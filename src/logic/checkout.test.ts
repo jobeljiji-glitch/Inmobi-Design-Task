@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { checkout, closestInBand, cutoffFor, type CheckoutState } from './checkout'
+import { checkout, closestInBand, cutoffFor, ownedFor, recheck, seenOf, type CheckoutState } from './checkout'
 import { CHANGED_PRICE, SCENARIO_TIMES } from './scenario'
 import { event, j1, j2, j3, owned, products } from './fixtures'
+import { formatDay, weekdayOf } from './time'
+import { copy } from '../data/copy'
 
 const base: CheckoutState = {
   product: j1,
@@ -65,5 +67,63 @@ describe('closestInBand', () => {
     expect(closestInBand(j1, [j1, j2], 'L')?.id).toBe('j2')
     expect(closestInBand(j1, [{ ...j3, inStock: ['M'] }, j2], 'L')?.id).toBe('j2')
     expect(closestInBand(j1, [{ ...j3, price: 9999 }], 'L')).toBeUndefined()
+  })
+})
+
+describe('owned items are never in the cart', () => {
+  it('the sangeet look uses the kurta and the mojaris he owns; both are excluded', () => {
+    const mine = ownedFor(owned, 'sangeet')
+    expect(mine.map((o) => o.id)).toEqual(['o1', 'o4'])
+    const r = checkout({ ...base, ownedInLook: mine })
+    expect(r.excludedOwned.map((o) => o.id)).toEqual(['o1', 'o4'])
+    expect(r.item?.product.id).toBe('j1')
+    expect(r.total).toBe(1699)
+  })
+})
+
+describe('recheck before Pay', () => {
+  const ready = checkout(base)
+  it('unchanged since he looked: ok', () => {
+    expect(recheck(seenOf(ready), checkout(base))).toEqual({ ok: true })
+  })
+  it('price moved since he looked: blocked, he sees the new total first', () => {
+    expect(recheck(seenOf(ready), checkout(base, { priceChangedTo: CHANGED_PRICE }))).toEqual({ ok: false, reason: 'changed' })
+  })
+  it('sold out since he looked: blocked (swapped piece)', () => {
+    expect(recheck(seenOf(ready), checkout(base, { soldOut: true }))).toEqual({ ok: false, reason: 'changed' })
+  })
+  it('the new state, once seen, can be paid', () => {
+    const changed = checkout(base, { priceChangedTo: CHANGED_PRICE })
+    expect(recheck(seenOf(changed), checkout(base, { priceChangedTo: CHANGED_PRICE }))).toEqual({ ok: true })
+  })
+  it('past the cut-off: never pays', () => {
+    expect(recheck(seenOf(ready), checkout(base, { cutOffPassed: true }))).toEqual({ ok: false, reason: 'late' })
+    expect(seenOf(checkout(base, { cutOffPassed: true }))).toBeNull()
+  })
+})
+
+describe('checkout copy (BUILD_KIT §8 verbatim for j1)', () => {
+  it('dates', () => {
+    expect(formatDay('2026-12-03')).toBe('Wed 3 Dec')
+    expect(formatDay('2026-12-04')).toBe('Thu 4 Dec')
+    expect(weekdayOf(event.travelDate)).toBe('Fri')
+  })
+  it('a3 and a4 strings', () => {
+    const r = checkout(base)
+    const x = copy.a3Extra
+    expect(x.delivery(formatDay(r.arrives!), weekdayOf(event.travelDate))).toBe(copy.a3.delivery)
+    expect(x.item('j1', 'L', 'Fabindia', 1699)).toBe(copy.a3.item)
+    expect(x.owned.o1).toBe(copy.a3.owned)
+    expect(x.total(1699)).toBe(copy.a3.total)
+    expect(x.cta(1699)).toBe(copy.a3.cta)
+    expect(x.priceChanged(1699, CHANGED_PRICE)).toBe(copy.a3.priceChanged)
+    expect(x.soldout('L', 1819)).toBe(copy.a3.soldout)
+    expect(copy.a4Extra.delivery(formatDay(r.arrives!))).toBe(copy.a4.delivery)
+  })
+  it('the sold-out swap still arrives before Friday travel', () => {
+    const r = checkout(base, { soldOut: true })
+    expect(copy.a3Extra.delivery(formatDay(r.arrives!), weekdayOf(event.travelDate))).toBe(
+      'Arrives Thu 4 Dec · before you leave on Fri',
+    )
   })
 })

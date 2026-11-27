@@ -76,3 +76,25 @@ export function checkout(state: CheckoutState, edges: CheckoutEdges = {}): Check
     arrives: product.arrives,
   }
 }
+
+/** What the shopper last saw on the checkout screen. */
+export type SeenCheckout = { productId: string; price: number }
+
+export const seenOf = (r: CheckoutResult): SeenCheckout | null =>
+  r.item ? { productId: r.item.product.id, price: r.item.price } : null
+
+export type Recheck = { ok: true } | { ok: false; reason: 'changed' | 'late' }
+
+/**
+ * Re-check price and stock right before Pay. If the piece or its price moved since he last looked,
+ * don't take him to pay: show the new state and let him tap Pay again on the new total.
+ */
+export function recheck(seen: SeenCheckout | null, fresh: CheckoutResult): Recheck {
+  if (!fresh.canPay || !fresh.item) return { ok: false, reason: 'late' }
+  if (!seen || seen.productId !== fresh.item.product.id || seen.price !== fresh.item.price)
+    return { ok: false, reason: 'changed' }
+  return { ok: true }
+}
+
+/** What he already owns that the look uses for this part of the event (kurta, mojaris): never in the cart. */
+export const ownedFor = (owned: OwnedItem[], part: string): OwnedItem[] => owned.filter((o) => o.usedIn.includes(part))

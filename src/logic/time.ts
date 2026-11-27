@@ -25,3 +25,23 @@ export function daysBetween(a: DateStr, b: DateStr): number {
 
 export const addDays = (d: DateStr, n: number): DateStr =>
   dateOf(fromMinutes(toMinutes(`${d}T00:00`) + n * 1440))
+
+const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+
+/**
+ * The story calendar: BUILD_KIT names LS1 "Sat 29 Nov", the delivery "Wed 3 Dec" and travel "Fri" (the 2025
+ * weekdays), while look.json dates carry 2026. Weekdays are counted from that anchor so every line matches the
+ * kit (docs/decisions.md).
+ */
+const STORY_ANCHOR: { date: DateStr; weekday: number } = { date: '2026-11-29', weekday: 6 }
+
+/** "2026-12-03" → "Wed 3 Dec" on the story calendar (timezone-free). */
+export function formatDay(d: DateStr): string {
+  const [, mo, da] = d.split('-').map(Number)
+  const wd = (((STORY_ANCHOR.weekday + daysBetween(STORY_ANCHOR.date, d)) % 7) + 7) % 7
+  return `${WEEKDAYS[wd]} ${da} ${MONTHS[mo - 1]}`
+}
+
+/** "2026-12-05" → "Fri". */
+export const weekdayOf = (d: DateStr): string => formatDay(d).split(' ')[0]

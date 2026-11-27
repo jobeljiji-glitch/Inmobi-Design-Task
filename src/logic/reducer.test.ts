@@ -50,13 +50,17 @@ describe('reducer', () => {
   })
   it('purchase, remind me, edges, reset', () => {
     const s = run(
-      { type: 'purchase', productId: 'j1' },
+      { type: 'purchase', productId: 'j1', price: 1759 },
       { type: 'setRemindMe', value: true },
       { type: 'setEdge', edge: 'soldOut', value: true },
     )
-    expect(s).toMatchObject({ purchased: true, purchasedId: 'j1', remindMe: true })
+    expect(s).toMatchObject({ purchased: true, purchasedId: 'j1', purchasedPrice: 1759, remindMe: true })
     expect(s.edges.soldOut).toBe(true)
     expect(reducer(s, { type: 'reset' })).toEqual(initialState)
+  })
+  it('one order per event: a second purchase is ignored', () => {
+    const s = run({ type: 'purchase', productId: 'j1', price: 1699 })
+    expect(reducer(s, { type: 'purchase', productId: 'j3', price: 1819 })).toBe(s)
   })
   it('undo with nothing to undo is a no-op', () => {
     expect(reducer(initialState, { type: 'undo' })).toBe(initialState)

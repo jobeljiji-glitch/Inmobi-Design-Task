@@ -14,7 +14,8 @@
   "owned": [
     { "id": "o1", "name": "Cream cotton kurta + white pyjama", "usedIn": ["sangeet"] },
     { "id": "o2", "name": "White formal shirt + beige trousers", "usedIn": ["wedding"] },
-    { "id": "o3", "name": "Navy blazer (2019)", "usedIn": [], "note": "used for the 'don't buy' edge state" }
+    { "id": "o3", "name": "Navy blazer (2019)", "usedIn": [], "note": "used for the 'don't buy' edge state" },
+    { "id": "o4", "name": "Tan mojaris", "usedIn": ["sangeet", "wedding"] }
   ],
   "products": [
     { "id": "j1", "role": "usual", "label": "Usual", "name": "Men Pure Cotton Nehru Jacket", "brand": "Fabindia", "store": "Myntra",

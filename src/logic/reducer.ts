@@ -10,6 +10,9 @@ export type ProtoState = {
   votesSentAt?: Instant
   purchased: boolean
   purchasedId?: string
+  /** Integer rupees actually paid (after any price change). */
+  purchasedPrice?: number
+  /** "Remind me what to wear on Sat, 5 pm" at checkout: the only way LS3 appears. */
   remindMe: boolean
   settings: Settings
   cardHistory: CardEvent[]
@@ -31,7 +34,7 @@ export type Action =
   | { type: 'sendToFamily' }
   | { type: 'vote'; memberId: string; choice: VoteChoice }
   | { type: 'simulateFamilyVotes'; memberIds: string[] }
-  | { type: 'purchase'; productId: string }
+  | { type: 'purchase'; productId: string; price: number }
   | { type: 'setRemindMe'; value: boolean }
   | { type: 'setSettings'; patch: Partial<Settings> }
   | { type: 'setEdge'; edge: keyof EdgeFlags; value: boolean }
@@ -105,7 +108,9 @@ export function reducer(s: ProtoState, a: Action): ProtoState {
       }
     }
     case 'purchase':
-      return { ...s, purchased: true, purchasedId: a.productId, undo: undefined }
+      // One order per event: a second Pay (double tap, back then Pay) never buys twice.
+      if (s.purchased) return s
+      return { ...s, purchased: true, purchasedId: a.productId, purchasedPrice: a.price, undo: undefined }
     case 'setRemindMe':
       return { ...s, remindMe: a.value }
     case 'setSettings':

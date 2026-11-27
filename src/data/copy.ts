@@ -210,6 +210,54 @@ export const copy = {
     soldout: 'Swapped: the original is sold out in L. This is the closest match at ₹1,819.',
     late: "Nothing can reach you before Friday now. Here's how to wear what you own →",
   },
+  /**
+   * Not in BUILD_KIT §8: A3 / A3u / A4 strings added in step 06 (docs/decisions.md). The helpers give the §8
+   * a3.* / a4.* strings verbatim for j1 at ₹1,699 (tested) and follow a swap or a changed price.
+   */
+  a3Extra: {
+    names: { j1: 'Maroon Nehru jacket', j2: 'Mustard print Nehru jacket', j3: 'Black wool Nehru jacket' } as Record<
+      string,
+      string
+    >,
+    /** "Maroon Nehru jacket · L · Fabindia · ₹1,699" split for the item row. */
+    itemName: (id: string) => copy.a3Extra.names[id] ?? 'Nehru jacket',
+    itemMeta: (size: string, brand: string) => `${size} · ${brand}`,
+    item: (id: string, size: string, brand: string, price: number) =>
+      `${copy.a3Extra.itemName(id)} · ${size} · ${brand} · ${formatINR(price)}`,
+    delivery: (day: string, leaveDay: string) => `Arrives ${day} · before you leave on ${leaveDay}`,
+    total: (price: number) => `Total ${formatINR(price)}`,
+    cta: (price: number) => `Pay ${formatINR(price)} via UPI`,
+    owned: { o1: 'Cream kurta · Yours, not added', o4: 'Tan mojaris · Yours, not added' } as Record<string, string>,
+    ownedAria: 'Already yours, not in the cart',
+    ownedTitle: 'Already yours',
+    priceChanged: (from: number, to: number) =>
+      `Price updated from ${formatINR(from)} to ${formatINR(to)} since this morning.`,
+    soldout: (size: string, price: number) =>
+      `Swapped: the original is sold out in ${size}. This is the closest match at ${formatINR(price)}.`,
+    /** Shown when the pre-pay re-check finds something moved. */
+    recheck: 'We checked again just now. Review the new total, then pay.',
+    sellerNote: 'Returns and delivery handled by the seller.',
+    lateTitle: 'Too late to order for Friday',
+    packshotAlt: (name: string) => `Product photo: ${name}.`,
+  },
+  upi: {
+    title: 'Pay with UPI (simulated)',
+    amount: (price: number) => `Paying ${formatINR(price)} to Myntra`,
+    apps: ['UPI app 1', 'UPI app 2', 'UPI app 3'],
+    appSub: 'Simulated app',
+    processing: 'Processing…',
+    note: 'Simulated. No money moves and there is nothing to enter.',
+    cancel: 'Cancel',
+  },
+  a4Extra: {
+    delivery: (day: string) => `Arrives ${day}`,
+    /** Same as a1.alt.wedding (image 06). */
+    sundayAlt: 'Preview: you in the same jacket over a white shirt at a morning wedding.',
+    sundayPackshotAlt: (name: string) => `Product photo: ${name}, to wear on Sunday morning with a white shirt.`,
+    sundayTitle: 'Your Sunday look',
+    orderedFor: (name: string, price: number) => `${name} · ${formatINR(price)}`,
+    reminderOn: 'We will remind you what to wear on Sat, 5 pm.',
+  },
   a4: {
     title: 'Ordered',
     delivery: 'Arrives Wed 3 Dec',

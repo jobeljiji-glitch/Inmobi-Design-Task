@@ -72,6 +72,7 @@ function Lock({ point }: { point: ScenarioPoint }) {
     settings: s.settings,
     eventId: s.eventId,
     glance2Show: g2.show,
+    reminderOn: s.purchased && s.remindMe,
   })
   const [page, setPage] = useState(0)
   const [menu, setMenu] = useState(false)

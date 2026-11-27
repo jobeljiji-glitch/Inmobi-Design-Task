@@ -38,7 +38,9 @@ describe('voteSummary', () => {
     expect(glance2Variant(s)).toBe('tryAnother')
   })
   it('a tie is split; the latest vote per member wins', () => {
-    expect(voteSummary([v('f1', 'yes'), v('f2', 'tryAnother')], 2).verdict).toBe('split')
+    const split = voteSummary([v('f1', 'yes'), v('f2', 'tryAnother')], 2)
+    expect(split.verdict).toBe('split')
+    expect(glance2Variant(split)).toBeNull()
     expect(voteSummary([v('f1', 'tryAnother'), v('f1', 'yes')], 1)).toMatchObject({ yes: 1, tryAnother: 0, verdict: 'yes' })
   })
 })
@@ -89,8 +91,27 @@ describe('glance2 (LS2 only once the votes are actually in)', () => {
       total: 3,
     })
   })
-  it('one vote in and the 24 h window closed: shows', () => {
-    expect(glance2({ ...base, votes: [v('f1', 'yes')], sentAt: LS1 })).toMatchObject({ show: true, yes: 1 })
+  it('1 yes of 3 after the 24 h window: no "Family says yes" (not a majority), family photo only', () => {
+    expect(glance2({ ...base, votes: [v('f1', 'yes')], sentAt: LS1 }).show).toBe(false)
+  })
+  it('2 of 3 yes after the window: "Family says yes"', () => {
+    expect(glance2({ ...base, votes: yes3.slice(0, 2), sentAt: LS1 })).toMatchObject({ show: true, variant: 'yes', yes: 2 })
+  })
+  it('2 yes + 1 try another: yes (majority of the family)', () => {
+    const votes = [v('f1', 'yes'), v('f2', 'yes'), v('f3', 'tryAnother')]
+    expect(glance2({ ...base, votes, sentAt: LS1 })).toMatchObject({ show: true, variant: 'yes' })
+  })
+  it('most votes cast said try another: the try-another card', () => {
+    expect(glance2({ ...base, votes: [v('f1', 'tryAnother')], sentAt: LS1 })).toMatchObject({
+      show: true,
+      variant: 'tryAnother',
+      tryAnother: 1,
+    })
+    const votes = [v('f1', 'tryAnother'), v('f2', 'tryAnother'), v('f3', 'yes')]
+    expect(glance2({ ...base, votes, sentAt: LS1 })).toMatchObject({ show: true, variant: 'tryAnother' })
+  })
+  it('a 1–1 split after the window: no Glance 2', () => {
+    expect(glance2({ ...base, votes: [v('f1', 'yes'), v('f2', 'tryAnother')], sentAt: LS1 }).show).toBe(false)
   })
   it('family said try another', () => {
     const votes = [v('f1', 'tryAnother'), v('f2', 'tryAnother'), v('f3', 'tryAnother')]

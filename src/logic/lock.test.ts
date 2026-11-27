@@ -7,7 +7,18 @@ import { event } from './fixtures'
 
 const run = (...actions: Action[]): ProtoState => actions.reduce(reducer, initialState)
 const view = (s: ProtoState) =>
-  lockView({ point: s.point, history: s.cardHistory, now: nowOf(s), settings: s.settings, eventId: s.eventId })
+  lockView({
+    point: s.point,
+    history: s.cardHistory,
+    now: nowOf(s),
+    settings: s.settings,
+    eventId: s.eventId,
+    reminderOn: s.purchased && s.remindMe,
+  })
+const bought: Action[] = [
+  { type: 'purchase', productId: 'j1', price: 1699 },
+  { type: 'setRemindMe', value: true },
+]
 const shown1: Action = { type: 'cardShown', card: 'ls1' }
 
 describe('lockView', () => {
@@ -16,7 +27,15 @@ describe('lockView', () => {
     expect(view(run(shown1))).toBe('card')
     expect(alreadyShown(run(shown1).cardHistory, 'ls1', nowOf(initialState))).toBe(true)
   })
-  it('LS0 is the family wallpaper only', () => {
+  it('LS3 (Sat 5 pm) only if he bought and ticked the reminder', () => {
+    const ls3: Action = { type: 'setPoint', point: 'ls3' }
+    expect(view(run(shown1, ls3))).toBe('wallpaper')
+    expect(view(run(shown1, bought[0], ls3))).toBe('wallpaper')
+    expect(view(run(shown1, { type: 'setRemindMe', value: true }, ls3))).toBe('wallpaper')
+    expect(view(run(shown1, ...bought, ls3))).toBe('card')
+  })
+  it('LS0 is the family wallpaper only, even after an order with the reminder (the card retires)', () => {
+    expect(view(run(shown1, ...bought, { type: 'setPoint', point: 'ls0' }))).toBe('wallpaper')
     expect(view(run({ type: 'setPoint', point: 'ls0' }))).toBe('wallpaper')
   })
   it('Not now hides the card; Undo brings it back', () => {
@@ -25,7 +44,7 @@ describe('lockView', () => {
     expect(view(reducer(s, { type: 'undo' }))).toBe('card')
   })
   it('Not for this event hides the card on later moments too', () => {
-    const s = run(shown1, { type: 'dismiss', action: 'notForEvent', card: 'ls1' })
+    const s = run(shown1, ...bought, { type: 'dismiss', action: 'notForEvent', card: 'ls1' })
     expect(view(s)).toBe('wallpaper')
     expect(view(reducer(s, { type: 'setPoint', point: 'ls3' }))).toBe('wallpaper')
   })
@@ -41,6 +60,7 @@ describe('lockView', () => {
   it('LS1 → LS2 → LS3 each show once; the event cap is not tripped by revisits', () => {
     const s = run(
       shown1,
+      ...bought,
       { type: 'setPoint', point: 'ls2' },
       { type: 'cardShown', card: 'ls2' },
       { type: 'setPoint', point: 'ls3' },
@@ -83,8 +103,11 @@ describe('LS2 is gated on the family votes', () => {
   it('card once the votes are in (3 of 3)', () => {
     expect(ls2View(run(shown1, sent, fam, toLs2))).toBe('card')
   })
-  it('a vote from the vote page counts too', () => {
-    expect(ls2View(run(shown1, sent, { type: 'vote', memberId: 'f1', choice: 'yes' }, toLs2))).toBe('card')
+  it('votes from the vote page count too, but 1 yes of 3 is not "Family says yes"', () => {
+    const one: Action = { type: 'vote', memberId: 'f1', choice: 'yes' }
+    const two: Action = { type: 'vote', memberId: 'f2', choice: 'yes' }
+    expect(ls2View(run(shown1, sent, one, toLs2))).toBe('wallpaper')
+    expect(ls2View(run(shown1, sent, one, two, toLs2))).toBe('card')
   })
   it('hidden with the cut-off edge on; lockView without the gate never shows LS2', () => {
     const s = run(shown1, sent, fam, toLs2)

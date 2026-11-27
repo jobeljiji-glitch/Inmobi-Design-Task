@@ -47,12 +47,22 @@ export function shouldShowGlance2(summary: VoteSummary, now: Instant, cutoff: In
   return votesIn && toMinutes(now) < toMinutes(cutoff) && !purchased
 }
 
-/** "Family says yes" or "Family suggests another option" (its CTA opens the swap sheet). */
-export const glance2Variant = (s: VoteSummary): 'yes' | 'tryAnother' =>
-  s.verdict === 'tryAnother' ? 'tryAnother' : 'yes'
+/**
+ * Which LS2 card the votes honestly support, if any:
+ * - "Family says yes" only with a majority of the whole family (2 of 3, 3 of 3), never 1 of 3.
+ * - "Family suggests another option" (CTA opens the swap sheet) if most of the votes cast said try another.
+ * - otherwise null: no Glance 2, the family photo stays.
+ */
+export const glance2Variant = (s: VoteSummary): 'yes' | 'tryAnother' | null => {
+  if (!s.closed) return null
+  if (s.yes > s.total / 2) return 'yes'
+  if (s.tryAnother > s.yes) return 'tryAnother'
+  return null
+}
 
 export type Glance2 = {
   show: boolean
+  /** Only meaningful when `show` is true. */
   variant: 'yes' | 'tryAnother'
   /** Counts only, never names. */
   yes: number
@@ -74,13 +84,15 @@ export function glance2(input: {
   cutOffPassed?: boolean
 }): Glance2 {
   const summary = voteSummary(input.votes, input.familySize, { now: input.now, sentAt: input.sentAt })
+  const variant = glance2Variant(summary)
   const show =
     !!input.sentAt &&
+    variant !== null &&
     !input.cutOffPassed &&
     shouldShowGlance2(summary, input.now, input.cutoff, input.purchased)
   return {
     show,
-    variant: glance2Variant(summary),
+    variant: variant ?? 'yes',
     yes: summary.yes,
     tryAnother: summary.tryAnother,
     total: summary.total,
