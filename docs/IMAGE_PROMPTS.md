@@ -18,7 +18,7 @@
 
 ### 01 · Anchor, full body
 ```
-Photorealistic full-body studio photograph of an Indian man, 35 years old, about 173 cm tall, medium build with a slight paunch, warm medium-brown skin, short neat black hair, light stubble, calm friendly expression. Natural skin texture with no retouching, no slimming and no idealised physique. He wears a plain white crew-neck t-shirt and dark grey straight trousers. Standing straight, front view, arms relaxed. Plain light-grey seamless background, soft even daylight, 50 mm lens at chest height. Vertical 2:3.
+Photorealistic full-body studio photograph of an Indian man, 35 years old, about 173 cm tall, medium build, warm medium-brown skin, short neat black hair, light stubble, calm friendly expression. Natural skin texture with no retouching, no slimming and no idealised physique. He wears a plain white crew-neck t-shirt and dark grey straight trousers. Standing straight, front view, arms relaxed. Plain light-grey seamless background, soft even daylight, 50 mm lens at chest height. Vertical 2:3.
 ```
 
 ### 02 · Anchor, face
@@ -28,7 +28,7 @@ Same man as the reference image: identical face, hairline, stubble, skin tone an
 
 ### 03 · Sangeet hero (jacket 1) — the most important image
 ```
-Use reference images 1 and 2 for the man's identity and body: keep his face, build and slight paunch exactly, and do not slim or beautify him. Use reference image 3 for the Nehru jacket: match its colour, weave, collar and button count exactly. He wears that jacket over a plain cream cotton kurta reaching mid-thigh, a white churidar pyjama and tan leather mojaris. Setting: an evening sangeet on a garden lawn in Nashik, warm string lights and marigold garlands softly out of focus, a few guests blurred in the background. He stands three-quarter to camera with a relaxed half-smile. Composition for a phone lock screen, vertical 9:16: full body visible, head at about 38% from the top, the top 25% darker and quiet for the clock, the bottom 30% less busy for a text card. Photorealistic, 35 mm lens, shallow depth of field, natural skin.
+Use reference images 1 and 2 for the man's identity and body: keep his face and build exactly, and do not slim or beautify him. Use reference image 3 for the Nehru jacket: match its colour, weave, collar and button count exactly. He wears that jacket over a plain cream cotton kurta reaching mid-thigh, a white churidar pyjama and tan leather mojaris. Setting: an evening sangeet on a garden lawn in Nashik, warm string lights and marigold garlands softly out of focus, a few guests blurred in the background. He stands three-quarter to camera with a relaxed half-smile. Composition for a phone lock screen, vertical 9:16: full body visible, head at about 38% from the top, the top 25% darker and quiet for the clock, the bottom 30% less busy for a text card. Photorealistic, 35 mm lens, shallow depth of field, natural skin.
 ```
 
 ### 04 / 05 · Swaps (jacket 2 printed, jacket 3 wool)
@@ -63,7 +63,7 @@ Edit the attached photo: keep the man's identity, body, outfit and setting ident
 
 ### Image QA, before any image goes in
 - [ ] The face matches 01.
-- [ ] The paunch is still there (no slimming).
+- [ ] The body matches 01 (no slimming, no bulking up).
 - [ ] Jacket colour, weave and button count match the packshot.
 - [ ] Hands and fingers look normal.
 - [ ] There is no text, logo or watermark.

@@ -5,7 +5,7 @@ Follow CLAUDE.md and AGENTS.md. Start in plan mode, show the plan, then implemen
 Read docs/BUILD_KIT.md §2 steps 8–11, §3 (LS2, A3, A3u, A4, LS3, LS0), §8.
 
 - LS2 only when `shouldShowGlance2` is true; "Buy in L" → unlock → `/#/app/checkout`.
-- Checkout: delivery banner first ("Arrives Wed 3 Dec · before you leave on Fri"), item row, owned row ("Yours, not added" with ✓), seller line, reminder checkbox (unchecked), total, "Pay ₹2,239 via UPI".
+- Checkout: delivery banner first ("Arrives Wed 3 Dec · before you leave on Fri"), item row, owned row ("Yours, not added" with ✓), seller line, reminder checkbox (unchecked), total, "Pay ₹1,699 via UPI".
 - Edge states from logic: price changed, sold out (swap), cut-off passed (purchase disabled, link to wear-what-you-own).
 - UpiSheetMock (3 neutral UPI rows, "(simulated)") → 1 s → `/#/app/ordered`: check animation, Sunday look card (image 06), "Your lock screen goes back to your photo after the wedding", Done → LS3 if reminder ticked, else LS0.
 

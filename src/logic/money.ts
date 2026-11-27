@@ -1,4 +1,4 @@
-/** ₹ with Indian digit grouping, integer rupees: 2239 → "₹2,239", 123456 → "₹1,23,456". */
+/** ₹ with Indian digit grouping, integer rupees: 1699 → "₹1,699", 123456 → "₹1,23,456". */
 export function formatINR(n: number): string {
   const sign = n < 0 ? '-' : ''
   const s = String(Math.round(Math.abs(n)))

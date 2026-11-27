@@ -15,5 +15,6 @@
 - 27 Nov: "3× Not now" is handled by the 3-per-event cap (each Not now follows a shown card); no extra auto-stop rule.
 - 27 Nov: "Fewer like this" sets show mode to "Show me less"; "Turn off" only records intent (UI opens Settings with Off focused, per S7).
 - 27 Nov: Sold-out swap = closest in-band (±60 % price), preferring not cheaper, then nearest price → j3 (per S6). Copy a3.soldout's "₹2,449" becomes the substitute's real price (₹3,499); no ₹2,449 product exists in look.json.
-- 27 Nov: Price-changed edge adds ₹60 to the chosen piece (j1 ₹2,239 → ₹2,299 as in the copy); skipped when sold out is also on.
+- 27 Nov: Price-changed edge adds ₹60 to the chosen piece (j1 ₹2,239 → ₹2,299 as in the copy at the time; now ₹1,699 → ₹1,759); skipped when sold out is also on.
 - 27 Nov: Store = Zustand `persist` over the pure reducer in src/logic/reducer.ts; localStorage wrapped in try/catch; every dismiss and swap is undoable via one snapshot.
+- 27 Nov (evening, live re-check): original j1/j2/j3 were sold out in L on Myntra. Replaced with in-stock Fabindia pieces: j1 Men Pure Cotton Nehru Jacket, maroon, ₹1,699 (MRP ₹1,999); j2 Printed Cotton Woven, mustard, ₹1,899 (MRP ₹2,499); j3 Woven Design Pure Wool, black, ₹1,819 (MRP ₹3,499). r1 Vastraa Fusion now ₹1,148, 4.1★, 1,541 ratings, listed as Checkered. Price-changed edge is now ₹1,699 → ₹1,759; sold-out swap lands on j3 at ₹1,819.

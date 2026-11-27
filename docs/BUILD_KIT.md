@@ -26,7 +26,7 @@ Anything in `[brackets]` is something you fill in.
 | --- | --- |
 | **Brief** | An AI stylist on the lock screen that shows the user wearing real products, picked for something in their day, taking them from "that's me" to "I'll buy it". Deliverables: at least 1 high-fidelity lock screen, at least 1 app screen, a clickable flow from glance to purchase, and 3–5 lines of reasoning per decision. |
 | **Platform** | Android only: the Glance OEM lock-screen layer plus the Glance app. Frame 360×800 dp. |
-| **Persona** | **Sanjay, 35**, accounts lead in Pune, married to Priya, with a 5-year-old daughter. Medium build with a slight paunch, size L, 34 waist. Uses a ₹15–20k Samsung Galaxy M-series and has never changed his lock screen (a family photo, with Glance on). Avoids shopping and always asks "is it worth it?". Stays in his comfort zone. Priya and his sister Meera approve purchases in the family WhatsApp group; he pays himself. |
+| **Persona** | **Sanjay, 35**, accounts lead in Pune, married to Priya, with a 5-year-old daughter. Medium build, size L, 34 waist. Uses a ₹15–20k Samsung Galaxy M-series and has never changed his lock screen (a family photo, with Glance on). Avoids shopping and always asks "is it worth it?". Stays in his comfort zone. Priya and his sister Meera approve purchases in the family WhatsApp group; he pays himself. |
 | **Moment** | Cousin Rohan's wedding in Nashik. **Sat 6 Dec sangeet (evening), Sun 7 Dec wedding (morning).** The family drives up Friday, so the order must arrive by **Thu 4 Dec**. |
 | **Direction** | **"One new piece, for the moment."** The lock screen names the event and the single item he needs. The app answers his doubts on one screen (why this, is it worth it, will it fit), then helps him ask family (optional) and check out with only items that arrive in time. |
 | **Positions we defend** | Honest over flattering · help him spend well, not more · it's his lock screen, so the look only appears for real moments · familiar first, with step-ups he chooses. |
@@ -75,7 +75,7 @@ Anything in `[brackets]` is something you fill in.
 | A2 | `/app/ask` | Ask the family: poll card preview, WhatsApp | Send to WhatsApp | Back |
 | A2s | (overlay) | Android share sheet mock, then WhatsApp chat preview with the link card | Send | — |
 | W1 | `/v/sanjay` | Family vote page (mobile web, Chrome chrome) | Looks good | Try another |
-| A3 | `/app/checkout` | Checkout | Pay ₹2,239 via UPI | Back · reminder checkbox |
+| A3 | `/app/checkout` | Checkout | Pay ₹1,699 via UPI | Back · reminder checkbox |
 | A3u | (overlay) | UPI app picker plus success (mock) | — | — |
 | A4 | `/app/ordered` | Ordered: arrives Wed 3 Dec, Sunday look preview | Done | View Sunday look |
 | A5 | `/app/settings` | Glance AI settings: Show on lock screen (moments only / show me less / off), Hide my photo, Quiet hours, Data and permissions | — | — |
@@ -131,12 +131,12 @@ glance-stylist/
 
 | Key | Product | Link | Price (27 Nov) | Save as | Role |
 | --- | --- | --- | --- | --- | --- |
-| j1 | Fabindia Woven Design Nehru Jacket | https://www.myntra.com/nehru-jackets/fabindia/fabindia-woven-design-nehru-jackets/45940221/buy | ₹2,239 | `products/j1.jpg` | Default |
-| j2 | Fabindia Printed Pure Cotton Nehru Jacket | https://www.myntra.com/nehru-jackets/fabindia/fabindia-printed-pure-cotton-nehru-jacket/22224562/buy | ₹1,679 | `products/j2.jpg` | A step further |
-| j3 | Fabindia Men Woolen Nehru Jacket | https://www.myntra.com/nehru-jackets/fabindia/fabindia-men-woolen-nehru-jacket/32341065/buy | ₹3,499 | `products/j3.jpg` | Warmer |
-| r1 | Vastraa Fusion Men Solid Nehru Jacket | https://www.flipkart.com/vastraa-fusion-sleeveless-solid-men-jacket/p/itm877cd6e626c19 | ~₹850 (4.0★, 1.3K+ ratings) | `products/r1.jpg` | Honest cheaper alternative (shown in Worth it? only) |
+| j1 | Fabindia Men Pure Cotton Nehru Jacket (maroon) | https://www.myntra.com/nehru-jackets/fabindia/fabindia-men-pure-cotton-nehru-jacket/37341932/buy | ₹1,699 | `products/j1.jpg` | Default |
+| j2 | Fabindia Printed Cotton Woven Nehru Jacket (mustard) | https://www.myntra.com/nehru-jackets/fabindia/fabindia-printed-cotton-woven-nehru-jackets/44836806/buy | ₹1,899 | `products/j2.jpg` | A step further |
+| j3 | Fabindia Men Woven Design Pure Wool Nehru Jacket (black) | https://www.myntra.com/nehru-jackets/fabindia/fabindia-men-woven-design-pure-wool-nehru-jacket/31957836/buy | ₹1,819 | `products/j3.jpg` | Warmer |
+| r1 | Vastraa Fusion Men Checkered Nehru Jacket | https://www.flipkart.com/vastraa-fusion-sleeveless-solid-men-jacket/p/itm877cd6e626c19 | ₹1,148 (4.1★, 1,541 ratings) | `products/r1.jpg` | Honest cheaper alternative (shown in Worth it? only) |
 
-> Prices move. One listing showed ₹2,449 and then ₹2,239 on the same day. Re-check all four before submission and update `look.json`. The 30-day price history in the prototype is **illustrative** and is labelled as such in the case study.
+> Prices move. Re-checked live on 27 Nov evening: the first three jackets picked were sold out in L, so j1–j3 were replaced with in-stock Fabindia pieces (L available). Re-check all four before submission and update `look.json`. The 30-day price history in the prototype is **illustrative** and is labelled as such in the case study.
 
 **C. UI assets (no generation needed)**
 
@@ -168,7 +168,7 @@ glance-stylist/
 
 ### 01 · Anchor, full body
 ```
-Photorealistic full-body studio photograph of an Indian man, 35 years old, about 173 cm tall, medium build with a slight paunch, warm medium-brown skin, short neat black hair, light stubble, calm friendly expression. Natural skin texture with no retouching, no slimming and no idealised physique. He wears a plain white crew-neck t-shirt and dark grey straight trousers. Standing straight, front view, arms relaxed. Plain light-grey seamless background, soft even daylight, 50 mm lens at chest height. Vertical 2:3.
+Photorealistic full-body studio photograph of an Indian man, 35 years old, about 173 cm tall, medium build, warm medium-brown skin, short neat black hair, light stubble, calm friendly expression. Natural skin texture with no retouching, no slimming and no idealised physique. He wears a plain white crew-neck t-shirt and dark grey straight trousers. Standing straight, front view, arms relaxed. Plain light-grey seamless background, soft even daylight, 50 mm lens at chest height. Vertical 2:3.
 ```
 
 ### 02 · Anchor, face
@@ -178,7 +178,7 @@ Same man as the reference image: identical face, hairline, stubble, skin tone an
 
 ### 03 · Sangeet hero (jacket 1) — the most important image
 ```
-Use reference images 1 and 2 for the man's identity and body: keep his face, build and slight paunch exactly, and do not slim or beautify him. Use reference image 3 for the Nehru jacket: match its colour, weave, collar and button count exactly. He wears that jacket over a plain cream cotton kurta reaching mid-thigh, a white churidar pyjama and tan leather mojaris. Setting: an evening sangeet on a garden lawn in Nashik, warm string lights and marigold garlands softly out of focus, a few guests blurred in the background. He stands three-quarter to camera with a relaxed half-smile. Composition for a phone lock screen, vertical 9:16: full body visible, head at about 38% from the top, the top 25% darker and quiet for the clock, the bottom 30% less busy for a text card. Photorealistic, 35 mm lens, shallow depth of field, natural skin.
+Use reference images 1 and 2 for the man's identity and body: keep his face and build exactly, and do not slim or beautify him. Use reference image 3 for the Nehru jacket: match its colour, weave, collar and button count exactly. He wears that jacket over a plain cream cotton kurta reaching mid-thigh, a white churidar pyjama and tan leather mojaris. Setting: an evening sangeet on a garden lawn in Nashik, warm string lights and marigold garlands softly out of focus, a few guests blurred in the background. He stands three-quarter to camera with a relaxed half-smile. Composition for a phone lock screen, vertical 9:16: full body visible, head at about 38% from the top, the top 25% darker and quiet for the clock, the bottom 30% less busy for a text card. Photorealistic, 35 mm lens, shallow depth of field, natural skin.
 ```
 
 ### 04 / 05 · Swaps (jacket 2 printed, jacket 3 wool)
@@ -213,7 +213,7 @@ Edit the attached photo: keep the man's identity, body, outfit and setting ident
 
 ### Image QA, before any image goes in
 - [ ] The face matches 01.
-- [ ] The paunch is still there (no slimming).
+- [ ] The body matches 01 (no slimming, no bulking up).
 - [ ] Jacket colour, weave and button count match the packshot.
 - [ ] Hands and fingers look normal.
 - [ ] There is no text, logo or watermark.
@@ -335,12 +335,12 @@ The palette takes its warmth from the sangeet image (marigold and dusk). Every t
 | --- | --- |
 | a1.title | Rohan's wedding |
 | a1.dates | Sat 6 – Sun 7 Dec · Nashik |
-| a1.tag.new | New · ₹2,239 |
+| a1.tag.new | New · ₹1,699 |
 | a1.tag.yours | Yours |
 | a1.toggle | Sangeet · Wedding |
 | a1.why.sangeet | Festive, not flashy. Your cream kurta stays; the jacket makes it an occasion. Nashik evenings are cool, so a jacket helps. |
 | a1.why.wedding | Same jacket over your white shirt for the morning ceremony. One buy, two looks. |
-| a1.row.worth | Worth it? · ₹2,239 |
+| a1.row.worth | Worth it? · ₹1,699 |
 | a1.row.fit | Fit · L, from orders you kept |
 | a1.cta | Ask family |
 | a1.secondary | Buy |
@@ -353,13 +353,13 @@ The palette takes its warmth from the sangeet image (marigold and dusk). Every t
 | Key | Text |
 | --- | --- |
 | worth.title | Is it worth it? |
-| worth.price | ₹2,239 on Myntra |
+| worth.price | ₹1,699 on Myntra |
 | worth.price.sub | Lowest price we found today |
 | worth.looks | 2 looks this weekend |
 | worth.looks.sub | Sangeet + wedding, and office functions after |
 | worth.trend | Price steady for 30 days |
 | worth.trend.sub | No sale expected before your event |
-| worth.alt | A ₹850 option exists (4.0★) |
+| worth.alt | A ₹1,148 option exists (4.1★) |
 | worth.alt.sub | Thinner fabric, no known brand. We picked Fabindia for fit and finish. |
 | worth.disclosure | Why this, and who earns: Glance earns a small commission from Myntra if you buy. No brand paid to be shown here. |
 | worth.ok | Got it |
@@ -383,9 +383,9 @@ The palette takes its warmth from the sangeet image (marigold and dusk). Every t
 | Key | Text |
 | --- | --- |
 | swap.title | Try a different jacket |
-| swap.j1 | Usual · Woven · ₹2,239 |
-| swap.j2 | A step further · Printed cotton · ₹1,679 |
-| swap.j3 | Warmer · Pure wool · ₹3,499 |
+| swap.j1 | Usual · Maroon cotton · ₹1,699 |
+| swap.j2 | A step further · Mustard print · ₹1,899 |
+| swap.j3 | Warmer · Black wool · ₹1,819 |
 | swap.cta | Choose |
 
 **Ask the family (A2) and vote page (W1)**
@@ -411,14 +411,14 @@ The palette takes its warmth from the sangeet image (marigold and dusk). Every t
 | --- | --- |
 | a3.title | Checkout |
 | a3.delivery | Arrives Wed 3 Dec · before you leave on Fri |
-| a3.item | Woven Nehru jacket · L · Fabindia · ₹2,239 |
+| a3.item | Maroon Nehru jacket · L · Fabindia · ₹1,699 |
 | a3.owned | Cream kurta · Yours, not added |
 | a3.seller | Sold & delivered by Myntra |
 | a3.remind | Remind me what to wear on Sat, 5 pm |
-| a3.total | Total ₹2,239 |
-| a3.cta | Pay ₹2,239 via UPI |
-| a3.price-changed (edge) | Price updated from ₹2,239 to ₹2,299 since this morning. |
-| a3.soldout (edge) | Swapped: the original is sold out in L. This is the closest match at ₹2,449. |
+| a3.total | Total ₹1,699 |
+| a3.cta | Pay ₹1,699 via UPI |
+| a3.price-changed (edge) | Price updated from ₹1,699 to ₹1,759 since this morning. |
+| a3.soldout (edge) | Swapped: the original is sold out in L. This is the closest match at ₹1,819. |
 | a3.late (edge) | Nothing can reach you before Friday now. Here's how to wear what you own → |
 | a4.title | Ordered |
 | a4.delivery | Arrives Wed 3 Dec |
@@ -463,19 +463,19 @@ The palette takes its warmth from the sangeet image (marigold and dusk). Every t
     { "id": "o3", "name": "Navy blazer (2019)", "usedIn": [], "note": "used for the 'don't buy' edge state" }
   ],
   "products": [
-    { "id": "j1", "role": "usual", "label": "Usual", "name": "Woven Design Nehru Jacket", "brand": "Fabindia", "store": "Myntra",
-      "price": 2239, "url": "https://www.myntra.com/nehru-jackets/fabindia/fabindia-woven-design-nehru-jackets/45940221/buy",
+    { "id": "j1", "role": "usual", "label": "Usual", "name": "Men Pure Cotton Nehru Jacket", "brand": "Fabindia", "store": "Myntra",
+      "price": 1699, "url": "https://www.myntra.com/nehru-jackets/fabindia/fabindia-men-pure-cotton-nehru-jacket/37341932/buy",
       "packshot": "/img/products/j1.webp", "renders": { "sangeet": "/img/sanjay/03-sangeet-j1.webp", "wedding": "/img/sanjay/06-wedding-j1.webp" },
       "fit": { "shoulders": "true to size", "waist": "relaxed", "length": "hip length" },
-      "arrives": "2026-12-03", "priceHistoryIllustrative": [2449, 2399, 2299, 2239, 2239, 2239] },
-    { "id": "j2", "role": "step", "label": "A step further", "name": "Printed Pure Cotton Nehru Jacket", "brand": "Fabindia", "store": "Myntra",
-      "price": 1679, "url": "https://www.myntra.com/nehru-jackets/fabindia/fabindia-printed-pure-cotton-nehru-jacket/22224562/buy",
+      "arrives": "2026-12-03", "priceHistoryIllustrative": [1999, 1899, 1799, 1699, 1699, 1699] },
+    { "id": "j2", "role": "step", "label": "A step further", "name": "Printed Cotton Woven Nehru Jacket", "brand": "Fabindia", "store": "Myntra",
+      "price": 1899, "url": "https://www.myntra.com/nehru-jackets/fabindia/fabindia-printed-cotton-woven-nehru-jackets/44836806/buy",
       "packshot": "/img/products/j2.webp", "renders": { "sangeet": "/img/sanjay/04-sangeet-j2.webp" }, "arrives": "2026-12-03" },
-    { "id": "j3", "role": "warm", "label": "Warmer", "name": "Men Woolen Nehru Jacket", "brand": "Fabindia", "store": "Myntra",
-      "price": 3499, "url": "https://www.myntra.com/nehru-jackets/fabindia/fabindia-men-woolen-nehru-jacket/32341065/buy",
+    { "id": "j3", "role": "warm", "label": "Warmer", "name": "Men Woven Design Pure Wool Nehru Jacket", "brand": "Fabindia", "store": "Myntra",
+      "price": 1819, "url": "https://www.myntra.com/nehru-jackets/fabindia/fabindia-men-woven-design-pure-wool-nehru-jacket/31957836/buy",
       "packshot": "/img/products/j3.webp", "renders": { "sangeet": "/img/sanjay/05-sangeet-j3.webp" }, "arrives": "2026-12-04" }
   ],
-  "valueAlternative": { "id": "r1", "name": "Vastraa Fusion Men Solid Nehru Jacket", "store": "Flipkart", "price": 850, "rating": 4.0, "ratings": "1.3K+",
+  "valueAlternative": { "id": "r1", "name": "Vastraa Fusion Men Checkered Nehru Jacket", "store": "Flipkart", "price": 1148, "rating": 4.1, "ratings": "1.5K+",
     "note": "Thinner fabric, no known brand",
     "url": "https://www.flipkart.com/vastraa-fusion-sleeveless-solid-men-jacket/p/itm877cd6e626c19" },
   "family": [
@@ -590,7 +590,7 @@ Acceptance: the headline is ≤ 2 lines at 360 width; targets ≥ 48px; works wi
 ### S4 · Look hub plus sheets
 ```
 Read sections 3 (A1, A1w, A1f, A1s, A1n), 7, 8.
-Build TopAppBar (back + title + dates), LookHero (image, focal point 50% 38%, tags "+ New · ₹2,239" over the jacket and "✓ Yours" over the kurta, positioned from look.json; the "Preview, not a photo" label bottom-left), Segmented (Sangeet / Wedding, switching the hero image and the "why" copy with a crossfade), WhyBlock, InfoRow (Worth it?, Fit), a bottom action bar (filled "Ask family", outlined "Buy").
+Build TopAppBar (back + title + dates), LookHero (image, focal point 50% 38%, tags "+ New · ₹1,699" over the jacket and "✓ Yours" over the kurta, positioned from look.json; the "Preview, not a photo" label bottom-left), Segmented (Sangeet / Wedding, switching the hero image and the "why" copy with a crossfade), WhyBlock, InfoRow (Worth it?, Fit), a bottom action bar (filled "Ask family", outlined "Buy").
 BottomSheet component: scrim, drag handle, swipe or scrim tap to close, focus trap, Esc closes.
 - Worth it? sheet: rows per copy worth.*; a 30-day sparkline from priceHistoryIllustrative (no axis, label "Illustrative"); value-alternative row with the r1 packshot; the disclosure in body-m on-surface-variant; "Got it".
 - Fit sheet: size chip L + sub, 3 fit rows, badge, "Doesn't look like me?" → Not me sheet (4 option chips → "Fix it" → 1.2s shimmer → hero swaps to image 10 or a re-cropped 03 → snackbar notme.done).
@@ -615,7 +615,7 @@ Acceptance: the vote page works standalone at /v/sanjay on a phone; the vote cou
 ```
 Read sections 2 (steps 8–11), 3 (LS2, A3, A3u, A4, LS3, LS0), 8.
 - LS2 per copy; "Buy in L" → UnlockTransition → /app/checkout.
-- Checkout: delivery banner first (tonal success), item row (packshot, name, size, brand, price), owned row ("Yours, not added", with a ✓ icon), seller line, reminder checkbox (unchecked by default), total, filled "Pay ₹2,239 via UPI".
+- Checkout: delivery banner first (tonal success), item row (packshot, name, size, brand, price), owned row ("Yours, not added", with a ✓ icon), seller line, reminder checkbox (unchecked by default), total, filled "Pay ₹1,699 via UPI".
 - Edge toggles: price changed (shows a3.price-changed above the total, with the new total), sold out (a3.soldout, swaps to j3), cut-off passed (disables purchase and shows a3.late linking to the owned-items look).
 - Pay → UpiSheetMock (3 neutral UPI app rows) → 1s processing → /app/ordered.
 - Ordered: check animation, a4.* copy, Sunday look card (image 06), Done → LS3 if the reminder is ticked, else LS0.
@@ -708,7 +708,7 @@ Keep it scannable: max 70ch text width, real headings, alt text on every image.
 
 1. **Lock screen leads with the moment, not the product.** Sanjay never browses; a date forces the purchase. "Rohan's wedding: just add a jacket" is readable in two seconds and tells him the reason and the effort before he sees a price. The price stays behind unlock, because a price on a public screen reads as an ad and exposes his spending.
 2. **One new piece, not an outfit.** His blocker is "is it worth it?", not "do I like it?". Building on the kurta he owns makes the purchase small and believable, and "Yours, not added" in checkout proves we mean it. We'd rather sell one jacket he keeps than three he returns.
-3. **Doubts answered on one screen.** The Look hub opens the answers to "why", "worth it" and "will it fit" as sheets, so he never loses his place. Showing a cheaper rival (₹850) and our commission is what makes "lowest price we found" credible.
+3. **Doubts answered on one screen.** The Look hub opens the answers to "why", "worth it" and "will it fit" as sheets, so he never loses his place. Showing a cheaper rival (₹1,148) and our commission is what makes "lowest price we found" credible.
 4. **Honest render.** No slimming; "Preview, not a photo"; fit notes by area; a one-tap "doesn't look like me" that retires the bad render. A flattering image wins the tap and loses the return.
 5. **Family votes where the family already is.** The question goes to the family WhatsApp group as a link that needs no app. Votes come back as one lock-screen card, counts only, and only if the order can still arrive in time.
 6. **Borrow the lock screen, then give it back.** No notifications, at most one card a day and three per event, quiet hours, and Undo on every dismiss. After the wedding the card retires and his family photo is all that's left. That is the opposite of the experience behind most Glance reviews.

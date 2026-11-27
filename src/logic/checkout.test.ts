@@ -13,25 +13,25 @@ const base: CheckoutState = {
 }
 
 describe('checkout', () => {
-  it('happy path: j1 in L, ₹2,239, arrives Wed 3 Dec, owned kurta excluded', () => {
+  it('happy path: j1 in L, ₹1,699, arrives Wed 3 Dec, owned kurta excluded', () => {
     const r = checkout(base)
-    expect(r).toMatchObject({ status: 'ready', total: 2239, canPay: true, arrives: '2026-12-03', notices: [] })
-    expect(r.item).toEqual({ product: j1, size: 'L', price: 2239 })
+    expect(r).toMatchObject({ status: 'ready', total: 1699, canPay: true, arrives: '2026-12-03', notices: [] })
+    expect(r.item).toEqual({ product: j1, size: 'L', price: 1699 })
     expect(r.excludedOwned.map((o) => o.id)).toEqual(['o1'])
   })
-  it('price changed: ₹2,239 → ₹2,299 with notice and new total', () => {
+  it('price changed: ₹1,699 → ₹1,759 with notice and new total', () => {
     const r = checkout(base, { priceChangedTo: CHANGED_PRICE })
-    expect(r.total).toBe(2299)
-    expect(r.notices).toEqual([{ key: 'a3.price-changed', from: 2239, to: 2299 }])
+    expect(r.total).toBe(1759)
+    expect(r.notices).toEqual([{ key: 'a3.price-changed', from: 1699, to: 1759 }])
     expect(r.canPay).toBe(true)
   })
   it('price "changed" to the same price shows no notice', () => {
-    expect(checkout(base, { priceChangedTo: 2239 }).notices).toEqual([])
+    expect(checkout(base, { priceChangedTo: 1699 }).notices).toEqual([])
   })
   it('sold out in L: swaps to the closest in-band product', () => {
     const r = checkout(base, { soldOut: true })
     expect(r.item?.product.id).toBe('j3')
-    expect(r.total).toBe(j3.price)
+    expect(r.total).toBe(1819)
     expect(r.notices).toEqual([{ key: 'a3.soldout', from: j1, to: j3 }])
     expect(r.arrives).toBe(j3.arrives)
   })
@@ -40,9 +40,9 @@ describe('checkout', () => {
     expect(r.notices[0].key).toBe('a3.soldout')
   })
   it('sold out and price changed together', () => {
-    const r = checkout(base, { soldOut: true, priceChangedTo: 3599 })
+    const r = checkout(base, { soldOut: true, priceChangedTo: 1879 })
     expect(r.notices.map((n) => n.key)).toEqual(['a3.soldout', 'a3.price-changed'])
-    expect(r.total).toBe(3599)
+    expect(r.total).toBe(1879)
   })
   it('cut-off passed (flag): no purchase, wear what you own', () => {
     const r = checkout(base, { cutOffPassed: true })

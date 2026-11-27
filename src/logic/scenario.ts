@@ -12,4 +12,4 @@ export const SCENARIO_TIMES: Record<ScenarioPoint, Instant> = {
 export const TRANSIT_DAYS = 2
 
 /** New price for the "price changed" edge (copy a3.price-changed). */
-export const CHANGED_PRICE = 2299
+export const CHANGED_PRICE = 1759

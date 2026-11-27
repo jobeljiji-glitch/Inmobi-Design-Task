@@ -73,7 +73,7 @@ export const selectGlance2 = (s: ProtoState) => {
   }
 }
 
-/** The "price changed" edge raises the chosen piece by the same ₹60 as the copy (₹2,239 → ₹2,299). */
+/** The "price changed" edge raises the chosen piece by the same ₹60 as the copy (₹1,699 → ₹1,759). */
 const PRICE_BUMP = CHANGED_PRICE - products[0].price
 
 export const selectCheckout = (s: ProtoState) =>
