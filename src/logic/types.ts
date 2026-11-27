@@ -44,6 +44,10 @@ export type Product = {
   arrives: DateStr
   /** Sizes in stock; undefined means every size. */
   inStock?: string[]
+  /** Look renders per event part (look.json paths), e.g. { sangeet: '/img/sanjay/03-sangeet-j1.webp' }. */
+  renders?: Partial<Record<string, string>>
+  /** Illustrative 30-day price points (always labelled "Illustrative" where shown). */
+  priceHistoryIllustrative?: number[]
 }
 
 export type OwnedItem = { id: string; name: string; usedIn: string[] }
@@ -61,4 +65,6 @@ export type EdgeFlags = {
   soldOut: boolean
   cutOffPassed: boolean
   familyTryAnother: boolean
+  /** A1: something he already owns works, so the hub says "no need to buy". */
+  ownedWorks: boolean
 }

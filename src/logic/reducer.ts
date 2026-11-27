@@ -14,6 +14,8 @@ export type ProtoState = {
   settings: Settings
   cardHistory: CardEvent[]
   edges: EdgeFlags
+  /** "Doesn't look like me?" retired the first render; A1 shows the regenerated (re-cropped) one. */
+  previewRetired: boolean
   /** Snapshot restored by `undo` (every dismiss and swap is undoable). */
   undo?: Pick<ProtoState, 'settings' | 'cardHistory' | 'swapChoice'>
 }
@@ -33,6 +35,7 @@ export type Action =
   | { type: 'setRemindMe'; value: boolean }
   | { type: 'setSettings'; patch: Partial<Settings> }
   | { type: 'setEdge'; edge: keyof EdgeFlags; value: boolean }
+  | { type: 'retirePreview' }
   | { type: 'reset' }
 
 export const initialSettings: Settings = {
@@ -52,7 +55,8 @@ export const initialState: ProtoState = {
   remindMe: false,
   settings: initialSettings,
   cardHistory: [],
-  edges: { priceChanged: false, soldOut: false, cutOffPassed: false, familyTryAnother: false },
+  edges: { priceChanged: false, soldOut: false, cutOffPassed: false, familyTryAnother: false, ownedWorks: false },
+  previewRetired: false,
 }
 
 export const nowOf = (s: ProtoState): Instant => SCENARIO_TIMES[s.point]
@@ -103,6 +107,8 @@ export function reducer(s: ProtoState, a: Action): ProtoState {
       return { ...s, settings: { ...s.settings, ...a.patch } }
     case 'setEdge':
       return { ...s, edges: { ...s.edges, [a.edge]: a.value } }
+    case 'retirePreview':
+      return { ...s, previewRetired: true }
     case 'reset':
       return initialState
   }
