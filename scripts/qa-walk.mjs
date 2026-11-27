@@ -134,7 +134,7 @@ for (const [w, h] of SIZES) {
     R.text200[`LS${n}`] = await page.evaluate(() => {
       const c = document.querySelector('article')
       if (!c) return { hasCard: false }
-      const clipped = [...c.querySelectorAll('*')].filter((e) => {
+      const clipped = [...c.querySelectorAll('*')].filter((e) => !e.closest('.sr-only')).filter((e) => {
         const s = getComputedStyle(e)
         return (s.overflow === 'hidden' || s.textOverflow === 'ellipsis' || s.webkitLineClamp !== 'none') && e.scrollHeight > e.clientHeight + 2 && e.scrollHeight > 0 && !e.classList.contains('icon')
       })
@@ -183,7 +183,7 @@ for (const [w, h] of SIZES) {
     })
     await step('LS2 → Buy in L', async () => { await tap('button', 'Buy in L'); await page.waitForURL(/checkout/, { timeout: 5000 }) })
     // LS3 is opt-in: he ticks the reminder at checkout (A3), otherwise LS3 stays empty by design.
-    await step('A3 → tick reminder', async () => { const cb = page.getByRole('checkbox', { name: /Remind me/ }); if (!(await cb.isChecked())) await cb.check({ timeout: 4000 }) })
+    await step('A3 → tick reminder', async () => { const cb = page.getByRole('switch', { name: /Remind me/ }); if (!(await cb.isChecked())) await cb.check({ timeout: 4000 }) })
     await step('A3 → Pay', () => tap('button', /^Pay /))
     await step('A3u → UPI app', async () => { await tap('button', /UPI app 1/); await page.waitForURL(/ordered/, { timeout: 8000 }) })
     await step('A4 → Done', () => tap('button', 'Done'))
@@ -241,8 +241,8 @@ for (const [w, h] of SIZES) {
   const { ctx, page } = await newPage(360, 800, bad)
   await page.route(/symbols.*\.woff2/, async (r) => { await new Promise((s) => setTimeout(s, 2000)); await r.continue() })
   await page.goto(base + '#/app/consent', { waitUntil: 'commit' })
-  await page.waitForSelector('.icon', { timeout: 5000 })
-  const before = await page.evaluate(() => ({ ready: document.documentElement.classList.contains('icons-ready'), color: getComputedStyle(document.querySelector('.icon')).color }))
+  await page.waitForSelector('main .icon', { timeout: 5000 })
+  const before = await page.evaluate(() => ({ ready: document.documentElement.classList.contains('icons-ready'), color: getComputedStyle(document.querySelector('main .icon')).color }))
   await page.screenshot({ path: `${out}/icons-slow-font-before.png` })
   await page.waitForFunction(() => document.documentElement.classList.contains('icons-ready'), null, { timeout: 8000 }).catch(() => {})
   await settle(page, 300)

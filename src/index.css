@@ -104,6 +104,8 @@
     }
     .demo-fab { display: none; }
   }
+  /* Never over an open sheet (the overlay root holds every sheet). */
+  #overlay-root:not(:empty) ~ .demo-fab { display: none; }
   /* Size container so screens can size against the screen itself (A1 hero = 62cqh, like the unlock clip). */
   .phone-safe { position: absolute; inset: 0; container-type: size; }
   @media (max-width: 499.98px) {

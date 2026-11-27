@@ -96,3 +96,31 @@ LS2 and LS3 on the live walk: no ₹ and no family names. Headlines are 3 words 
 The happy path seeds 3 of 3 votes with the reviewer panel's "Simulate votes", because the vote page records one vote per visitor. That is the intended demo route.
 
 **Not covered here:** a physical Android phone. The 412 × 915 run is Chromium emulation. On a real phone, open the link, then use Chrome ⋮ → Add to home screen to check full-screen mode.
+
+---
+
+# Step 11 · UI refinement (quiet editorial) · re-run
+
+Every screen was relaid out (tokens, lock card, app screens, sheets, real-phone rendering), so the §12 checks were run again on the dev build at **360 × 800** and **412 × 915**. Logic, copy keys and guardrail tests are unchanged apart from the additions listed in `docs/decisions.md` (11a–11e).
+
+| Check | Result |
+|---|---|
+| `npm test` | 120 passing (adds: lock-hint flag, `familyApproves`, new lock strings in the A8 copy test) |
+| `tsc -b` · `oxlint` · `vite build` | clean · clean · built |
+| `scripts/qa-walk.mjs`, 18 routes × 2 sizes | 0 targets < 48 dp, 0 spacing conflicts, 0 unnamed controls, 0 missing alt, 0 broken images, 0 raw icon names, 0 horizontal overflow, 0 timer or scarcity words |
+| Happy path by tapping (qa-walk), both sizes | all steps ✓, including the A3 reminder (now a switch) → LS3 |
+| `scripts/flows-11.mjs` (every A1 sheet, swap + Undo, share, chat, votes, UPI, A4, Done) | 19 steps, 0 console errors, at 360 × 800, 412 × 915 and with reduced motion |
+| Reviewer edge toggles | 7 / 7 at both sizes |
+| 200 % text, LS1 | card grows (CTA wraps under the headline, "Styled by Glance AI" wraps, never truncates); 0 clipped, scrollable, no overflow |
+| Lock text contrast (`lock-text-contrast.mjs`) | all ≥ 4.5:1; lowest 6.76:1 (LS0 clock, phone mode); 5.18:1 on the clock inside the laptop frame |
+| Lock card size | 86 dp tall at 360 × 800 (target ≤ 92); head to mojaris visible above it at both sizes |
+| Real phone (`scripts/phone-11.mjs`, simulated 28 / 20 dp insets) | no mock status / gesture bars, screen colour painted into the insets, theme-color #000 on lock + A1 and #FBF8F4 in the app, Demo tab 48 × 56 on the right edge (hidden on W1, laptop and while a sheet is open) |
+
+**Before / after:** `node scripts/shots-all.mjs shots/11 before` (taken on 53510cd, before 11a) and `… shots/11 after --412`.
+
+**Fixed during the re-run (the biggest)**
+1. 200 % text: the CTA squeezed the headline and "Styled by Glance AI" truncated (an A7 risk). The card row now wraps and the meta line wraps.
+2. The vote line ("Votes in · 3 of 3") sat half under A1's sticky bar. It now rides on the bar (B5).
+3. The new Demo edge tab overlapped A5 switch rows (qa-walk spacing). It now sits 40 % down over imagery and 72 % down on app screens, and hides while a sheet is open. The hotspot label no longer overlaps its dot's 48 dp box.
+
+**Not testable here:** `display-mode: fullscreen` (installed from the home screen) can't be emulated in Playwright; the mock bars come back there by CSS and need a check on the device.

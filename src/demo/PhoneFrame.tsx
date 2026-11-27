@@ -44,7 +44,7 @@ export function PhoneFrame() {
             </main>
             <div id={OVERLAY_ROOT_ID} className="pointer-events-none absolute inset-0 z-30 [&>*]:pointer-events-auto" />
             <GestureBar tone={lock ? 'light' : 'dark'} className="frame-bar gesture-bar pointer-events-none absolute inset-x-0 bottom-0 z-50" />
-            {!web && <DemoButton />}
+            {!web && <DemoButton overImage={lock || hero} />}
           </div>
         </div>
       </div>
@@ -57,10 +57,10 @@ export function PhoneFrame() {
 
 /**
  * Below laptop width the reviewer panel can't sit beside the frame: a small translucent tab on the right edge
- * (24 × 56 dp visual, 48 dp target), 40 % down, clear of the status bar, app bars and bottom actions, opens it as a
- * sheet. Not on W1, which is the family's own page.
+ * (24 × 56 dp visual, 48 dp target), 40 % down over imagery (lock screens, the A1 hero) and 72 % down on app screens (below
+ * every list, clear of the lock card and the A1 strip), opens it as a sheet. It hides while any sheet is open, so it never sits on sheet rows. Not on W1, which is the family's own page.
  */
-function DemoButton() {
+function DemoButton({ overImage }: { overImage: boolean }) {
   const [open, setOpen] = useState(false)
   return (
     <>
@@ -68,7 +68,7 @@ function DemoButton() {
         type="button"
         aria-label="Open demo controls"
         onClick={() => setOpen(true)}
-        className="demo-fab absolute right-0 top-[40%] z-[60] h-14 w-touch items-center justify-end focus-visible:outline-none [&:focus-visible>span]:outline [&:focus-visible>span]:outline-2 [&:focus-visible>span]:outline-lock-text"
+        className={`demo-fab absolute right-0 ${overImage ? 'top-[40%]' : 'top-[72%]'} z-[60] h-14 w-touch items-center justify-end focus-visible:outline-none [&:focus-visible>span]:outline [&:focus-visible>span]:outline-2 [&:focus-visible>span]:outline-lock-text`}
       >
         <span className="flex h-14 w-6 items-center justify-center rounded-l-m bg-lock-chip-bg text-lock-text backdrop-blur-[20px]">
           <Icon name="tune" size="s" />

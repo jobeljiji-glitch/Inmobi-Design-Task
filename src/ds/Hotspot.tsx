@@ -37,7 +37,7 @@ export function Hotspot({ label, icon, open, onToggle, onAction, side = 'right',
           type="button"
           onClick={onAction ?? onToggle}
           className={`group absolute top-1/2 flex min-h-touch -translate-y-1/2 items-center focus-visible:outline-none ${
-            side === 'left' ? 'right-10' : 'left-10'
+            side === 'left' ? 'right-12' : 'left-12'
           }`}
         >
           <span className="type-label-m inline-flex min-h-[1.75rem] items-center gap-1 whitespace-nowrap rounded-full bg-lock-chip-bg py-1 pl-2 pr-3 text-lock-text backdrop-blur-[20px] group-focus-visible:outline group-focus-visible:outline-2 group-focus-visible:outline-lock-text">

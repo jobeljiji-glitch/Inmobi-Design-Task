@@ -34,7 +34,9 @@ function PermissionRow({ i, k, onInfo }: { i: number; k: keyof ConsentT; onInfo:
       <Icon name={copy.a0Extra.icons[i]} className="shrink-0 text-on-surface-variant" />
       <label htmlFor={id} className="min-w-0 flex-1 cursor-pointer">
         <span className="type-body-m block font-medium text-on-surface">{title}</span>
-        <span className="type-label-m block font-normal text-on-surface-variant">{purpose}</span>
+        <span id={`${id}-purpose`} className="type-label-m block font-normal text-on-surface-variant">
+          {purpose}
+        </span>
       </label>
       <IconButton icon="info" aria-label={copy.a0Extra.learnMoreAria(title)} onClick={onInfo} />
       <span className="relative flex h-touch shrink-0 items-center">
@@ -42,6 +44,8 @@ function PermissionRow({ i, k, onInfo }: { i: number; k: keyof ConsentT; onInfo:
           id={id}
           type="checkbox"
           role="switch"
+          aria-label={title}
+          aria-describedby={`${id}-purpose`}
           checked={on}
           onChange={(e) => dispatch({ type: 'setConsent', patch: { [k]: e.target.checked } })}
           className="peer absolute inset-0 cursor-pointer appearance-none rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
