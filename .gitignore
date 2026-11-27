@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-ssr/
+
+# Screenshots
+shots/
+
+# Editor
+.vscode/
+*.local
+
+# OS
+.DS_Store
+Thumbs.db
+debug.log
+*.log
+
+# TypeScript
+*.tsbuildinfo
+
+# Vitest / Playwright
+coverage/
+test-results/
+playwright-report/
+
+# Env
+.env*
