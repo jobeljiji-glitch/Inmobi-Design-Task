@@ -26,3 +26,15 @@
 - 27 Nov: Snackbar has no auto-dismiss timer in the DS (no countdowns); callers decide when it goes away.
 - 27 Nov: copy.ts keeps §8 strings verbatim; option lists split into arrays; longpress.undo also split into undoMessage + undoAction for the Snackbar; a5.show split into label + options.
 - 27 Nov: scripts/shot.mjs gained --full, --text200 and PORT env.
+- 27 Nov: Lock heroes use the PNGs directly via src/screens/lock/assets.ts (prompt 08 swaps to webp there). LS3 uses 03, never 06 (busy top behind the clock).
+- 27 Nov: 03 full-bleed, object-position bottom, no scale: at 360×800 the clock digits end ~160 dp and his hair starts ~176 dp (412×915: ~201 dp), so they don't touch.
+- 27 Nov: Kit --lock-scrim-top is too weak (white ≈1.2:1 over 03's fairy lights, ≈1.6:1 on 07's sky). Added --lock-scrim-clock (.56 black, solid to 176 dp) + eased fade (40 dp over the look, 80 dp over 07). Measured worst pixel with scripts/lock-contrast.mjs: 03 4.94:1, 07 6.98:1 at both 360×800 and 412×915. The band is sized in rem so it grows with 200 % text.
+- 27 Nov: Hide-my-photo uses products/j1-jacket.jpg on --lock-flatlay-bg as a stand-in until 08-flatlay-j1 exists (TODO in assets.ts).
+- 27 Nov: Cricket card (LS1, LS2 only) is a dark tonal gradient + neutral icon, no photo, no team names; "Open scorecard" plays the unlock pulse and stays on the lock screen.
+- 27 Nov: Lock copy not in §8 lives in copy.lockExtra: ambient pill, snackbar lines for Not for this event / Fewer like this, LS3 dismiss = "Not now", cricket strings, wallpaper/flat-lay alt text.
+- 27 Nov: Revisiting the same moment (refresh, jump list) is one showing: src/logic/lock.ts ignores 'shown' for that card at that instant, so caps don't hide the card on reload.
+- 27 Nov: LS2 shows "Family says yes" whenever visited directly; vote / cut-off gating and the try-another variant come with S6.
+- 27 Nov: "Turn off on lock screen" records intent and navigates to /app/settings?focus=off (no snackbar there); the other three items show a snackbar with Undo, no auto-dismiss timer.
+- 27 Nov: Unlock = 400 ms fingerprint pulse (card fades so the hint stands alone), then the look image clips to the top 62 % (HERO_HEIGHT, layoutId look-hero in src/screens/shared/hero.ts) and the app opens; A1 must render its hero to match. Reduced motion: straight to the app.
+- 27 Nov: PhoneFrame is route-aware: /lock/* is full-bleed with a white status bar (no time) and gesture pill; the lock column starts below the status bar so 200 % text scrolls instead of running under it.
+- 27 Nov: GlanceCard long-press now cancels after 8 px of movement so a swipe never opens the menu.

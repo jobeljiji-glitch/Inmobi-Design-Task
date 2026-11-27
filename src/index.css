@@ -83,3 +83,12 @@
     }
   }
 }
+
+/* Lock screen (src/screens/lock) */
+@layer components {
+  /* Solid clock band: status bar + 32 dp + date line + clock (ends at 176 dp). rem parts grow with text size so the
+     scrim always covers the clock. */
+  .lock-clock-band { height: calc(var(--status-h) + 2rem + 1.5rem + 5.5rem); }
+  /* 03 full-bleed: anchored bottom so his feet and the card area stay put. */
+  .lock-hero { object-position: 50% 100%; }
+}

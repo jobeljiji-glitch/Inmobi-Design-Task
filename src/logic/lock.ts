@@ -1,0 +1,35 @@
+import { canShowCard } from './caps'
+import type { CardEvent, Instant, ScenarioPoint, Settings } from './types'
+
+/** What the lock screen shows in its card slot. */
+export type LockView = 'card' | 'pill' | 'wallpaper'
+
+/**
+ * Re-entering the same simulated moment (refresh, jump list, back) is the same showing, not a new one:
+ * ignore 'shown' events for this card at this instant so the daily / event caps don't hide it.
+ */
+export const historyBefore = (history: CardEvent[], card: string, now: Instant) =>
+  history.filter((h) => !(h.action === 'shown' && h.card === card && h.at === now))
+
+/** True if this card was already recorded as shown at this instant (so don't record it twice). */
+export const alreadyShown = (history: CardEvent[], card: string, now: Instant) =>
+  history.some((h) => h.action === 'shown' && h.card === card && h.at === now)
+
+/**
+ * LS0 is after the event: family wallpaper only. Otherwise the caps decide: card, the quiet pill
+ * ("Show me less"), or nothing. Dismissals land in the history, so Not now / Not for this event hide the
+ * card, Fewer like this leaves the pill, and Undo (which restores the history) brings the card back.
+ */
+export function lockView(input: {
+  point: ScenarioPoint
+  history: CardEvent[]
+  now: Instant
+  settings: Settings
+  eventId: string
+}): LockView {
+  const { point, history, now, settings, eventId } = input
+  if (point === 'ls0') return 'wallpaper'
+  const d = canShowCard(historyBefore(history, point, now), now, settings, eventId)
+  if (!d.show) return 'wallpaper'
+  return d.variant === 'chip' ? 'pill' : 'card'
+}

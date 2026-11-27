@@ -358,7 +358,7 @@ The palette takes its warmth from the sangeet image (marigold and dusk). Every t
 | worth.looks | 2 looks this weekend |
 | worth.looks.sub | Sangeet + wedding, and office functions after |
 | worth.trend | Price steady for 30 days |
-| worth.trend.sub | No sale expected before your event |
+| worth.trend.sub | No sale announced before your event |
 | worth.alt | A ₹1,148 option exists (4.1★) |
 | worth.alt.sub | Thinner fabric, no known brand. We picked Fabindia for fit and finish. |
 | worth.disclosure | Why this, and who earns: Glance earns a small commission from Myntra if you buy. No brand paid to be shown here. |
@@ -467,7 +467,7 @@ The palette takes its warmth from the sangeet image (marigold and dusk). Every t
       "price": 1699, "url": "https://www.myntra.com/nehru-jackets/fabindia/fabindia-men-pure-cotton-nehru-jacket/37341932/buy",
       "packshot": "/img/products/j1.webp", "renders": { "sangeet": "/img/sanjay/03-sangeet-j1.webp", "wedding": "/img/sanjay/06-wedding-j1.webp" },
       "fit": { "shoulders": "true to size", "waist": "relaxed", "length": "hip length" },
-      "arrives": "2026-12-03", "priceHistoryIllustrative": [1999, 1899, 1799, 1699, 1699, 1699] },
+      "arrives": "2026-12-03", "priceHistoryIllustrative": [1699, 1699, 1699, 1699, 1699, 1699] },
     { "id": "j2", "role": "step", "label": "A step further", "name": "Printed Cotton Woven Nehru Jacket", "brand": "Fabindia", "store": "Myntra",
       "price": 1899, "url": "https://www.myntra.com/nehru-jackets/fabindia/fabindia-printed-cotton-woven-nehru-jackets/44836806/buy",
       "packshot": "/img/products/j2.webp", "renders": { "sangeet": "/img/sanjay/04-sangeet-j2.webp" }, "arrives": "2026-12-03" },

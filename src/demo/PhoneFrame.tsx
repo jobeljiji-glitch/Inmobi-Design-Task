@@ -1,23 +1,26 @@
-import { Outlet } from 'react-router-dom'
+import { Outlet, useLocation } from 'react-router-dom'
 import { StatusBar, GestureBar, OVERLAY_ROOT_ID } from '../ds'
 
 /**
  * Laptop (≥ 500 px): 360 × 800 screen inside a 10 dp bezel, outer radius 36, centred.
  * Phone (< 500 px): no frame, fills the viewport (100dvh); content sits inside the safe-area insets.
  * Sheets and snackbars portal into the overlay root so they stay inside the screen.
+ * Lock routes are full-bleed (the image runs under the status and gesture bars, which turn white).
  */
 export function PhoneFrame() {
+  const { pathname } = useLocation()
+  const lock = pathname.startsWith('/lock/')
   return (
     <div className="phone-stage">
       <div className="phone-bezel">
-        <div className="phone-screen bg-surface">
+        <div className={`phone-screen ${lock ? 'bg-device-screen' : 'bg-surface'}`}>
           <div className="phone-safe">
-            <StatusBar />
-            <main className="absolute inset-0 overflow-y-auto pb-gesture pt-status">
+            <StatusBar tone={lock ? 'light' : 'dark'} hideTime={lock} />
+            <main className={lock ? 'absolute inset-0 overflow-hidden' : 'absolute inset-0 overflow-y-auto pb-gesture pt-status'}>
               <Outlet />
             </main>
             <div id={OVERLAY_ROOT_ID} className="pointer-events-none absolute inset-0 z-30 [&>*]:pointer-events-auto" />
-            <GestureBar className="pointer-events-none absolute inset-x-0 bottom-0 z-50" />
+            <GestureBar tone={lock ? 'light' : 'dark'} className="pointer-events-none absolute inset-x-0 bottom-0 z-50" />
           </div>
         </div>
       </div>

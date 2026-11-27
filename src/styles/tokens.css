@@ -87,3 +87,15 @@
   --sheet-handle-w: 2rem; --sheet-handle-h: 0.25rem;
   --app-bar-h: 4rem;
 }
+
+/* Added in src only (see docs/decisions.md): lock screen, step 03. The kit's --lock-scrim-top (.45 → 0 by 28 %)
+   gives ~1.2:1 for white over the fairy lights in 03 and ~1.9:1 on 07's sky. The clock band gets a solid
+   .56 black (≥ 4.9:1 over pure white), then fades out below the clock. Measured: scripts/lock-contrast.mjs. */
+:root {
+  --lock-scrim-clock: rgba(0, 0, 0, 0.56);
+  --lock-scrim-clock-fade: linear-gradient(180deg, rgba(0,0,0,.56) 0%, rgba(0,0,0,.4) 20%, rgba(0,0,0,.24) 42%, rgba(0,0,0,.1) 68%, rgba(0,0,0,0) 100%);
+  --lock-flatlay-bg: #2A241D;                                       /* hide-my-photo backdrop (= card bg, opaque) */
+  --lock-wallpaper-fallback: linear-gradient(180deg, #6B4E16 0%, #C98A4B 55%, #F3C58E 100%); /* if 07 is missing */
+  --lock-cricket-bg: linear-gradient(160deg, #1F3B2C 0%, #12241A 60%, #0B1610 100%);         /* dark tonal green */
+  --lock-dot: rgba(255, 255, 255, 0.5);
+}

@@ -20,6 +20,7 @@ type Props = {
 }
 
 const LONG_PRESS_MS = 500
+const TOUCH_SLOP_PX = 8
 
 function guard(p: Props) {
   if (!import.meta.env.DEV) return
@@ -39,12 +40,22 @@ export function GlanceCard(props: Props) {
   const { eyebrow, headline, sub, primary, secondary, onMore, className = '' } = props
   guard(props)
   const timer = useRef<number | undefined>(undefined)
+  const origin = useRef<{ x: number; y: number } | null>(null)
 
-  const clear = () => window.clearTimeout(timer.current)
+  const clear = () => {
+    window.clearTimeout(timer.current)
+    origin.current = null
+  }
   const start = (e: PointerEvent) => {
     if (!onMore || (e.target as HTMLElement).closest('button')) return
     clear()
+    origin.current = { x: e.clientX, y: e.clientY }
     timer.current = window.setTimeout(onMore, LONG_PRESS_MS)
+  }
+  // A swipe is not a long-press: cancel once the finger moves more than the touch slop.
+  const move = (e: PointerEvent) => {
+    const o = origin.current
+    if (o && Math.hypot(e.clientX - o.x, e.clientY - o.y) > TOUCH_SLOP_PX) clear()
   }
 
   return (
@@ -54,6 +65,7 @@ export function GlanceCard(props: Props) {
         aria-roledescription="Glance card"
         aria-label={headline}
         onPointerDown={start}
+        onPointerMove={move}
         onPointerUp={clear}
         onPointerLeave={clear}
         onPointerCancel={clear}

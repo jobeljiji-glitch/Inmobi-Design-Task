@@ -10,3 +10,10 @@ export const pointForLock = (n: string | undefined): ScenarioPoint =>
 export const clockLabel = (p: ScenarioPoint): string => look.lockTimes[p]
 
 export { SCENARIO_TIMES }
+
+/** "Sat 29 Nov · 7:42" → { date: "Sat, 29 Nov", time: "7:42" } for the lock clock. */
+export const lockClockParts = (p: ScenarioPoint) => {
+  const [d, time] = clockLabel(p).split(' · ')
+  const [wd, ...rest] = d.split(' ')
+  return { date: `${wd}, ${rest.join(' ')}`, time }
+}

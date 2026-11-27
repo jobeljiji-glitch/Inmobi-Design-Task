@@ -36,6 +36,29 @@ export const copy = {
   unlock: {
     hint: 'Unlock to continue',
   },
+  /** Not in BUILD_KIT §8: lock-screen strings added in step 03 (see docs/decisions.md). */
+  lockExtra: {
+    ls3Dismiss: 'Not now',
+    /** "Show me less" mode: one quiet pill on the family photo instead of the card. */
+    ambient: "Look ready for Rohan's wedding",
+    /** Snackbar lines for the other long-press items (Not now uses longpress.undoMessage). */
+    done: {
+      notForEvent: 'Hidden for this event.',
+      fewer: "You'll see fewer of these.",
+    },
+    deckLabel: 'Glance cards',
+    dotLabel: (i: number, n: number) => `Glance card ${i} of ${n}`,
+    cricket: {
+      eyebrow: 'LIVE · CRICKET',
+      headline: '2nd ODI: 214 for 3',
+      sub: '38 overs · chase on',
+      cta: 'Open scorecard',
+    },
+    alt: {
+      family: 'Your wallpaper: family walking on a beach at sunset.',
+      flatlay: 'The maroon cotton Nehru jacket over a cream kurta.',
+    },
+  },
   a1: {
     title: "Rohan's wedding",
     dates: 'Sat 6 – Sun 7 Dec · Nashik',
@@ -64,7 +87,7 @@ export const copy = {
     looks: '2 looks this weekend',
     looksSub: 'Sangeet + wedding, and office functions after',
     trend: 'Price steady for 30 days',
-    trendSub: 'No sale expected before your event',
+    trendSub: 'No sale announced before your event',
     alt: 'A ₹1,148 option exists (4.1★)',
     altSub: 'Thinner fabric, no known brand. We picked Fabindia for fit and finish.',
     disclosure:

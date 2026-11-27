@@ -38,6 +38,9 @@ export default {
         'cta-bg': v('lock-cta-bg'),
         'cta-fg': v('lock-cta-fg'),
         'chip-bg': v('lock-chip-bg'),
+        'scrim-clock': v('lock-scrim-clock'),
+        'flatlay-bg': v('lock-flatlay-bg'),
+        dot: v('lock-dot'),
       },
       device: {
         bezel: v('device-bezel'),
@@ -88,6 +91,9 @@ export default {
       backgroundImage: {
         'lock-scrim-top': v('lock-scrim-top'),
         'lock-scrim-bottom': v('lock-scrim-bottom'),
+        'lock-scrim-clock-fade': v('lock-scrim-clock-fade'),
+        'lock-wallpaper-fallback': v('lock-wallpaper-fallback'),
+        'lock-cricket': v('lock-cricket-bg'),
       },
       boxShadow: {
         e1: v('e-1'),
