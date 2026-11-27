@@ -93,6 +93,12 @@ export const RESEARCH: { icon: IconName; stat: string; title: string; body: stri
 
 export const TENSIONS: { id: string; tension: string; evidence: string; side: string }[] = [
   {
+    id: '01',
+    tension: 'Why hand over a photo?',
+    evidence: 'People value personalisation but worry about privacy (Awad & Krishnan, 2006).',
+    side: 'Give value before asking. Three separate, skippable permissions; the photo is optional, and without it the card shows the jacket only.',
+  },
+  {
     id: '02',
     tension: "Doesn't look like me, or flatters me",
     evidence: 'Unmet expectations lead to dissatisfaction (Oliver, 1980), and in fashion that becomes a return. Reviews call renders "eerie" and distorted.',
@@ -103,12 +109,6 @@ export const TENSIONS: { id: string; tension: string; evidence: string; side: st
     tension: 'Public lock screen: what shows, who decides',
     evidence: 'Shoulder surfing is common, and people notice it in only 7 % of cases (Eiband et al., CHI 2017). Family photos are the top wallpaper choice.',
     side: 'His lock screen. No price and no family names on it; Hide my photo swaps in a flat-lay; the family photo is what\'s left after the event.',
-  },
-  {
-    id: '01',
-    tension: 'Why hand over a photo?',
-    evidence: 'People value personalisation but worry about privacy (Awad & Krishnan, 2006).',
-    side: 'Give value before asking. Three separate, skippable permissions; the photo is optional, and without it the card shows the jacket only.',
   },
   {
     id: '04',
