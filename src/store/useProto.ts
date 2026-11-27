@@ -99,3 +99,6 @@ export const selectCheckout = (s: ProtoState) =>
       cutOffPassed: s.edges.cutOffPassed,
     },
   )
+
+// Dev only: lets scripts/checkout-states.mjs change state while a screen is open (e.g. price moves before Pay).
+if (import.meta.env.DEV) (window as unknown as { __proto?: { dispatch: typeof dispatch } }).__proto = { dispatch }

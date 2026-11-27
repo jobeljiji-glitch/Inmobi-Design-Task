@@ -25,6 +25,8 @@ export default {
       outline: v('md-outline'),
       'outline-variant': v('md-outline-variant'),
       success: v('md-success'),
+      'success-container': v('md-success-container'),
+      'on-success-container': v('md-on-success-container'),
       error: v('md-error'),
       scrim: v('md-scrim'),
       'inverse-surface': v('md-inverse-surface'),

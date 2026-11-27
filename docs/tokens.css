@@ -17,6 +17,8 @@
   --md-outline: #82766A;
   --md-outline-variant: #D4C4B5;
   --md-success: #2E6B3F;
+  --md-success-container: #C8EFCF;     /* tonal success (A3 delivery banner) */
+  --md-on-success-container: #002110;
   --md-error: #BA1A1A;
   --md-scrim: rgba(0, 0, 0, 0.32);
 

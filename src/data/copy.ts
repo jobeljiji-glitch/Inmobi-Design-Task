@@ -225,7 +225,8 @@ export const copy = {
     item: (id: string, size: string, brand: string, price: number) =>
       `${copy.a3Extra.itemName(id)} · ${size} · ${brand} · ${formatINR(price)}`,
     delivery: (day: string, leaveDay: string) => `Arrives ${day} · before you leave on ${leaveDay}`,
-    total: (price: number) => `Total ${formatINR(price)}`,
+    totalLabel: 'Total',
+    total: (price: number) => `${copy.a3Extra.totalLabel} ${formatINR(price)}`,
     cta: (price: number) => `Pay ${formatINR(price)} via UPI`,
     owned: { o1: 'Cream kurta · Yours, not added', o4: 'Tan mojaris · Yours, not added' } as Record<string, string>,
     ownedAria: 'Already yours, not in the cart',

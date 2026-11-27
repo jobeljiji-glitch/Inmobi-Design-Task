@@ -60,3 +60,15 @@
 - 28 Nov: Chat mock = full-screen in-phone overlay with its own status bar; the message waits in the composer and Send posts it (sendToFamily), then "Back to Glance" → A1. The link card in the chat opens /v/sanjay so the happy path reaches W1.
 - 28 Nov: A1 shows a compact vote line above the action bar after sending: "Waiting for votes · n of 3", "Votes in · n of 3" once closed with votes (kept to one 24 dp line so the Fit row stays visible at 360 × 800).
 - 28 Nov: Reviewer "Simulate votes" (0 → 2 → 3 of 3 over 1.5 s, follows the try-another edge) and a "Hide my photo" switch live on the reviewer start page (/); "Go to lock screen (Mon)" appears at 3 of 3.
+- 28 Nov (step 06): LS2 honesty: "Family says yes" needs a majority of the whole family (yes > half: 2 of 3, 3 of 3). After the vote closes with fewer yes votes, LS2 shows the try-another card if most votes cast said try another, otherwise no Glance 2 (family photo only). votes.ts glance2Variant, tested.
+- 28 Nov: Added owned item o4 "Tan mojaris" (sangeet + wedding) to look.json, since LS3 already names them. Checkout lists kurta + mojaris as "Yours, not added" (a3Extra.owned) and never puts them in the cart (checkout.ts ownedFor).
+- 28 Nov: Owned rows use a neutral icon tile (checkroom / steps) with a ✓ instead of a photo, because no picture of his own clothes exists. Text + icon, never colour alone.
+- 28 Nov: Re-check before Pay (checkout.ts recheck): Pay compares what he saw with a fresh price/stock check. If the piece or price moved, it doesn't open UPI; it shows "We checked again just now. Review the new total, then pay." and the new total, and a second tap pays.
+- 28 Nov: Story calendar: look.json dates are 2026 but the kit's weekdays (Sat 29 Nov, Wed 3 Dec, Fri travel) follow 2025. time.ts formatDay counts weekdays from LS1 = Sat 29 Nov, so the delivery lines match §8 exactly.
+- 28 Nov: Price-changed notice sits above the total (kit); the sold-out swap notice sits above the item. The sold-out swap to j3 reads "Arrives Thu 4 Dec · before you leave on Fri" (j3 arrives 4 Dec).
+- 28 Nov: New tokens --md-success-container / --md-on-success-container (M3 green tonal) for the A3 delivery banner and A4 check.
+- 28 Nov: UPI (simulated): 3 generic rows "UPI app 1/2/3", no app names, logos or inputs. The tapped row shows "Processing…" for a fixed 1 s (no countdown), then A4. Esc/scrim/Cancel cancels with nothing bought. The reducer ignores a second purchase.
+- 28 Nov: Late state (cut-off passed) has no item, total or Pay. a3.late is a link to /app/look (the look with his own kurta).
+- 28 Nov: A4 puts "Your lock screen goes back to your photo after the wedding" above the Sunday card so it shows without scrolling at 360 × 800. The 06 image is cropped 4:3. j2/j3 (no wedding render) show their packshot.
+- 28 Nov: LS3 is opt-in: lock.ts shows it only if purchased && remindMe. Ordered → Done goes to /lock/3 with the reminder, else /lock/0. LS0 stays family photo only.
+- 28 Nov: Dev-only window.__proto.dispatch (useProto.ts, import.meta.env.DEV) lets scripts/checkout-states.mjs change state while a screen is open. Not in production builds.
