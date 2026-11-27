@@ -8,11 +8,11 @@
 | --- | --- |
 | 01 | none |
 | 02 | 01 |
-| 03 | 01, 02, `products/j1.jpg` |
-| 04 / 05 | 03, `products/j2.jpg` or `products/j3.jpg` |
-| 06 | 01, 02, `products/j1.jpg` |
+| 03 | 01, 02, `products/j1-jacket.jpg` |
+| 04 / 05 | 03, `products/j2-jacket.jpg` or `products/j3-jacket.jpg` |
+| 06 | 01, 02, `products/j1-jacket.jpg` |
 | 07 | none |
-| 08 | `products/j1.jpg` |
+| 08 | `products/j1-jacket.jpg` |
 | 09 | none |
 | 10 | 03 |
 

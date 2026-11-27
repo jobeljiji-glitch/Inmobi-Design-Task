@@ -27,6 +27,9 @@ export default {
       success: v('md-success'),
       error: v('md-error'),
       scrim: v('md-scrim'),
+      'inverse-surface': v('md-inverse-surface'),
+      'inverse-on-surface': v('md-inverse-on-surface'),
+      'inverse-primary': v('md-inverse-primary'),
       lock: {
         text: v('lock-text'),
         'text-muted': v('lock-text-muted'),
@@ -34,6 +37,7 @@ export default {
         'card-border': v('lock-card-border'),
         'cta-bg': v('lock-cta-bg'),
         'cta-fg': v('lock-cta-fg'),
+        'chip-bg': v('lock-chip-bg'),
       },
       device: {
         bezel: v('device-bezel'),
@@ -64,9 +68,14 @@ export default {
       // Larger steps on the same 4 dp grid
       10: 'calc(var(--s-1) * 10)',
       12: 'calc(var(--s-1) * 12)',
+      14: 'calc(var(--s-1) * 14)',
       16: 'calc(var(--s-1) * 16)',
       20: 'calc(var(--s-1) * 20)',
       touch: v('touch-min'),
+      'app-bar': v('app-bar-h'),
+      'icon-s': v('icon-s'),
+      'icon-m': v('icon-m'),
+      'icon-l': v('icon-l'),
       status: v('status-h'),
       gesture: v('gesture-h'),
       'frame-w': v('frame-w'),

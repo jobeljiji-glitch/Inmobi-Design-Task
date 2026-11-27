@@ -18,3 +18,11 @@
 - 27 Nov: Price-changed edge adds ₹60 to the chosen piece (j1 ₹2,239 → ₹2,299 as in the copy at the time; now ₹1,699 → ₹1,759); skipped when sold out is also on.
 - 27 Nov: Store = Zustand `persist` over the pure reducer in src/logic/reducer.ts; localStorage wrapped in try/catch; every dismiss and swap is undoable via one snapshot.
 - 27 Nov (evening, live re-check): original j1/j2/j3 were sold out in L on Myntra. Replaced with in-stock Fabindia pieces: j1 Men Pure Cotton Nehru Jacket, maroon, ₹1,699 (MRP ₹1,999); j2 Printed Cotton Woven, mustard, ₹1,899 (MRP ₹2,499); j3 Woven Design Pure Wool, black, ₹1,819 (MRP ₹3,499). r1 Vastraa Fusion now ₹1,148, 4.1★, 1,541 ratings, listed as Checkered. Price-changed edge is now ₹1,699 → ₹1,759; sold-out swap lands on j3 at ₹1,819.
+- 27 Nov: Type, spacing and touch-min tokens in src are rem (16 px root = kit px values) so 200 % text scaling works; device chrome (frame, status 32, gesture 24, radii) stays px.
+- 27 Nov: Added src-only tokens --md-inverse-surface/-on-surface/-primary (Snackbar, M3 inverse roles), --lock-chip-bg (= card bg), --lock-date, --icon-s/m/l, --sheet-handle-w/h, --app-bar-h; Tailwind spacing 14.
+- 27 Nov: GlanceCard always renders the "Styled by Glance AI" chip and has no price slot (A7/A8 by construction); dev build warns on > 6-word headlines and errors on any "₹".
+- 27 Nov: Lock contrast measured on 03-sangeet-j1.png under the LS1 card, ignoring the bottom scrim (worst case): white 6.68:1, muted 5.16:1; white on chip/card bg passes even over pure white.
+- 27 Nov: Sheets portal into #overlay-root inside the phone screen (fallback: fixed on body); swipe-down closes from the drag handle only so sheet content can scroll.
+- 27 Nov: Snackbar has no auto-dismiss timer in the DS (no countdowns); callers decide when it goes away.
+- 27 Nov: copy.ts keeps §8 strings verbatim; option lists split into arrays; longpress.undo also split into undoMessage + undoAction for the Snackbar; a5.show split into label + options.
+- 27 Nov: scripts/shot.mjs gained --full, --text200 and PORT env.

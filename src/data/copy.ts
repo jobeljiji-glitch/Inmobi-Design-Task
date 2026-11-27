@@ -1,0 +1,155 @@
+/**
+ * Copy deck: every string from BUILD_KIT §8, verbatim, grouped by screen.
+ * Cells that list options (separated by " · " or " / " in the kit) are arrays here.
+ */
+export const copy = {
+  lock: {
+    label: 'Styled by Glance AI',
+  },
+  ls1: {
+    eyebrow: 'SAT 6 – SUN 7 DEC',
+    headline: "Rohan's wedding: just add a jacket",
+    sub: 'Goes over your cream kurta',
+    cta: 'See the look',
+    dismiss: 'Not now',
+  },
+  ls2: {
+    eyebrow: "ROHAN'S WEDDING",
+    headline: 'Family says yes',
+    sub: '3 of 3 · arrives Wed if you order today',
+    cta: 'Buy in L',
+  },
+  ls3: {
+    eyebrow: 'TONIGHT · SANGEET',
+    headline: 'Jacket over your cream kurta',
+    sub: 'Tan mojaris. Have a great evening.',
+    cta: 'Open look',
+  },
+  longpress: {
+    title: 'Glance AI styling',
+    items: ['Not now (until tomorrow)', 'Not for this event', 'Fewer like this', 'Turn off on lock screen'],
+    undo: 'Hidden until tomorrow. Undo',
+    /** The same line split for the Snackbar: message + action. */
+    undoMessage: 'Hidden until tomorrow.',
+    undoAction: 'Undo',
+  },
+  unlock: {
+    hint: 'Unlock to continue',
+  },
+  a1: {
+    title: "Rohan's wedding",
+    dates: 'Sat 6 – Sun 7 Dec · Nashik',
+    tag: { new: 'New · ₹1,699', yours: 'Yours' },
+    toggle: ['Sangeet', 'Wedding'],
+    why: {
+      sangeet:
+        'Festive, not flashy. Your cream kurta stays; the jacket makes it an occasion. Nashik evenings are cool, so a jacket helps.',
+      wedding: 'Same jacket over your white shirt for the morning ceremony. One buy, two looks.',
+    },
+    row: { worth: 'Worth it? · ₹1,699', fit: 'Fit · L, from orders you kept' },
+    cta: 'Ask family',
+    secondary: 'Buy',
+    preview: 'Preview, not a photo',
+    ownedAlt:
+      'You already own a navy blazer that works with your kurta. No need to buy. See how to wear it →',
+    alt: {
+      sangeet: 'Preview: you in a woven Nehru jacket over your cream kurta at an evening sangeet.',
+      wedding: 'Preview: you in the same jacket over a white shirt at a morning wedding.',
+    },
+  },
+  worth: {
+    title: 'Is it worth it?',
+    price: '₹1,699 on Myntra',
+    priceSub: 'Lowest price we found today',
+    looks: '2 looks this weekend',
+    looksSub: 'Sangeet + wedding, and office functions after',
+    trend: 'Price steady for 30 days',
+    trendSub: 'No sale expected before your event',
+    alt: 'A ₹1,148 option exists (4.1★)',
+    altSub: 'Thinner fabric, no known brand. We picked Fabindia for fit and finish.',
+    disclosure:
+      'Why this, and who earns: Glance earns a small commission from Myntra if you buy. No brand paid to be shown here.',
+    ok: 'Got it',
+  },
+  fit: {
+    title: 'Will it fit?',
+    size: 'L',
+    sizeSub: 'Based on 3 orders you kept',
+    rows: ['Shoulders · true to size', 'Waist · relaxed', 'Length · hip length'],
+    badge: 'Preview, not a photo. Real fabric drapes a little differently.',
+    notMe: "Doesn't look like me?",
+    ok: 'Got it',
+  },
+  notMe: {
+    title: 'What looks off?',
+    options: ['Face', 'Body shape', 'Colour', 'Something else'],
+    cta: 'Fix it',
+    done: "Updated. This preview won't be used again.",
+  },
+  swap: {
+    title: 'Try a different jacket',
+    j1: 'Usual · Maroon cotton · ₹1,699',
+    j2: 'A step further · Mustard print · ₹1,899',
+    j3: 'Warmer · Black wool · ₹1,819',
+    cta: 'Choose',
+  },
+  a2: {
+    title: 'Ask the family',
+    question: "Jacket for Rohan's wedding?",
+    answers: ['Looks good', 'Try another'],
+    to: 'Family (WhatsApp)',
+    privacy: 'Only this preview is shared. Votes come back to you.',
+    cta: 'Send to WhatsApp',
+  },
+  wa: {
+    message: "Jacket for Rohan's wedding? Tap to vote 👇 glance.ai/v/sanjay",
+  },
+  w1: {
+    title: 'Sanjay asks:',
+    question: 'Jacket for the sangeet?',
+    yes: 'Looks good',
+    no: 'Try another',
+    note: 'No app or login needed',
+    count: '2 of 3 voted',
+    thanks: 'Thanks! Sanjay will see your vote.',
+  },
+  a3: {
+    title: 'Checkout',
+    delivery: 'Arrives Wed 3 Dec · before you leave on Fri',
+    item: 'Maroon Nehru jacket · L · Fabindia · ₹1,699',
+    owned: 'Cream kurta · Yours, not added',
+    seller: 'Sold & delivered by Myntra',
+    remind: 'Remind me what to wear on Sat, 5 pm',
+    total: 'Total ₹1,699',
+    cta: 'Pay ₹1,699 via UPI',
+    priceChanged: 'Price updated from ₹1,699 to ₹1,759 since this morning.',
+    soldout: 'Swapped: the original is sold out in L. This is the closest match at ₹1,819.',
+    late: "Nothing can reach you before Friday now. Here's how to wear what you own →",
+  },
+  a4: {
+    title: 'Ordered',
+    delivery: 'Arrives Wed 3 Dec',
+    sunday: 'Sunday morning: same jacket, white shirt',
+    lockscreen: 'Your lock screen goes back to your photo after the wedding.',
+    done: 'Done',
+  },
+  a5: {
+    showLabel: 'Show on lock screen',
+    show: ['Only for real moments', 'Show me less', 'Off'],
+    showDefault: 'Only for real moments',
+    hide: 'Hide my photo on the lock screen (show the outfit only)',
+    quiet: 'Quiet hours: 10 pm – 8 am',
+    data: 'Your photo, events and orders: view or delete',
+  },
+  a0: {
+    title: 'Styling for your moments',
+    items: [
+      'Your photo: to show looks on you. Processed securely, never shared without your tap.',
+      'Your calendar events: to notice occasions like weddings. Titles and dates only.',
+      'Your Glance orders: to know your size and what you already own.',
+    ],
+    cta: 'Continue',
+  },
+} as const
+
+export type Copy = typeof copy

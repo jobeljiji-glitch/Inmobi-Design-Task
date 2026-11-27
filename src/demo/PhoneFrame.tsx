@@ -1,10 +1,10 @@
 import { Outlet } from 'react-router-dom'
-import { StatusBar } from './StatusBar'
-import { GestureBar } from './GestureBar'
+import { StatusBar, GestureBar, OVERLAY_ROOT_ID } from '../ds'
 
 /**
  * Laptop (≥ 500 px): 360 × 800 screen inside a 10 dp bezel, outer radius 36, centred.
  * Phone (< 500 px): no frame, fills the viewport (100dvh); content sits inside the safe-area insets.
+ * Sheets and snackbars portal into the overlay root so they stay inside the screen.
  */
 export function PhoneFrame() {
   return (
@@ -16,7 +16,8 @@ export function PhoneFrame() {
             <main className="absolute inset-0 overflow-y-auto pb-gesture pt-status">
               <Outlet />
             </main>
-            <GestureBar />
+            <div id={OVERLAY_ROOT_ID} className="pointer-events-none absolute inset-0 z-30 [&>*]:pointer-events-auto" />
+            <GestureBar className="pointer-events-none absolute inset-x-0 bottom-0 z-50" />
           </div>
         </div>
       </div>

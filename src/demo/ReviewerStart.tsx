@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { Icon } from '../ds'
 import { pageScreens, phoneScreens } from './screens'
 
 /** R0: reviewer start, outside the phone frame. Edge toggles and reset arrive with the store. */
@@ -13,9 +14,7 @@ export function ReviewerStart() {
           to="/lock/1"
           className="type-label-l mt-6 inline-flex h-touch items-center gap-2 rounded-full bg-primary px-6 text-on-primary"
         >
-          <span className="icon text-[20px]" aria-hidden="true">
-            play_arrow
-          </span>
+          <Icon name="play_arrow" size="m" />
           Start prototype
         </Link>
         <h2 className="type-title-m mt-8">Jump to a screen</h2>

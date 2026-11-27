@@ -19,6 +19,7 @@
 
 @layer components {
   .type-clock { font: var(--clock); font-variant-numeric: tabular-nums; }
+  .type-lock-date { font: var(--lock-date); }
   .type-display-s { font: var(--display-s); }
   .type-headline-s { font: var(--headline-s); }
   .type-title-l { font: var(--title-l); }
