@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { initialState, nowOf, reducer, type Action, type ProtoState } from './reducer'
 import { alreadyShown, lockView } from './lock'
+import { glance2 } from './votes'
+import { cutoffFor } from './checkout'
+import { event } from './fixtures'
 
 const run = (...actions: Action[]): ProtoState => actions.reduce(reducer, initialState)
 const view = (s: ProtoState) =>
@@ -45,5 +48,47 @@ describe('lockView', () => {
     )
     expect(view(s)).toBe('card')
     expect(view(reducer(s, { type: 'setPoint', point: 'ls1' }))).toBe('card')
+  })
+})
+
+describe('LS2 is gated on the family votes', () => {
+  const ls2View = (s: ProtoState) => {
+    const g = glance2({
+      votes: s.votes,
+      familySize: 3,
+      sentAt: s.votesSentAt,
+      now: nowOf(s),
+      cutoff: cutoffFor(event.deliverBy),
+      purchased: s.purchased,
+      cutOffPassed: s.edges.cutOffPassed,
+    })
+    return lockView({
+      point: s.point,
+      history: s.cardHistory,
+      now: nowOf(s),
+      settings: s.settings,
+      eventId: s.eventId,
+      glance2Show: g.show,
+    })
+  }
+  const toLs2: Action = { type: 'setPoint', point: 'ls2' }
+  const sent: Action = { type: 'sendToFamily' }
+  const fam: Action = { type: 'simulateFamilyVotes', memberIds: ['f1', 'f2', 'f3'] }
+  it('no stylist card on Mon if he never asked', () => {
+    expect(ls2View(run(shown1, toLs2))).toBe('wallpaper')
+  })
+  it('no stylist card on Mon if he asked but nobody voted', () => {
+    expect(ls2View(run(shown1, sent, toLs2))).toBe('wallpaper')
+  })
+  it('card once the votes are in (3 of 3)', () => {
+    expect(ls2View(run(shown1, sent, fam, toLs2))).toBe('card')
+  })
+  it('a vote from the vote page counts too', () => {
+    expect(ls2View(run(shown1, sent, { type: 'vote', memberId: 'f1', choice: 'yes' }, toLs2))).toBe('card')
+  })
+  it('hidden with the cut-off edge on; lockView without the gate never shows LS2', () => {
+    const s = run(shown1, sent, fam, toLs2)
+    expect(ls2View(reducer(s, { type: 'setEdge', edge: 'cutOffPassed', value: true }))).toBe('wallpaper')
+    expect(view(s)).toBe('wallpaper')
   })
 })

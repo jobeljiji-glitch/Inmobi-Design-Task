@@ -90,7 +90,12 @@ export function reducer(s: ProtoState, a: Action): ProtoState {
     case 'sendToFamily':
       return { ...s, votesSentAt: now }
     case 'vote':
-      return { ...s, votes: [...s.votes, { memberId: a.memberId, choice: a.choice, at: now }] }
+      // A vote implies the link was sent (W1 opened standalone on another phone).
+      return {
+        ...s,
+        votesSentAt: s.votesSentAt ?? now,
+        votes: [...s.votes, { memberId: a.memberId, choice: a.choice, at: now }],
+      }
     case 'simulateFamilyVotes': {
       const choice: VoteChoice = s.edges.familyTryAnother ? 'tryAnother' : 'yes'
       return {

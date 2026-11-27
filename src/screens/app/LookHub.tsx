@@ -4,7 +4,7 @@ import { motion, useReducedMotion } from 'motion/react'
 import { Button, Icon, InfoRow, Segmented, Snackbar, StatusBar, TopAppBar } from '../../ds'
 import { copy } from '../../data/copy'
 import { heroFor, type LookPart } from '../../logic/look'
-import { dispatch, productById, useProto } from '../../store/useProto'
+import { dispatch, productById, selectVoted, selectVotes, useProto } from '../../store/useProto'
 import { lockClockParts } from '../../store/clock'
 import { LookHero } from './look/LookHero'
 import { FitSheet, NotMeSheet, SwapSheet, WorthSheet } from './look/sheets'
@@ -34,6 +34,8 @@ export function LookHub() {
   const header = useRef<HTMLDivElement>(null)
   const part = parts[toggle]
   const pick = heroFor(product, part, s.previewRetired)
+  const votes = selectVotes(s)
+  const voted = selectVoted(s)
 
   // The app opened from a lock moment: keep that moment's time in the status bar.
   const time = lockClockParts(s.point === 'ls0' ? 'ls1' : s.point).time
@@ -122,13 +124,25 @@ export function LookHub() {
           </p>
         )}
 
-        <div className="sticky bottom-0 z-10 mt-4 flex gap-2 bg-surface px-4 pb-gesture pt-3 shadow-e3">
-          <Button variant="outlined" className="mb-3 min-w-0 flex-1" onClick={() => navigate('/app/checkout')}>
-            {copy.a1.secondary}
-          </Button>
-          <Button icon="groups" className="mb-3 min-w-0 flex-1" onClick={() => navigate('/app/ask')}>
-            {copy.a1.cta}
-          </Button>
+        <div className="sticky bottom-0 z-10 mt-4 bg-surface px-4 pb-gesture pt-3 shadow-e3">
+          {/* After asking: the vote status stays in view (QA B5). Counts only. */}
+          {s.votesSentAt && (
+            <p
+              className="type-label-l mb-2 flex min-h-6 items-center gap-2 text-on-surface-variant"
+              aria-live="polite"
+            >
+              <Icon name={votes.closed && voted > 0 ? 'how_to_vote' : 'schedule'} size="s" className="text-primary" />
+              {votes.closed && voted > 0 ? copy.a2Extra.votesIn(voted, votes.total) : copy.a2Extra.waiting(voted, votes.total)}
+            </p>
+          )}
+          <div className="flex gap-2">
+            <Button variant="outlined" className="mb-3 min-w-0 flex-1" onClick={() => navigate('/app/checkout')}>
+              {copy.a1.secondary}
+            </Button>
+            <Button icon="groups" className="mb-3 min-w-0 flex-1" onClick={() => navigate('/app/ask')}>
+              {copy.a1.cta}
+            </Button>
+          </div>
         </div>
       </div>
 
@@ -152,8 +166,10 @@ export function LookHub() {
         />
       </div>
 
-      {/* Above the action bar: 48 dp buttons + 24 dp padding + gesture bar + 8 dp gap. */}
-      <div className="absolute inset-x-4 z-20" style={{ bottom: 'calc(var(--gesture-h) + var(--touch-min) + 2rem)' }}>
+      {/* Above the action bar: 48 dp buttons + 24 dp padding + gesture bar + 8 dp gap (+ the 24 + 8 dp vote line). */}
+      <div className="absolute inset-x-4 z-20" style={{
+          bottom: `calc(var(--gesture-h) + var(--touch-min) + 2rem${s.votesSentAt ? ' + 2rem' : ''})`,
+        }}>
         <Snackbar
           open={!!snack}
           message={snack?.message ?? ''}

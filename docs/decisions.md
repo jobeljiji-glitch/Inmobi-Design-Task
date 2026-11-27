@@ -33,7 +33,7 @@
 - 27 Nov: Cricket card (LS1, LS2 only) is a dark tonal gradient + neutral icon, no photo, no team names; "Open scorecard" plays the unlock pulse and stays on the lock screen.
 - 27 Nov: Lock copy not in §8 lives in copy.lockExtra: ambient pill, snackbar lines for Not for this event / Fewer like this, LS3 dismiss = "Not now", cricket strings, wallpaper/flat-lay alt text.
 - 27 Nov: Revisiting the same moment (refresh, jump list) is one showing: src/logic/lock.ts ignores 'shown' for that card at that instant, so caps don't hide the card on reload.
-- 27 Nov: LS2 shows "Family says yes" whenever visited directly; vote / cut-off gating and the try-another variant come with S6.
+- 27 Nov: ~~LS2 shows "Family says yes" whenever visited directly~~ Superseded 28 Nov (step 05): LS2 is gated by votes.ts glance2(): shown only once sent AND ≥ 1 vote in AND the vote closed (3 of 3 or 24 h) AND before the cut-off AND not bought. Otherwise LS2 is the family wallpaper.
 - 27 Nov: "Turn off on lock screen" records intent and navigates to /app/settings?focus=off (no snackbar there); the other three items show a snackbar with Undo, no auto-dismiss timer.
 - 27 Nov: Unlock = 400 ms fingerprint pulse (card fades so the hint stands alone), then the look image clips to the top 62 % (HERO_HEIGHT, layoutId look-hero in src/screens/shared/hero.ts) and the app opens; A1 must render its hero to match. Reduced motion: straight to the app.
 - 27 Nov: PhoneFrame is route-aware: /lock/* is full-bleed with a white status bar (no time) and gesture pill; the lock column starts below the status bar so 200 % text scrolls instead of running under it.
@@ -51,3 +51,12 @@
 - 27 Nov: New edge flag ownedWorks (reviewer toggle on /) shows a1.ownedAlt as a tonal banner above the action bar. Reviewer start now has switches for every edge state + Reset.
 - 27 Nov: Interactive chips draw their focus ring on the chip itself (ring), not the 48 dp hit area.
 - 27 Nov: Known limit: at 200 % text the hero labels and tags overlap on the fixed-size image; labels are pointer-events-none so the jacket tag stays tappable, and every label stays readable.
+- 28 Nov: LS2 try-another variant (not in §8): headline "Family suggests another option", sub "{n} of 3 · arrives Wed if you order today", CTA "See options" → unlock → /app/look?sheet=swap. Counts only, never names (tested in lockCopy.test.ts).
+- 28 Nov: A vote on W1 also stamps votesSentAt if unset, so a vote cast on a standalone W1 counts toward LS2.
+- 28 Nov: W1 is public-by-link: no surname, no phone numbers, and the only price is the chosen jacket's own (caption "Maroon cotton Nehru jacket · ₹1,699"). Each visit is simulated as the next family member who hasn't voted (votes.ts nextVoter); when all have voted the buttons become "Everyone has voted. Thank you!".
+- 28 Nov: Everything that leaves the phone (A2 preview, chat link card, W1) follows hide-my-photo via SharedLook: 08 flat-lay for j1, the tight packshot for j2/j3; the render (with "Preview, not a photo") otherwise.
+- 28 Nov: W1's mock Chrome toolbar and the mock Android status/gesture bars show only inside the laptop frame (≥ 500 px, .frame-only); on a real phone the real browser chrome is there and the page fills the viewport.
+- 28 Nov: Share sheet (simulated) has 4 text-named targets with neutral icons (chat, sms, mail, link); only WhatsApp continues, the other three are aria-disabled with "not in this demo". No third-party logos or brand colours in the share sheet or chat mock.
+- 28 Nov: Chat mock = full-screen in-phone overlay with its own status bar; the message waits in the composer and Send posts it (sendToFamily), then "Back to Glance" → A1. The link card in the chat opens /v/sanjay so the happy path reaches W1.
+- 28 Nov: A1 shows a compact vote line above the action bar after sending: "Waiting for votes · n of 3", "Votes in · n of 3" once closed with votes (kept to one 24 dp line so the Fit row stays visible at 360 × 800).
+- 28 Nov: Reviewer "Simulate votes" (0 → 2 → 3 of 3 over 1.5 s, follows the try-another edge) and a "Hide my photo" switch live on the reviewer start page (/); "Go to lock screen (Mon)" appears at 3 of 3.

@@ -56,6 +56,13 @@ export const copy = {
       sub: '38 overs · chase on',
       cta: 'Open scorecard',
     },
+    /** LS2 sub with the live count: ls2Sub(3, 3) is §8 ls2.sub verbatim. Counts only, never names. */
+    ls2Sub: (n: number, total: number) => `${n} of ${total} · arrives Wed if you order today`,
+    /** LS2 when the family voted "Try another" (edge). The CTA opens the swap sheet. */
+    ls2Another: {
+      headline: 'Family suggests another option',
+      cta: 'See options',
+    },
     alt: {
       family: 'Your wallpaper: family walking on a beach at sunset.',
       flatlay: 'The maroon cotton Nehru jacket over a cream kurta.',
@@ -164,6 +171,31 @@ export const copy = {
     note: 'No app or login needed',
     count: '2 of 3 voted',
     thanks: 'Thanks! Sanjay will see your vote.',
+  },
+  /** Not in BUILD_KIT §8: A2 / A2s / W1 strings added in step 05 (see docs/decisions.md). */
+  a2Extra: {
+    sharedAlt: 'The look you are asking about: the jacket over the cream kurta.',
+    shareTitle: 'Share · (simulated)',
+    targets: ['WhatsApp', 'Messages', 'Email', 'Copy link'],
+    notInDemo: 'Not in this demo',
+    chatTitle: 'Family',
+    simulated: '(simulated)',
+    send: 'Send',
+    sent: 'Sent',
+    back: 'Back to Glance',
+    /** A1 status row after sending. */
+    waiting: (n: number, total: number) => `Waiting for votes · ${n} of ${total}`,
+    votesIn: (n: number, total: number) => `Votes in · ${n} of ${total}`,
+  },
+  w1Extra: {
+    /** w1Count(2, 3) is §8 w1.count verbatim. */
+    count: (n: number, total: number) => `${n} of ${total} voted`,
+    url: 'glance.ai/v/sanjay',
+    /** The jacket and its own price only (no other prices on the public page). */
+    caption: (name: string, price: number) => `${name} · ${formatINR(price)}`,
+    closed: 'Everyone has voted. Thank you!',
+    alt: 'The look: a Nehru jacket over a cream kurta.',
+    flatlayAlt: 'The jacket over a cream kurta, laid flat.',
   },
   a3: {
     title: 'Checkout',

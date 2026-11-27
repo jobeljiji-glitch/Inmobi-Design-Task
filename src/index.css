@@ -113,3 +113,10 @@
   .hero-bar-band { height: calc(var(--status-h) + var(--app-bar-h) + 1.25rem); }
   .hero-shimmer { background: var(--hero-shimmer); background-size: 250% 100%; }
 }
+
+/* W1 vote page (src/screens/web): public mobile web. On a real phone (< 500 px) the real browser draws its own
+   chrome, so the mock Android bars and the mock Chrome toolbar are hidden and the page fills the viewport. */
+@media (max-width: 499.98px) {
+  .frame-only { display: none !important; }
+  .web-main { padding-top: 0 !important; padding-bottom: 0 !important; }
+}

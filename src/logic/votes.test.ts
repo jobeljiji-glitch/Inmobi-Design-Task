@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { glance2Variant, shouldShowGlance2, voteSummary } from './votes'
+import { glance2, glance2Variant, nextVoter, shouldShowGlance2, voteSummary } from './votes'
 import { cutoffFor } from './checkout'
 import { event } from './fixtures'
 import type { Vote, VoteChoice } from './types'
@@ -63,5 +63,53 @@ describe('shouldShowGlance2', () => {
   })
   it('not once purchased', () => {
     expect(shouldShowGlance2(allYes, '2026-12-01T18:58', CUTOFF, true)).toBe(false)
+  })
+})
+
+describe('glance2 (LS2 only once the votes are actually in)', () => {
+  const LS1 = '2026-11-29T19:42'
+  const LS2 = '2026-12-01T18:58'
+  const base = { familySize: 3, now: LS2, cutoff: CUTOFF, purchased: false }
+  const yes3 = [v('f1', 'yes'), v('f2', 'yes'), v('f3', 'yes')]
+  it('hidden if the question was never sent', () => {
+    expect(glance2({ ...base, votes: [] }).show).toBe(false)
+  })
+  it('hidden when sent but nobody voted', () => {
+    expect(glance2({ ...base, votes: [], sentAt: LS1 }).show).toBe(false)
+  })
+  it('hidden while votes are open (sent an hour ago, 2 of 3 in)', () => {
+    expect(glance2({ ...base, votes: yes3.slice(0, 2), sentAt: '2026-12-01T18:00' }).show).toBe(false)
+  })
+  it('happy path: 3 of 3 yes on Mon', () => {
+    expect(glance2({ ...base, votes: yes3, sentAt: LS1 })).toEqual({
+      show: true,
+      variant: 'yes',
+      yes: 3,
+      tryAnother: 0,
+      total: 3,
+    })
+  })
+  it('one vote in and the 24 h window closed: shows', () => {
+    expect(glance2({ ...base, votes: [v('f1', 'yes')], sentAt: LS1 })).toMatchObject({ show: true, yes: 1 })
+  })
+  it('family said try another', () => {
+    const votes = [v('f1', 'tryAnother'), v('f2', 'tryAnother'), v('f3', 'tryAnother')]
+    expect(glance2({ ...base, votes, sentAt: LS1 })).toMatchObject({ show: true, variant: 'tryAnother', tryAnother: 3 })
+  })
+  it('hidden after the cut-off (edge) and once bought', () => {
+    expect(glance2({ ...base, votes: yes3, sentAt: LS1, cutOffPassed: true }).show).toBe(false)
+    expect(glance2({ ...base, votes: yes3, sentAt: LS1, purchased: true }).show).toBe(false)
+  })
+  it('counts only: no member ids or names in the output', () => {
+    expect(JSON.stringify(glance2({ ...base, votes: yes3, sentAt: LS1 }))).not.toMatch(/f1|f2|f3|Priya|Meera|Anil/)
+  })
+})
+
+describe('nextVoter', () => {
+  const fam = [{ id: 'f1' }, { id: 'f2' }, { id: 'f3' }]
+  it('is the first member without a vote, then null', () => {
+    expect(nextVoter([], fam)).toBe('f1')
+    expect(nextVoter([v('f1', 'yes')], fam)).toBe('f2')
+    expect(nextVoter([v('f1', 'yes'), v('f3', 'yes'), v('f2', 'tryAnother')], fam)).toBeNull()
   })
 })

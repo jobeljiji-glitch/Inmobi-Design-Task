@@ -4,7 +4,7 @@ import { initialState, nowOf, reducer, type Action, type ProtoState } from '../l
 import { canShowCard } from '../logic/caps'
 import { checkout, cutoffFor } from '../logic/checkout'
 import { CHANGED_PRICE } from '../logic/scenario'
-import { glance2Variant, shouldShowGlance2, voteSummary } from '../logic/votes'
+import { glance2, voteSummary } from '../logic/votes'
 import type { OwnedItem, Product } from '../logic/types'
 import look from '../data/look.json'
 
@@ -64,14 +64,20 @@ export const selectVotes = (s: ProtoState) =>
 
 export const selectCard = (s: ProtoState) => canShowCard(s.cardHistory, nowOf(s), s.settings, s.eventId)
 
-export const selectGlance2 = (s: ProtoState) => {
-  const v = selectVotes(s)
-  const cutoffPassed = s.edges.cutOffPassed
-  return {
-    show: !cutoffPassed && shouldShowGlance2(v, nowOf(s), CUTOFF, s.purchased),
-    variant: glance2Variant(v),
-  }
-}
+/** LS2: only once the votes are in, before the cut-off, not yet bought (logic/votes.ts glance2, tested). */
+export const selectGlance2 = (s: ProtoState) =>
+  glance2({
+    votes: s.votes,
+    familySize: look.family.length,
+    sentAt: s.votesSentAt,
+    now: nowOf(s),
+    cutoff: CUTOFF,
+    purchased: s.purchased,
+    cutOffPassed: s.edges.cutOffPassed,
+  })
+
+/** Votes cast so far (one per member), counts only. */
+export const selectVoted = (s: ProtoState) => new Set(s.votes.map((v) => v.memberId)).size
 
 /** The "price changed" edge raises the chosen piece by the same ₹60 as the copy (₹1,699 → ₹1,759). */
 const PRICE_BUMP = CHANGED_PRICE - products[0].price

@@ -26,9 +26,12 @@ export function lockView(input: {
   now: Instant
   settings: Settings
   eventId: string
+  /** LS2 needs the votes in (votes.ts glance2().show). Off by default, so LS2 never claims a yes it doesn't have. */
+  glance2Show?: boolean
 }): LockView {
   const { point, history, now, settings, eventId } = input
   if (point === 'ls0') return 'wallpaper'
+  if (point === 'ls2' && !input.glance2Show) return 'wallpaper'
   const d = canShowCard(historyBefore(history, point, now), now, settings, eventId)
   if (!d.show) return 'wallpaper'
   return d.variant === 'chip' ? 'pill' : 'card'

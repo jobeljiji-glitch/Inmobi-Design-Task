@@ -6,7 +6,7 @@ import { copy } from '../../data/copy'
 import { alreadyShown, lockView } from '../../logic/lock'
 import type { Dismissal } from '../../logic/reducer'
 import type { ScenarioPoint } from '../../logic/types'
-import { dispatch, selectNow, useProto } from '../../store/useProto'
+import { dispatch, selectGlance2, selectNow, useProto } from '../../store/useProto'
 import { lockClockParts, pointForLock } from '../../store/clock'
 import { NotFound } from '../NotFound'
 import { HERO_HEIGHT, HERO_LAYOUT_ID } from '../shared/hero'
@@ -18,11 +18,28 @@ import { UnlockTransition } from './UnlockTransition'
 
 type CardCopy = { eyebrow: string; headline: string; sub: string; cta: string; dismiss: string; to: string; hero: boolean }
 
-const cardFor: Record<Exclude<ScenarioPoint, 'ls0'>, CardCopy> = {
-  ls1: { ...copy.ls1, to: '/app/look', hero: true },
-  ls2: { ...copy.ls2, dismiss: copy.ls1.dismiss, to: '/app/checkout', hero: false },
-  ls3: { ...copy.ls3, dismiss: copy.lockExtra.ls3Dismiss, to: '/app/look', hero: true },
-}
+type Glance2 = ReturnType<typeof selectGlance2>
+
+/** LS2 shows counts only, never names: "3 of 3", or the try-another variant whose CTA opens the swap sheet. */
+const ls2Card = (g: Glance2): CardCopy =>
+  g.variant === 'tryAnother'
+    ? {
+        ...copy.ls2,
+        headline: copy.lockExtra.ls2Another.headline,
+        sub: copy.lockExtra.ls2Sub(g.tryAnother, g.total),
+        cta: copy.lockExtra.ls2Another.cta,
+        dismiss: copy.ls1.dismiss,
+        to: '/app/look?sheet=swap',
+        hero: false,
+      }
+    : { ...copy.ls2, sub: copy.lockExtra.ls2Sub(g.yes, g.total), dismiss: copy.ls1.dismiss, to: '/app/checkout', hero: false }
+
+const cardFor = (p: Exclude<ScenarioPoint, 'ls0'>, g: Glance2): CardCopy =>
+  p === 'ls1'
+    ? { ...copy.ls1, to: '/app/look', hero: true }
+    : p === 'ls2'
+      ? ls2Card(g)
+      : { ...copy.ls3, dismiss: copy.lockExtra.ls3Dismiss, to: '/app/look', hero: true }
 
 /** The cricket card sits next to the stylist on the evening glances (not on the reminder or after). */
 const hasCricket = (p: ScenarioPoint) => p === 'ls1' || p === 'ls2'
@@ -46,7 +63,16 @@ function Lock({ point }: { point: ScenarioPoint }) {
   const reduce = useReducedMotion()
   const s = useProto()
   const now = selectNow(s)
-  const view = lockView({ point, history: s.cardHistory, now, settings: s.settings, eventId: s.eventId })
+  // Judge the votes at this moment's time, even on the first render before setPoint lands.
+  const g2 = selectGlance2({ ...s, point })
+  const view = lockView({
+    point,
+    history: s.cardHistory,
+    now,
+    settings: s.settings,
+    eventId: s.eventId,
+    glance2Show: g2.show,
+  })
   const [page, setPage] = useState(0)
   const [menu, setMenu] = useState(false)
   const [snack, setSnack] = useState<Snack>(null)
@@ -63,7 +89,7 @@ function Lock({ point }: { point: ScenarioPoint }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [point])
 
-  const card = point === 'ls0' ? null : cardFor[point]
+  const card = point === 'ls0' ? null : cardFor(point, g2)
   const showLook = view === 'card' && page === 0
   const clock = lockClockParts(point)
   const fade = reduce ? { duration: 0 } : { duration: 0.3, ease: [0.2, 0, 0, 1] as const }

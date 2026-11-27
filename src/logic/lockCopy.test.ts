@@ -13,6 +13,9 @@ const lockStrings: string[] = [
   copy.longpress.title,
   ...copy.longpress.items,
   copy.longpress.undo,
+  ...Object.values(copy.lockExtra.ls2Another),
+  copy.lockExtra.ls2Sub(3, 3),
+  copy.lockExtra.ls2Sub(2, 3),
 ]
 
 // The groom ("Rohan's wedding" is the event title) and every family member.
@@ -28,7 +31,7 @@ describe('lock-screen copy', () => {
   })
 
   it('headlines are 6 words or fewer (B1)', () => {
-    for (const h of [copy.ls1.headline, copy.ls2.headline, copy.ls3.headline])
+    for (const h of [copy.ls1.headline, copy.ls2.headline, copy.ls3.headline, copy.lockExtra.ls2Another.headline])
       expect(h.trim().split(/\s+/).length).toBeLessThanOrEqual(6)
   })
 
@@ -45,6 +48,20 @@ describe('lock-screen copy', () => {
     expect(copy.a1Extra.worthPrice(j1.price, j1.store)).toBe(copy.worth.price)
     for (const p of [j1, ...rest])
       expect(copy.swap[p.id as 'j1' | 'j2' | 'j3'].endsWith(copy.a1Extra.tagNew(p.price).slice(6))).toBe(true)
+  })
+
+  it('count helpers reproduce §8 verbatim', () => {
+    expect(copy.lockExtra.ls2Sub(3, 3)).toBe(copy.ls2.sub)
+    expect(copy.w1Extra.count(2, 3)).toBe(copy.w1.count)
+  })
+
+  it('the public vote page has no surname, phone number, or price other than the jacket', () => {
+    const w1 = [...Object.values(copy.w1), copy.w1Extra.url, copy.w1Extra.closed, copy.w1Extra.alt, copy.w1Extra.flatlayAlt]
+    for (const s of w1) {
+      expect(s).not.toMatch(/₹/)
+      expect(s).not.toMatch(/\d{5,}|\+91/)
+    }
+    expect(copy.w1Extra.caption('Maroon Nehru jacket', 1699)).toBe('Maroon Nehru jacket · ₹1,699')
   })
 
   it('keeps the names inside the app', () => {

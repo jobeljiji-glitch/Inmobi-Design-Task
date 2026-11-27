@@ -50,3 +50,43 @@ export function shouldShowGlance2(summary: VoteSummary, now: Instant, cutoff: In
 /** "Family says yes" or "Family suggests another option" (its CTA opens the swap sheet). */
 export const glance2Variant = (s: VoteSummary): 'yes' | 'tryAnother' =>
   s.verdict === 'tryAnother' ? 'tryAnother' : 'yes'
+
+export type Glance2 = {
+  show: boolean
+  variant: 'yes' | 'tryAnother'
+  /** Counts only, never names. */
+  yes: number
+  tryAnother: number
+  total: number
+}
+
+/**
+ * LS2 ("Family says yes" / "Family suggests another option") from the raw state. Never shown before the
+ * question was sent or before any vote is in, after the cut-off (real or the reviewer edge), or once bought.
+ */
+export function glance2(input: {
+  votes: Vote[]
+  familySize: number
+  sentAt?: Instant
+  now: Instant
+  cutoff: Instant
+  purchased: boolean
+  cutOffPassed?: boolean
+}): Glance2 {
+  const summary = voteSummary(input.votes, input.familySize, { now: input.now, sentAt: input.sentAt })
+  const show =
+    !!input.sentAt &&
+    !input.cutOffPassed &&
+    shouldShowGlance2(summary, input.now, input.cutoff, input.purchased)
+  return {
+    show,
+    variant: glance2Variant(summary),
+    yes: summary.yes,
+    tryAnother: summary.tryAnother,
+    total: summary.total,
+  }
+}
+
+/** The vote page has no login: each visit is simulated as the next family member who hasn't voted yet. */
+export const nextVoter = (votes: Vote[], family: { id: string }[]): string | null =>
+  family.find((f) => !votes.some((v) => v.memberId === f.id))?.id ?? null
