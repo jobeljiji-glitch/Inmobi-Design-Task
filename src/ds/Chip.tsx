@@ -22,7 +22,7 @@ const look: Record<ChipVariant, string> = {
 export function Chip({ icon, label, variant = 'tonal', selected, onClick, className = '' }: Props) {
   const body = (
     <span
-      className={`type-label-l inline-flex min-h-8 items-center gap-2 py-1 pl-2 pr-3 group-focus-visible:ring-2 group-focus-visible:ring-primary group-focus-visible:ring-offset-2 group-focus-visible:ring-offset-surface ${look[variant]}`}
+      className={`type-label-l inline-flex min-h-8 items-center gap-2 py-1 pl-2 pr-3 transition-transform duration-short ease-standard group-active:scale-[0.98] motion-reduce:group-active:scale-100 group-focus-visible:ring-2 group-focus-visible:ring-primary group-focus-visible:ring-offset-2 group-focus-visible:ring-offset-surface ${look[variant]}`}
     >
       <Icon name={icon} size="s" fill={variant !== 'outlined'} />
       <span>{label}</span>

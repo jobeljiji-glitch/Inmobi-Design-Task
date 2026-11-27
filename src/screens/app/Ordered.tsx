@@ -4,7 +4,7 @@ import { Button, Icon, TopAppBar } from '../../ds'
 import { copy } from '../../data/copy'
 import { formatDay } from '../../logic/time'
 import { productById, useProto } from '../../store/useProto'
-import { packshotSrc, renderSrc } from '../shared/images'
+import { LAZY_LOAD, SIZES, packshotSrc, renderSrc } from '../shared/images'
 
 const x = copy.a3Extra
 
@@ -68,13 +68,17 @@ export function Ordered() {
           <div className="relative aspect-[4/3] w-full overflow-hidden bg-surface-container">
             {hasRender ? (
               <img
-                src={renderSrc('06-wedding-j1')}
+                {...renderSrc('06-wedding-j1')}
+                sizes={SIZES.screen}
+                {...LAZY_LOAD}
                 alt={copy.a4Extra.sundayAlt}
                 className="h-full w-full object-cover object-[50%_22%]"
               />
             ) : (
               <img
-                src={packshotSrc(product.id)}
+                {...packshotSrc(product.id)}
+                sizes={SIZES.screen}
+                {...LAZY_LOAD}
                 alt={copy.a4Extra.sundayPackshotAlt(x.itemName(product.id))}
                 className="h-full w-full object-contain p-6"
               />

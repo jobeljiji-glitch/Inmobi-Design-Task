@@ -312,7 +312,7 @@ The palette takes its warmth from the sangeet image (marigold and dusk). Every t
 | Key | Text |
 | --- | --- |
 | lock.label | Styled by Glance AI |
-| ls1.eyebrow | SAT 6 – SUN 6 DEC |
+| ls1.eyebrow | SAT 5 – SUN 6 DEC |
 | ls1.headline | Wedding next weekend: add a jacket |
 | ls1.sub | Goes over your cream kurta |
 | ls1.cta | See the look |
@@ -334,7 +334,7 @@ The palette takes its warmth from the sangeet image (marigold and dusk). Every t
 | Key | Text |
 | --- | --- |
 | a1.title | Rohan's wedding |
-| a1.dates | Sat 6 – Sun 6 Dec · Nashik |
+| a1.dates | Sat 5 – Sun 6 Dec · Nashik |
 | a1.tag.new | New · ₹1,699 |
 | a1.tag.yours | Yours |
 | a1.toggle | Sangeet · Wedding |

@@ -33,7 +33,7 @@ export function AskFamily() {
       <div className="flex flex-1 flex-col gap-4 px-4 pb-4">
         {/* Poll card: what the family will see. The answer pills are a static preview. */}
         <section aria-label={copy.a2.title} className="overflow-hidden rounded-xl bg-surface-container-low shadow-e1">
-          <SharedLook className="aspect-square w-full" />
+          <SharedLook priority className="aspect-square w-full" />
           <div className="p-4">
             <p className="type-title-l text-on-surface">{copy.a2.question}</p>
             <ul className="mt-3 flex flex-wrap gap-2" aria-label="Answers">

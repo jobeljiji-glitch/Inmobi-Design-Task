@@ -1,6 +1,7 @@
 import { BottomSheet, Icon } from '../../ds'
 import { copy } from '../../data/copy'
 import { SharedLook } from '../shared/SharedLook'
+import { SIZES } from '../shared/images'
 
 type Props = {
   open: boolean
@@ -21,7 +22,7 @@ export function ShareSheetMock({ open, onClose, onPick }: Props) {
   return (
     <BottomSheet open={open} onClose={onClose} title={copy.a2Extra.shareTitle}>
       <div className="flex items-center gap-3 rounded-l bg-surface-container p-3">
-        <SharedLook label={false} className="size-14 shrink-0 rounded-s" />
+        <SharedLook label={false} sizes={SIZES.thumb} className="size-14 shrink-0 rounded-s" />
         <div className="min-w-0">
           <p className="type-body-m line-clamp-2 text-on-surface">{copy.a2.question}</p>
           <p className="type-label-m truncate text-on-surface-variant">{link}</p>

@@ -1,14 +1,14 @@
 /**
- * Lock-screen images in one place. PNGs for now; prompt 08 converts to webp and only this file changes.
- * Paths are relative to Vite's base (import.meta.env.BASE_URL) so GitHub Pages works.
+ * Lock-screen images. Built from the one image module (src/screens/shared/images.ts), so LS1's hero is the
+ * exact same file (same srcset + sizes) as A1's: once the lock screen has it, A1 opens with no new request.
  */
-const img = (p: string) => `${import.meta.env.BASE_URL}img/${p}`
+import { familySrc, flatlaySrc, renderSrc } from '../shared/images'
 
 export const lockImages = {
   /** 03: LS1, LS2 and LS3 (06 has a busy top, so it never sits behind the clock). */
-  look: img('sanjay/03-sangeet-j1.png'),
+  look: renderSrc('03-sangeet-j1'),
   /** 07: the family photo, his own wallpaper. If it ever goes missing the warm gradient token shows. */
-  family: img('wallpaper/07-family-beach.png'),
+  family: familySrc,
   /** 08: flat-lay of the jacket over the kurta, for hide-my-photo mode. */
-  flatlay: img('sanjay/08-flatlay-j1.png'),
+  flatlay: flatlaySrc,
 }

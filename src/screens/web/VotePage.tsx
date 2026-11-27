@@ -60,7 +60,7 @@ export function VotePage() {
         <h1 className="type-headline-s mt-1 text-on-surface">{copy.w1.question}</h1>
 
         <figure className="mt-4">
-          <SharedLook className={`${showFlatLay(s.settings) ? 'aspect-square' : 'aspect-[4/5]'} w-full rounded-xl`} />
+          <SharedLook priority className={`${showFlatLay(s.settings) ? 'aspect-square' : 'aspect-[4/5]'} w-full rounded-xl`} />
           <figcaption className="type-body-m mt-2 text-on-surface-variant">
             {copy.w1Extra.caption(`${parts.desc} Nehru jacket`, product.price)}
           </figcaption>

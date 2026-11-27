@@ -4,7 +4,7 @@ import { copy } from '../../../data/copy'
 import look from '../../../data/look.json'
 import { illustrativeHistory } from '../../../logic/look'
 import type { Product } from '../../../logic/types'
-import { packshotSrc } from '../../shared/images'
+import { LAZY_LOAD, SIZES, packshotSrc } from '../../shared/images'
 import { Sparkline } from './Sparkline'
 
 type Base = { open: boolean; onClose: () => void }
@@ -27,7 +27,11 @@ export function WorthSheet({ open, onClose, product }: Base & { product: Product
         </div>
         <div className="flex items-center gap-4 px-4 py-2">
           <img
-            src={packshotSrc(r1.id)}
+            {...packshotSrc(r1.id)}
+            sizes={SIZES.thumb}
+            width={56}
+            height={56}
+            {...LAZY_LOAD}
             alt={copy.a1Extra.packshotAlt(r1.name)}
             className="h-14 w-14 shrink-0 rounded-s bg-surface-container object-cover"
           />
@@ -111,7 +115,15 @@ function SwapBody({ onClose, current, onChoose }: SwapProps) {
                 on ? 'bg-secondary-container outline outline-2 -outline-offset-2 outline-primary' : 'bg-surface-container'
               }`}
             >
-              <img src={packshotSrc(p.id)} alt={copy.a1Extra.packshotAlt(p.name)} className="h-16 w-16 shrink-0 rounded-m object-cover" />
+              <img
+                {...packshotSrc(p.id)}
+                sizes={SIZES.thumb}
+                width={64}
+                height={64}
+                {...LAZY_LOAD}
+                alt={copy.a1Extra.packshotAlt(p.name)}
+                className="h-16 w-16 shrink-0 rounded-m object-cover"
+              />
               <span className="min-w-0 flex-1">
                 <span className="type-label-m block text-on-surface-variant">{c.label}</span>
                 <span className="type-title-m block text-on-surface">{c.desc}</span>

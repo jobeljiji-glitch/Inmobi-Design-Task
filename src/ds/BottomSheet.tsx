@@ -71,6 +71,8 @@ export function BottomSheet({ open, onClose, title, hideTitle = false, children 
   const root = typeof document !== 'undefined' ? document.getElementById(OVERLAY_ROOT_ID) : null
   const pos = root ? 'absolute' : 'fixed'
   const t = reduce ? { duration: 0 } : { duration: 0.3, ease: [0.05, 0.7, 0.1, 1] as const }
+  /** The sheet itself moves on a near-critically-damped spring (M3 Expressive spatial); the scrim fades on t. */
+  const spring = reduce ? { duration: 0 } : { type: 'spring' as const, stiffness: 380, damping: 38 }
 
   const ui = (
     <AnimatePresence>
@@ -95,7 +97,7 @@ export function BottomSheet({ open, onClose, title, hideTitle = false, children 
             initial={{ y: '100%' }}
             animate={{ y: 0 }}
             exit={{ y: '100%' }}
-            transition={t}
+            transition={spring}
             drag="y"
             dragListener={false}
             dragControls={drag}

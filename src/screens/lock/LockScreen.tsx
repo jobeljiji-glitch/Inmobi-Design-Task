@@ -11,6 +11,7 @@ import { lockClockParts, pointForLock } from '../../store/clock'
 import { NotFound } from '../NotFound'
 import { HERO_HEIGHT, HERO_LAYOUT_ID } from '../shared/hero'
 import { lockImages } from './assets'
+import { HERO_LOAD, SIZES } from '../shared/images'
 import { CricketCard } from './CricketCard'
 import { LockDeck } from './LockDeck'
 import { LongPressMenu } from './LongPressMenu'
@@ -94,6 +95,8 @@ function Lock({ point }: { point: ScenarioPoint }) {
   const showLook = view === 'card' && page === 0
   const clock = lockClockParts(point)
   const fade = reduce ? { duration: 0 } : { duration: 0.3, ease: [0.2, 0, 0, 1] as const }
+  /** Card entrance: fade + 12 dp rise, 300 ms, emphasized (prompt 08). */
+  const enter = reduce ? { duration: 0 } : { duration: 0.3, ease: [0.05, 0.7, 0.1, 1] as const }
 
   const startUnlock = (to: string | null, hero: boolean) => {
     setSnack(null)
@@ -166,7 +169,9 @@ function Lock({ point }: { point: ScenarioPoint }) {
               transition={fade}
             >
               <img
-                src={lockImages.flatlay}
+                {...lockImages.flatlay}
+                sizes="(max-width: 500px) 64vw, 264px"
+                {...HERO_LOAD}
                 alt={copy.lockExtra.alt.flatlay}
                 className="absolute left-1/2 top-[27%] aspect-square w-[64%] -translate-x-1/2 rounded-xl object-cover"
               />
@@ -181,7 +186,13 @@ function Lock({ point }: { point: ScenarioPoint }) {
               exit={{ opacity: 0 }}
               transition={expanding ? { duration: 0.45, ease: [0.05, 0.7, 0.1, 1] } : fade}
             >
-              <img src={lockImages.look} alt={copy.a1.alt.sangeet} className="lock-hero h-full w-full object-cover" />
+              <img
+                {...lockImages.look}
+                sizes={SIZES.screen}
+                {...HERO_LOAD}
+                alt={copy.a1.alt.sangeet}
+                className="lock-hero h-full w-full object-cover"
+              />
             </motion.div>
           )
         ) : (
@@ -196,7 +207,9 @@ function Lock({ point }: { point: ScenarioPoint }) {
             {/* TODO: if 07 is ever missing, the warm gradient behind it shows instead. */}
             {!familyFailed && (
               <img
-                src={lockImages.family}
+                {...lockImages.family}
+                sizes={SIZES.screen}
+                {...HERO_LOAD}
                 alt={copy.lockExtra.alt.family}
                 onError={() => setFamilyFailed(true)}
                 className="h-full w-full object-cover object-bottom"
@@ -237,9 +250,14 @@ function Lock({ point }: { point: ScenarioPoint }) {
 
           {/* The card steps aside while unlocking so the fingerprint and hint stand alone. */}
           <motion.div className="mt-auto pb-2 pt-6" animate={{ opacity: unlock ? 0 : 1 }} transition={fade}>
-            <AnimatePresence mode="wait" initial={false}>
+            <AnimatePresence mode="wait">
               {view === 'card' && cards.length > 0 && (
-                <motion.div key="deck" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={fade}>
+                <motion.div
+                  key="deck"
+                  initial={{ opacity: 0, y: reduce ? 0 : 12 }}
+                  animate={{ opacity: 1, y: 0, transition: enter }}
+                  exit={{ opacity: 0, transition: fade }}
+                >
                   <LockDeck cards={cards} index={page} onIndex={setPage} />
                 </motion.div>
               )}

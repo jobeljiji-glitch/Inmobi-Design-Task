@@ -17,8 +17,12 @@ describe('heroFor', () => {
   it('wedding falls back to the swapped jacket’s sangeet render, with the sangeet alt', () => {
     expect(heroFor(j2, 'wedding', false)).toEqual({ render: '04-sangeet-j2', alt: 'sangeet', recrop: false })
   })
-  it('after Not me, the preview is regenerated', () => {
-    expect(heroFor(j1, 'sangeet', true).recrop).toBe(true)
+  it('after Not me, j1 sangeet shows the regenerated render (10)', () => {
+    expect(heroFor(j1, 'sangeet', true)).toEqual({ render: '10-regenerated-j1', alt: 'sangeet', recrop: false })
+  })
+  it('after Not me, renders without a regenerated version are re-cropped', () => {
+    expect(heroFor(j2, 'sangeet', true)).toEqual({ render: '04-sangeet-j2', alt: 'sangeet', recrop: true })
+    expect(heroFor(j1, 'wedding', true)).toEqual({ render: '06-wedding-j1', alt: 'wedding', recrop: true })
   })
 })
 

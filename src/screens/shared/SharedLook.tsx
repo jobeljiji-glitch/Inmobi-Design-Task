@@ -3,19 +3,23 @@ import { copy } from '../../data/copy'
 import { heroFor } from '../../logic/look'
 import { showFlatLay } from '../../logic/lock'
 import { productById, useProto } from '../../store/useProto'
-import { sharedLookImage } from './images'
+import { HERO_LOAD, LAZY_LOAD, SIZES, sharedLookImage } from './images'
 
 type Props = {
   /** Show the "Preview, not a photo" label on a render (off for tiny thumbnails). */
   label?: boolean
   className?: string
+  /** The screen's main image (A2, W1): eager, high priority. Off for the small chat / share-sheet cards. */
+  priority?: boolean
+  /** Rendered width hint for srcset. */
+  sizes?: string
 }
 
 /**
  * The look as it leaves the phone (A2 preview, chat link card, W1). Follows the chosen jacket and hide-my-photo:
  * with it on, no render of him is shared, only the jacket (08 flat-lay for j1, the packshot for j2 / j3).
  */
-export function SharedLook({ label = true, className = '' }: Props) {
+export function SharedLook({ label = true, className = '', priority = false, sizes = SIZES.screen }: Props) {
   const s = useProto()
   const product = productById(s.swapChoice)
   const pick = heroFor(product, 'sangeet', s.previewRetired)
@@ -24,6 +28,9 @@ export function SharedLook({ label = true, className = '' }: Props) {
     <div className={`relative overflow-hidden bg-surface-container-high ${className}`}>
       <img
         src={img.src}
+        srcSet={img.srcSet}
+        sizes={sizes}
+        {...(priority ? HERO_LOAD : LAZY_LOAD)}
         alt={
           !img.flat
             ? copy.w1Extra.alt

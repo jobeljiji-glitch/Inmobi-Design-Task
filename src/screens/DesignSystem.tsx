@@ -20,8 +20,9 @@ import {
   Switch,
   TopAppBar,
 } from '../ds'
+import { LAZY_LOAD, SIZES, renderSrc } from './shared/images'
 
-const HERO = `${import.meta.env.BASE_URL}img/sanjay/03-sangeet-j1.png`
+const HERO = renderSrc('03-sangeet-j1')
 
 const swatches = [
   'bg-primary',
@@ -64,13 +65,15 @@ function Caption({ children }: { children: ReactNode }) {
   return <p className="type-label-m mt-2 text-on-surface-variant">{children}</p>
 }
 
-/** The lock-screen photo with the kit's scrims, used behind every lock-surface sample. */
+/** The lock-screen photo with the kit's scrims, used behind every lock-surface sample. Decorative here, so alt="". */
 function LockBackdrop({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
     <div className={`relative isolate overflow-hidden bg-device-screen ${className}`}>
       <img
-        src={HERO}
-        alt="Preview: you in a woven Nehru jacket over your cream kurta at an evening sangeet."
+        {...HERO}
+        sizes={SIZES.screen}
+        {...LAZY_LOAD}
+        alt=""
         className="absolute inset-0 -z-10 h-full w-full object-cover object-[50%_38%]"
       />
       <div className="absolute inset-0 -z-10 bg-lock-scrim-top" aria-hidden="true" />

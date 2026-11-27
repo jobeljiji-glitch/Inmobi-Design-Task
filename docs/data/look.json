@@ -20,15 +20,15 @@
   "products": [
     { "id": "j1", "role": "usual", "label": "Usual", "name": "Men Pure Cotton Nehru Jacket", "brand": "Fabindia", "store": "Myntra",
       "price": 1699, "url": "https://www.myntra.com/nehru-jackets/fabindia/fabindia-men-pure-cotton-nehru-jacket/37341932/buy",
-      "packshot": "/img/products/j1.webp", "renders": { "sangeet": "/img/sanjay/03-sangeet-j1.webp", "wedding": "/img/sanjay/06-wedding-j1.webp" },
+      "packshot": "/img/products/j1-jacket.webp", "renders": { "sangeet": "/img/sanjay/03-sangeet-j1.webp", "wedding": "/img/sanjay/06-wedding-j1.webp", "regenerated": "/img/sanjay/10-regenerated-j1.webp" },
       "fit": { "shoulders": "true to size", "waist": "relaxed", "length": "hip length" },
       "arrives": "2026-12-02", "priceHistoryIllustrative": [1699, 1699, 1699, 1699, 1699, 1699] },
     { "id": "j2", "role": "step", "label": "A step further", "name": "Printed Cotton Woven Nehru Jacket", "brand": "Fabindia", "store": "Myntra",
       "price": 1899, "url": "https://www.myntra.com/nehru-jackets/fabindia/fabindia-printed-cotton-woven-nehru-jackets/44836806/buy",
-      "packshot": "/img/products/j2.webp", "renders": { "sangeet": "/img/sanjay/04-sangeet-j2.webp" }, "arrives": "2026-12-02" },
+      "packshot": "/img/products/j2-jacket.webp", "renders": { "sangeet": "/img/sanjay/04-sangeet-j2.webp" }, "arrives": "2026-12-02" },
     { "id": "j3", "role": "warm", "label": "Warmer", "name": "Men Woven Design Pure Wool Nehru Jacket", "brand": "Fabindia", "store": "Myntra",
       "price": 1819, "url": "https://www.myntra.com/nehru-jackets/fabindia/fabindia-men-woven-design-pure-wool-nehru-jacket/31957836/buy",
-      "packshot": "/img/products/j3.webp", "renders": { "sangeet": "/img/sanjay/05-sangeet-j3.webp" }, "arrives": "2026-12-03" }
+      "packshot": "/img/products/j3-jacket.webp", "renders": { "sangeet": "/img/sanjay/05-sangeet-j3.webp" }, "arrives": "2026-12-03" }
   ],
   "valueAlternative": { "id": "r1", "name": "Vastraa Fusion Men Checkered Nehru Jacket", "store": "Flipkart", "price": 1148, "rating": 4.1, "ratings": "1.5K+",
     "packshot": "/img/products/r1.webp",

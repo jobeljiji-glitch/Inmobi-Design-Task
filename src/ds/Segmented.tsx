@@ -41,7 +41,7 @@ export function Segmented<T extends string>({ label, options, value, onChange, c
             onKeyDown={(e) => onKey(e, i)}
             className={[
               'type-label-l flex min-h-touch min-w-0 flex-1 items-center justify-center gap-2 break-words px-3 py-2 text-center',
-              'first:rounded-l-full last:rounded-r-full',
+              'first:rounded-l-full last:rounded-r-full transition-colors duration-short ease-standard',
               i > 0 ? 'border-l border-outline' : '',
               'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
               on ? 'bg-secondary-container text-on-secondary-container' : 'text-on-surface',

@@ -8,7 +8,7 @@ import { formatINR } from '../../logic/money'
 import { formatDay, weekdayOf } from '../../logic/time'
 import { dispatch, selectCheckout, useProto } from '../../store/useProto'
 import { UpiSheetMock } from '../mocks/UpiSheetMock'
-import { packshotSrc } from '../shared/images'
+import { LAZY_LOAD, SIZES, packshotSrc } from '../shared/images'
 
 const x = copy.a3Extra
 
@@ -112,7 +112,11 @@ export function Checkout() {
               <section aria-label={x.item(r.item.product.id, r.item.size, r.item.product.brand, r.item.price)}>
                 <div className="flex items-center gap-4">
                   <img
-                    src={packshotSrc(r.item.product.id)}
+                    {...packshotSrc(r.item.product.id)}
+                    sizes={SIZES.thumb}
+                    width={80}
+                    height={80}
+                    {...LAZY_LOAD}
                     alt={x.packshotAlt(x.itemName(r.item.product.id))}
                     className="size-20 shrink-0 rounded-m bg-surface-container object-cover"
                   />

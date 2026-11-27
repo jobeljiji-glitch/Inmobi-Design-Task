@@ -7,7 +7,7 @@ export type HeroPick = {
   render: string
   /** Which alt text describes what is actually shown. */
   alt: LookPart
-  /** True after "Doesn't look like me?": the regenerated preview (a re-crop until image 10 exists). */
+  /** True when the preview was retired ("Doesn't look like me?") but has no regenerated render: the UI re-crops it. */
   recrop: boolean
 }
 
@@ -19,6 +19,10 @@ const keyOf = (path: string) => path.replace(/^.*\//, '').replace(/\.[a-z0-9]+$/
  */
 export function heroFor(product: Product, part: LookPart, retired: boolean): HeroPick {
   const renders = product.renders ?? {}
+  // After "Doesn't look like me?" the sangeet preview is the regenerated render (10, a re-framing of 03) when there is one.
+  if (retired && part === 'sangeet' && renders.regenerated) {
+    return { render: keyOf(renders.regenerated), alt: 'sangeet', recrop: false }
+  }
   const own = renders[part]
   const path = own ?? renders.sangeet
   if (!path) throw new Error(`No render for ${product.id}`)

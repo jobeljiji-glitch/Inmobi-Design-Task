@@ -45,7 +45,7 @@ export function Button({
       type={type}
       className={[
         'type-label-l relative inline-flex min-h-touch items-center justify-center gap-2 rounded-full py-2 text-center',
-        'transition-[filter,opacity] duration-short ease-standard hover:brightness-95 active:brightness-90',
+        'transition-[filter,opacity,transform] duration-short ease-standard hover:brightness-95 active:brightness-90 active:scale-[0.98] motion-reduce:active:scale-100',
         'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2',
         surface === 'lock' ? 'focus-visible:outline-lock-text' : 'focus-visible:outline-primary',
         'disabled:pointer-events-none disabled:opacity-40',
