@@ -1,5 +1,7 @@
+import { useState } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
-import { StatusBar, GestureBar, OVERLAY_ROOT_ID } from '../ds'
+import { BottomSheet, GestureBar, Icon, OVERLAY_ROOT_ID, StatusBar } from '../ds'
+import { ReviewerPanel } from './ReviewerPanel'
 
 /** App routes whose hero image runs under the status bar; the screen draws its own status bar (tone follows scroll). */
 const HERO_ROUTES = ['/app/look']
@@ -40,9 +42,44 @@ export function PhoneFrame() {
             <div id={OVERLAY_ROOT_ID} className="pointer-events-none absolute inset-0 z-30 [&>*]:pointer-events-auto" />
             <GestureBar tone={lock ? 'light' : 'dark'} className={`pointer-events-none absolute inset-x-0 bottom-0 z-50 ${web ? 'frame-only' : ''}`}
             />
+            {!web && <DemoButton light={lock || hero} />}
           </div>
         </div>
       </div>
+      <aside className="reviewer-aside" aria-label="Reviewer controls">
+        <ReviewerPanel inFrame />
+      </aside>
     </div>
+  )
+}
+
+/**
+ * Below laptop width the reviewer panel can't sit beside the frame: a small "Demo" chip centred in the status
+ * bar (no app content there; its 48 dp target only reaches over the clock or app-bar title, which aren't
+ * tappable) opens it as a sheet. Not on W1, which is the family's own page.
+ */
+function DemoButton({ light }: { light: boolean }) {
+  const [open, setOpen] = useState(false)
+  return (
+    <>
+      <button
+        type="button"
+        aria-label="Open demo controls"
+        onClick={() => setOpen(true)}
+        className="demo-fab absolute left-1/2 top-0 z-[60] h-touch w-20 -translate-x-1/2 items-start justify-center pt-1 focus-visible:outline-none [&:focus-visible>span]:outline [&:focus-visible>span]:outline-2 [&:focus-visible>span]:outline-primary"
+      >
+        <span
+          className={`type-label-m inline-flex h-6 items-center gap-1 rounded-full px-3 ${
+            light ? 'bg-lock-chip-bg text-lock-text' : 'bg-secondary-container text-on-secondary-container'
+          }`}
+        >
+          <Icon name="tune" size="s" />
+          Demo
+        </span>
+      </button>
+      <BottomSheet open={open} onClose={() => setOpen(false)} title="Demo controls">
+        <ReviewerPanel inFrame hideTitle onNavigate={() => setOpen(false)} />
+      </BottomSheet>
+    </>
   )
 }

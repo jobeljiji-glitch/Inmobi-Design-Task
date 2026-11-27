@@ -3,7 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { Button, GlanceCard, LockClock, Snackbar } from '../../ds'
 import { copy } from '../../data/copy'
-import { alreadyShown, lockView } from '../../logic/lock'
+import { alreadyShown, lockView, showFlatLay } from '../../logic/lock'
 import type { Dismissal } from '../../logic/reducer'
 import type { ScenarioPoint } from '../../logic/types'
 import { dispatch, selectGlance2, selectNow, useProto } from '../../store/useProto'
@@ -156,7 +156,7 @@ function Lock({ point }: { point: ScenarioPoint }) {
       {/* 1 · Image: the look (or the flat-lay in hide-my-photo mode), else his family photo. */}
       <AnimatePresence initial={false}>
         {showLook ? (
-          s.settings.hidePhoto ? (
+          showFlatLay(s.settings) ? (
             <motion.div
               key="flatlay"
               className="absolute inset-0 bg-lock-flatlay-bg"
@@ -227,7 +227,7 @@ function Lock({ point }: { point: ScenarioPoint }) {
         <div className="pointer-events-none absolute inset-x-0 top-0" aria-hidden="true">
           <div className="lock-clock-band bg-lock-scrim-clock" />
           {/* Short fade over the look (his face starts right under the clock), long and soft over the family photo. */}
-          <div className={`${showLook && !s.settings.hidePhoto ? 'h-10' : 'h-20'} bg-lock-scrim-clock-fade transition-[height] duration-medium`} />
+          <div className={`${showLook && !showFlatLay(s.settings) ? 'h-10' : 'h-20'} bg-lock-scrim-clock-fade transition-[height] duration-medium`} />
         </div>
 
         {/* 3–4 · Clock and the card stack. Scrolls at large text sizes rather than clipping. */}

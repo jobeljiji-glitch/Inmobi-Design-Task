@@ -3,6 +3,7 @@ import { Button, Icon } from '../../ds'
 import { copy } from '../../data/copy'
 import { nextVoter } from '../../logic/votes'
 import type { VoteChoice } from '../../logic/types'
+import { showFlatLay } from '../../logic/lock'
 import look from '../../data/look.json'
 import { dispatch, productById, selectVoted, useProto } from '../../store/useProto'
 import { SharedLook } from '../shared/SharedLook'
@@ -59,7 +60,7 @@ export function VotePage() {
         <h1 className="type-headline-s mt-1 text-on-surface">{copy.w1.question}</h1>
 
         <figure className="mt-4">
-          <SharedLook className={`${s.settings.hidePhoto ? 'aspect-square' : 'aspect-[4/5]'} w-full rounded-xl`} />
+          <SharedLook className={`${showFlatLay(s.settings) ? 'aspect-square' : 'aspect-[4/5]'} w-full rounded-xl`} />
           <figcaption className="type-body-m mt-2 text-on-surface-variant">
             {copy.w1Extra.caption(`${parts.desc} Nehru jacket`, product.price)}
           </figcaption>

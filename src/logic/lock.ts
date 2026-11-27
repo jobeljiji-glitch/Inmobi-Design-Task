@@ -1,4 +1,5 @@
 import { canShowCard } from './caps'
+import { isOptedIn } from './eligibility'
 import type { CardEvent, Instant, ScenarioPoint, Settings } from './types'
 
 /** What the lock screen shows in its card slot. */
@@ -33,9 +34,17 @@ export function lockView(input: {
 }): LockView {
   const { point, history, now, settings, eventId } = input
   if (point === 'ls0') return 'wallpaper'
+  // A0: without calendar + orders consent the stylist has nothing to go on, so it stays silent.
+  if (!isOptedIn(settings)) return 'wallpaper'
   if (point === 'ls2' && !input.glance2Show) return 'wallpaper'
   if (point === 'ls3' && !input.reminderOn) return 'wallpaper'
   const d = canShowCard(historyBefore(history, point, now), now, settings, eventId)
   if (!d.show) return 'wallpaper'
   return d.variant === 'chip' ? 'pill' : 'card'
 }
+
+/**
+ * Lock-screen image when the look shows: the flat-lay (outfit only) if he turned on Hide my photo, or never
+ * gave the photo permission in A0 (no photo, no render of him).
+ */
+export const showFlatLay = (settings: Settings) => settings.hidePhoto || !settings.consent.photo

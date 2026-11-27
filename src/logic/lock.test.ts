@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { initialState, nowOf, reducer, type Action, type ProtoState } from './reducer'
-import { alreadyShown, lockView } from './lock'
+import { alreadyShown, lockView, showFlatLay } from './lock'
 import { glance2 } from './votes'
 import { cutoffFor } from './checkout'
 import { event } from './fixtures'
@@ -52,6 +52,26 @@ describe('lockView', () => {
     const s = run(shown1, { type: 'dismiss', action: 'fewer', card: 'ls1' })
     expect(view(s)).toBe('pill')
     expect(view(reducer(s, { type: 'undo' }))).toBe('card')
+  })
+  it('A5 show modes: moments → card, show me less → pill, off → wallpaper; Reset restores the card', () => {
+    const mode = (showMode: 'moments' | 'less' | 'off') => view(run({ type: 'setSettings', patch: { showMode } }))
+    expect(mode('moments')).toBe('card')
+    expect(mode('less')).toBe('pill')
+    expect(mode('off')).toBe('wallpaper')
+    expect(view(run({ type: 'setSettings', patch: { showMode: 'off' } }, { type: 'reset' }))).toBe('card')
+  })
+  it('A0: without calendar or orders consent the lock screen stays silent; the photo is optional', () => {
+    expect(view(run({ type: 'setConsent', patch: { calendar: false } }))).toBe('wallpaper')
+    expect(view(run({ type: 'setConsent', patch: { orders: false } }))).toBe('wallpaper')
+    const noPhoto = run({ type: 'setConsent', patch: { photo: false } })
+    expect(view(noPhoto)).toBe('card')
+    expect(noPhoto.settings.consent).toEqual({ photo: false, calendar: true, orders: true })
+  })
+  it('flat-lay when Hide my photo is on or the photo permission is off', () => {
+    expect(showFlatLay(initialState.settings)).toBe(false)
+    expect(showFlatLay(run({ type: 'setSettings', patch: { hidePhoto: true } }).settings)).toBe(true)
+    expect(showFlatLay(run({ type: 'setConsent', patch: { photo: false } }).settings)).toBe(true)
+    expect(showFlatLay(run({ type: 'setConsent', patch: { photo: false } }, { type: 'reset' }).settings)).toBe(false)
   })
   it('Turn off only records intent (Settings decides)', () => {
     expect(view(run(shown1, { type: 'dismiss', action: 'turnOff', card: 'ls1' }))).toBe('card')

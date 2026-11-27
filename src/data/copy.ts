@@ -283,6 +283,31 @@ export const copy = {
     ],
     cta: 'Continue',
   },
+  /** Not in BUILD_KIT §8: A0 strings added in step 07 (see docs/decisions.md). Titles/purposes come from a0.items. */
+  a0Extra: {
+    intro: 'Each one is separate and optional. Change them any time in Settings.',
+    learnMore: 'Learn more',
+    showLess: 'Show less',
+    icons: ['face', 'event', 'shopping_bag'],
+    details: [
+      'One selfie, used only to draw previews of you in a look, each marked "Preview, not a photo". Without it you see the outfit on its own. Delete it any time.',
+      'We read the title and date of upcoming events, never who is invited or any notes. Only an event 5 to 14 days away can bring a look.',
+      'Your size and what you already own, so we suggest one new piece instead of a whole outfit. Nothing is bought without your tap.',
+    ],
+    needed: 'Without your events and orders, nothing appears on your lock screen.',
+  },
+  /** Not in BUILD_KIT §8: A5 strings added in step 07. */
+  a5Extra: {
+    title: 'Glance AI settings',
+    modeHint: {
+      moments: 'A look appears only for real events, at most once a day.',
+      less: 'A small pill on your lock screen instead of the full card.',
+      off: 'Nothing on your lock screen. Your photo stays as it is.',
+    },
+    focusOff: 'Choose Off to stop looks on your lock screen. You can turn them back on here.',
+    privacy: 'Privacy',
+    dataTitle: 'Data and permissions',
+  },
 } as const
 
 export type Copy = typeof copy

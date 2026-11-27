@@ -1,6 +1,7 @@
 import { Icon } from '../../ds'
 import { copy } from '../../data/copy'
 import { heroFor } from '../../logic/look'
+import { showFlatLay } from '../../logic/lock'
 import { productById, useProto } from '../../store/useProto'
 import { sharedLookImage } from './images'
 
@@ -18,7 +19,7 @@ export function SharedLook({ label = true, className = '' }: Props) {
   const s = useProto()
   const product = productById(s.swapChoice)
   const pick = heroFor(product, 'sangeet', s.previewRetired)
-  const img = sharedLookImage(product.id, pick.render, s.settings.hidePhoto)
+  const img = sharedLookImage(product.id, pick.render, showFlatLay(s.settings))
   return (
     <div className={`relative overflow-hidden bg-surface-container-high ${className}`}>
       <img

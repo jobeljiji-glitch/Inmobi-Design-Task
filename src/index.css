@@ -66,6 +66,23 @@
     overflow: hidden;
     border-radius: calc(var(--frame-radius) - var(--bezel-w));
   }
+  /* Reviewer panel beside the frame on laptops; below that a Demo chip in the status bar opens it as a sheet. */
+  .reviewer-aside { display: none; }
+  .demo-fab { display: flex; }
+  @media (min-width: 1024px) {
+    .phone-stage { gap: var(--s-8); align-items: center; }
+    .reviewer-aside {
+      display: block;
+      width: var(--frame-w);
+      max-height: calc(var(--frame-h) + 2 * var(--bezel-w));
+      overflow-y: auto;
+      padding: var(--s-6);
+      border-radius: var(--r-xl);
+      background: var(--md-surface);
+      box-shadow: var(--e-3);
+    }
+    .demo-fab { display: none; }
+  }
   /* Size container so screens can size against the screen itself (A1 hero = 62cqh, like the unlock clip). */
   .phone-safe { position: absolute; inset: 0; container-type: size; }
   @media (max-width: 499.98px) {

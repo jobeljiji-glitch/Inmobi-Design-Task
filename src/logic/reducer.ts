@@ -1,5 +1,5 @@
 import { SCENARIO_TIMES } from './scenario'
-import type { CardAction, CardEvent, EdgeFlags, Instant, ScenarioPoint, Settings, Vote, VoteChoice } from './types'
+import type { CardAction, Consent, CardEvent, EdgeFlags, Instant, ScenarioPoint, Settings, Vote, VoteChoice } from './types'
 
 /** Every piece of simulated prototype state. Pure data, serialisable. */
 export type ProtoState = {
@@ -37,6 +37,7 @@ export type Action =
   | { type: 'purchase'; productId: string; price: number }
   | { type: 'setRemindMe'; value: boolean }
   | { type: 'setSettings'; patch: Partial<Settings> }
+  | { type: 'setConsent'; patch: Partial<Consent> }
   | { type: 'setEdge'; edge: keyof EdgeFlags; value: boolean }
   | { type: 'retirePreview' }
   | { type: 'reset' }
@@ -115,6 +116,8 @@ export function reducer(s: ProtoState, a: Action): ProtoState {
       return { ...s, remindMe: a.value }
     case 'setSettings':
       return { ...s, settings: { ...s.settings, ...a.patch } }
+    case 'setConsent':
+      return { ...s, settings: { ...s.settings, consent: { ...s.settings.consent, ...a.patch } } }
     case 'setEdge':
       return { ...s, edges: { ...s.edges, [a.edge]: a.value } }
     case 'retirePreview':
