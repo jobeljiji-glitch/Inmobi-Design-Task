@@ -41,7 +41,7 @@ BUILD_KIT §12 (A1–A8, B1–B11, accessibility, device) run against every §3 
 |---|---|---|---|---|---|
 | B1 | Lock card headline ≤ 6 words, 1 primary | Pass | Pass | LS1 6 words over 2 lines, LS2 3 words over 1 line, LS3 5 words over 2 lines. One filled button plus one text button per card. Test: `headlines are 6 words or fewer (B1)` | — |
 | B2 | Contrast ≥ 4.5 : 1 text, 3 : 1 UI over the brightest image area | Pass | Pass | Lowest per scene (360 / 412): LS1 7.07 / 7.04 (eyebrow) · LS1 hide-photo 12.16 / 12.31 · LS2 7.23 / 7.51 · LS3 7.23 / 7.51 · LS0 6.59 / 6.87 (clock). Full list in `shots/qa/contrast.json` | — |
-| B3 | Targets ≥ 48, ≥ 8 apart, primary in the bottom third | Pass | Pass | 0 targets under 48 dp and 0 spacing collisions across 18 routes. Lock primary centre sits at 83 % / 85 % (LS1), 83 % / 85 % (LS2) and 87 % / 89 % (LS3) of the screen height | Spacing rule written down in decisions.md. Note: at 360 × 800, A0's last "Learn more" scrolls under the sticky Continue bar, but the visible part is still tappable |
+| B3 | Targets ≥ 48, ≥ 8 apart, primary in the bottom third | Pass | Pass | 0 targets under 48 dp across 18 routes. 0 spacing collisions, except one scroll-under on A0 at 360 (below). Lock primary centre sits at 83 % / 85 % (LS1), 83 % / 85 % (LS2) and 87 % / 89 % (LS3) of the screen height | Spacing rule written down in decisions.md. Note: at 360 × 800, A0's last "Learn more" scrolls under the sticky Continue bar, but the visible part is still tappable |
 | B4 | Status bar, gesture bar, back, bottom sheets | Pass | Pass | Every phone screen has a status bar and a gesture bar (`A1.png`, `A3.png`). Back arrow in the top app bar. Sheets have a drag handle, scrim, focus trap and Esc | **Fixed:** a sheet whose focused button disabled itself (Demo → Simulate votes) ignored Esc and lost its focus trap. `BottomSheet` now also listens on `document` while it's open |
 | B5 | Status visible: votes, delivery, order | Pass | Pass | W1 shows "0 of 3 voted". After sending, A1 shows the vote status row. A3 shows "Arrives Wed 2 Dec · before you leave on Fri". A4 Ordered (`walk-19.png`) | — |
 | B6 | Every action undoable before payment | Pass | Pass | Tests: `swap is undoable`, `swap then undo returns to j1`, `Not me retires the preview; reset brings it back`, `Not now records a snooze, and Undo removes it` | — |
@@ -78,5 +78,21 @@ Slow-font test (font held back 2 s): before load `icons-ready=false`, icon colou
 
 Also: the new 1em icon box squeezed the ✓ in the segmented button at 412 px. Fixed with `flex-shrink: 0` on `.icon`.
 
-## Live site
-Filled in after the Pages deploy.
+## Live site · https://jobeljiji-glitch.github.io/Inmobi-Design-Task/
+
+Deployed by Actions run [46069192293](https://github.com/jobeljiji-glitch/Inmobi-Design-Task/actions/runs/46069192293) (commit `b049947`): success. Checked with `node scripts/qa-walk.mjs https://jobeljiji-glitch.github.io/Inmobi-Design-Task/ shots/live`, using fresh contexts with no cookies or storage (logged out).
+
+| Check | 360 × 800 | 412 × 915 | Evidence |
+|---|---|---|---|
+| Root and manifest | 200 | 200 | `curl` on `/` and `/manifest.webmanifest` |
+| 18 routes loaded directly (hash refresh) | Pass, 0 responses ≥ 400, 0 console errors | Pass, same | `shots/live/<size>/<id>.png` |
+| Happy path LS1 → A1 → Worth it? → Fit → Ask family → share sheet → chat → W1 `/#/v/sanjay` → LS2 → Buy in L → A3 → Pay → UPI → A4 → LS3 → LS0 | 20 / 20 | 20 / 20 | `shots/live/<size>/walk-NN.png` |
+| Edge toggles from the reviewer panel: price changed, sold out, cut-off, family says try another, owned works, hide my photo, show me less | 7 / 7 | 7 / 7 | `shots/live/<size>/edge-*.png` |
+| Fonts and images under the `/Inmobi-Design-Task/` base | All 200 | All 200 | `assets/material-symbols-rounded-subset-*.woff2` (11.9 kB), Roboto Flex latin and latin-ext, `img/sanjay`, `img/products`, `img/wallpaper` WebP |
+| Icons on a slow font | Hidden until loaded | — | `shots/live/icons-slow-font-*.png` |
+
+LS2 and LS3 on the live walk: no ₹ and no family names. Headlines are 3 words / 1 line and 5 words / 2 lines. "Styled by Glance AI" is present on both.
+
+The happy path seeds 3 of 3 votes with the reviewer panel's "Simulate votes", because the vote page records one vote per visitor. That is the intended demo route.
+
+**Not covered here:** a physical Android phone. The 412 × 915 run is Chromium emulation. On a real phone, open the link, then use Chrome ⋮ → Add to home screen to check full-screen mode.
