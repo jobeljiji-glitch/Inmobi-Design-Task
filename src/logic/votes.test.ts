@@ -4,13 +4,13 @@ import { cutoffFor } from './checkout'
 import { event } from './fixtures'
 import type { Vote, VoteChoice } from './types'
 
-const v = (memberId: string, choice: VoteChoice, at = '2026-11-30T10:00'): Vote => ({ memberId, choice, at })
-const SENT = '2026-11-29T20:00'
-const CUTOFF = cutoffFor(event.deliverBy) // Tue 2 Dec 23:59
+const v = (memberId: string, choice: VoteChoice, at = '2026-11-29T10:00'): Vote => ({ memberId, choice, at })
+const SENT = '2026-11-28T20:00'
+const CUTOFF = cutoffFor(event.deliverBy) // Tue 1 Dec 23:59
 
 describe('voteSummary', () => {
   it('counts only: yes / try another / pending', () => {
-    const s = voteSummary([v('f1', 'yes'), v('f2', 'tryAnother')], 3, { now: '2026-11-30T12:00', sentAt: SENT })
+    const s = voteSummary([v('f1', 'yes'), v('f2', 'tryAnother')], 3, { now: '2026-11-29T12:00', sentAt: SENT })
     expect(s).toMatchObject({ yes: 1, tryAnother: 1, pending: 1, total: 3, closed: false, verdict: 'open' })
     expect(JSON.stringify(s)).not.toMatch(/Priya|Meera|Anil|f1|f2/)
   })
@@ -19,14 +19,14 @@ describe('voteSummary', () => {
     expect(s).toMatchObject({ yes: 3, pending: 0, closed: true, verdict: 'yes' })
   })
   it('closes 24 h after sending even with votes pending', () => {
-    expect(voteSummary([v('f1', 'yes')], 3, { now: '2026-11-30T19:59', sentAt: SENT }).closed).toBe(false)
-    expect(voteSummary([v('f1', 'yes')], 3, { now: '2026-11-30T20:00', sentAt: SENT })).toMatchObject({
+    expect(voteSummary([v('f1', 'yes')], 3, { now: '2026-11-29T19:59', sentAt: SENT }).closed).toBe(false)
+    expect(voteSummary([v('f1', 'yes')], 3, { now: '2026-11-29T20:00', sentAt: SENT })).toMatchObject({
       closed: true,
       verdict: 'yes',
     })
   })
   it('nobody voted: closes empty after 24 h', () => {
-    expect(voteSummary([], 3, { now: '2026-12-01T18:58', sentAt: SENT })).toMatchObject({
+    expect(voteSummary([], 3, { now: '2026-11-30T18:58', sentAt: SENT })).toMatchObject({
       closed: true,
       verdict: 'none',
       pending: 3,
@@ -47,30 +47,30 @@ describe('voteSummary', () => {
 
 describe('shouldShowGlance2', () => {
   const allYes = voteSummary([v('f1', 'yes'), v('f2', 'yes'), v('f3', 'yes')], 3)
-  it('happy path: votes in, Mon 1 Dec before the cut-off, not bought', () => {
-    expect(CUTOFF).toBe('2026-12-02T23:59')
-    expect(shouldShowGlance2(allYes, '2026-12-01T18:58', CUTOFF, false)).toBe(true)
+  it('happy path: votes in, Mon 30 Nov before the cut-off, not bought', () => {
+    expect(CUTOFF).toBe('2026-12-01T23:59')
+    expect(shouldShowGlance2(allYes, '2026-11-30T18:58', CUTOFF, false)).toBe(true)
     expect(glance2Variant(allYes)).toBe('yes')
   })
   it('not while votes are still open', () => {
-    const open = voteSummary([v('f1', 'yes')], 3, { now: '2026-11-30T12:00', sentAt: SENT })
-    expect(shouldShowGlance2(open, '2026-11-30T12:00', CUTOFF, false)).toBe(false)
+    const open = voteSummary([v('f1', 'yes')], 3, { now: '2026-11-29T12:00', sentAt: SENT })
+    expect(shouldShowGlance2(open, '2026-11-29T12:00', CUTOFF, false)).toBe(false)
   })
   it('not when nobody voted', () => {
-    const none = voteSummary([], 3, { now: '2026-12-01T18:58', sentAt: SENT })
-    expect(shouldShowGlance2(none, '2026-12-01T18:58', CUTOFF, false)).toBe(false)
+    const none = voteSummary([], 3, { now: '2026-11-30T18:58', sentAt: SENT })
+    expect(shouldShowGlance2(none, '2026-11-30T18:58', CUTOFF, false)).toBe(false)
   })
   it('not after the cut-off', () => {
-    expect(shouldShowGlance2(allYes, '2026-12-03T09:00', CUTOFF, false)).toBe(false)
+    expect(shouldShowGlance2(allYes, '2026-12-02T09:00', CUTOFF, false)).toBe(false)
   })
   it('not once purchased', () => {
-    expect(shouldShowGlance2(allYes, '2026-12-01T18:58', CUTOFF, true)).toBe(false)
+    expect(shouldShowGlance2(allYes, '2026-11-30T18:58', CUTOFF, true)).toBe(false)
   })
 })
 
 describe('glance2 (LS2 only once the votes are actually in)', () => {
-  const LS1 = '2026-11-29T19:42'
-  const LS2 = '2026-12-01T18:58'
+  const LS1 = '2026-11-28T19:42'
+  const LS2 = '2026-11-30T18:58'
   const base = { familySize: 3, now: LS2, cutoff: CUTOFF, purchased: false }
   const yes3 = [v('f1', 'yes'), v('f2', 'yes'), v('f3', 'yes')]
   it('hidden if the question was never sent', () => {
@@ -80,7 +80,7 @@ describe('glance2 (LS2 only once the votes are actually in)', () => {
     expect(glance2({ ...base, votes: [], sentAt: LS1 }).show).toBe(false)
   })
   it('hidden while votes are open (sent an hour ago, 2 of 3 in)', () => {
-    expect(glance2({ ...base, votes: yes3.slice(0, 2), sentAt: '2026-12-01T18:00' }).show).toBe(false)
+    expect(glance2({ ...base, votes: yes3.slice(0, 2), sentAt: '2026-11-30T18:00' }).show).toBe(false)
   })
   it('happy path: 3 of 3 yes on Mon', () => {
     expect(glance2({ ...base, votes: yes3, sentAt: LS1 })).toEqual({

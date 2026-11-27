@@ -5,11 +5,11 @@
     "title": "Rohan's wedding",
     "place": "Nashik",
     "parts": [
-      { "key": "sangeet", "label": "Sangeet", "date": "2026-12-06", "time": "evening" },
-      { "key": "wedding", "label": "Wedding", "date": "2026-12-07", "time": "morning" }
+      { "key": "sangeet", "label": "Sangeet", "date": "2026-12-05", "time": "evening" },
+      { "key": "wedding", "label": "Wedding", "date": "2026-12-06", "time": "morning" }
     ],
-    "travelDate": "2026-12-05",
-    "deliverBy": "2026-12-04"
+    "travelDate": "2026-12-04",
+    "deliverBy": "2026-12-03"
   },
   "owned": [
     { "id": "o1", "name": "Cream cotton kurta + white pyjama", "usedIn": ["sangeet"] },
@@ -22,13 +22,13 @@
       "price": 1699, "url": "https://www.myntra.com/nehru-jackets/fabindia/fabindia-men-pure-cotton-nehru-jacket/37341932/buy",
       "packshot": "/img/products/j1.webp", "renders": { "sangeet": "/img/sanjay/03-sangeet-j1.webp", "wedding": "/img/sanjay/06-wedding-j1.webp" },
       "fit": { "shoulders": "true to size", "waist": "relaxed", "length": "hip length" },
-      "arrives": "2026-12-03", "priceHistoryIllustrative": [1699, 1699, 1699, 1699, 1699, 1699] },
+      "arrives": "2026-12-02", "priceHistoryIllustrative": [1699, 1699, 1699, 1699, 1699, 1699] },
     { "id": "j2", "role": "step", "label": "A step further", "name": "Printed Cotton Woven Nehru Jacket", "brand": "Fabindia", "store": "Myntra",
       "price": 1899, "url": "https://www.myntra.com/nehru-jackets/fabindia/fabindia-printed-cotton-woven-nehru-jackets/44836806/buy",
-      "packshot": "/img/products/j2.webp", "renders": { "sangeet": "/img/sanjay/04-sangeet-j2.webp" }, "arrives": "2026-12-03" },
+      "packshot": "/img/products/j2.webp", "renders": { "sangeet": "/img/sanjay/04-sangeet-j2.webp" }, "arrives": "2026-12-02" },
     { "id": "j3", "role": "warm", "label": "Warmer", "name": "Men Woven Design Pure Wool Nehru Jacket", "brand": "Fabindia", "store": "Myntra",
       "price": 1819, "url": "https://www.myntra.com/nehru-jackets/fabindia/fabindia-men-woven-design-pure-wool-nehru-jacket/31957836/buy",
-      "packshot": "/img/products/j3.webp", "renders": { "sangeet": "/img/sanjay/05-sangeet-j3.webp" }, "arrives": "2026-12-04" }
+      "packshot": "/img/products/j3.webp", "renders": { "sangeet": "/img/sanjay/05-sangeet-j3.webp" }, "arrives": "2026-12-03" }
   ],
   "valueAlternative": { "id": "r1", "name": "Vastraa Fusion Men Checkered Nehru Jacket", "store": "Flipkart", "price": 1148, "rating": 4.1, "ratings": "1.5K+",
     "packshot": "/img/products/r1.webp",
@@ -39,6 +39,6 @@
     { "id": "f2", "name": "Meera", "initial": "M" },
     { "id": "f3", "name": "Anil", "initial": "A" }
   ],
-  "lockTimes": { "ls1": "Sat 29 Nov · 7:42", "ls2": "Mon 1 Dec · 6:58", "ls3": "Sat 6 Dec · 5:00", "ls0": "Mon 8 Dec · 8:15" },
+  "lockTimes": { "ls1": "Sat 28 Nov · 7:42", "ls2": "Mon 30 Nov · 6:58", "ls3": "Sat 5 Dec · 5:00", "ls0": "Mon 7 Dec · 8:15" },
   "disclosure": "Glance earns a small commission from Myntra if you buy. No brand paid to be shown here."
 }

@@ -29,19 +29,18 @@ export const addDays = (d: DateStr, n: number): DateStr =>
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
-/**
- * The story calendar: BUILD_KIT names LS1 "Sat 29 Nov", the delivery "Wed 3 Dec" and travel "Fri" (the 2025
- * weekdays), while look.json dates carry 2026. Weekdays are counted from that anchor so every line matches the
- * kit (docs/decisions.md).
- */
-const STORY_ANCHOR: { date: DateStr; weekday: number } = { date: '2026-11-29', weekday: 6 }
-
-/** "2026-12-03" → "Wed 3 Dec" on the story calendar (timezone-free). */
+/** "2026-12-02" → "Wed 2 Dec": the real calendar weekday of that date (UTC arithmetic, timezone-free). */
 export function formatDay(d: DateStr): string {
-  const [, mo, da] = d.split('-').map(Number)
-  const wd = (((STORY_ANCHOR.weekday + daysBetween(STORY_ANCHOR.date, d)) % 7) + 7) % 7
+  const [y, mo, da] = d.split('-').map(Number)
+  const wd = new Date(Date.UTC(y, mo - 1, da)).getUTCDay()
   return `${WEEKDAYS[wd]} ${da} ${MONTHS[mo - 1]}`
 }
 
-/** "2026-12-05" → "Fri". */
+/** "h:mm" on a 12-hour clock, as the Android lock clock shows it: "2026-11-28T19:42" → "7:42". */
+export function clockTime(t: Instant): string {
+  const h = hourOf(t) % 12 || 12
+  return `${h}:${t.slice(14, 16)}`
+}
+
+/** "2026-12-04" → "Fri". */
 export const weekdayOf = (d: DateStr): string => formatDay(d).split(' ')[0]

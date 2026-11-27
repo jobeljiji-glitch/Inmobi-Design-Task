@@ -1,5 +1,5 @@
 type Props = {
-  /** e.g. "Sat, 29 Nov" */
+  /** e.g. "Sat, 28 Nov" */
   date: string
   /** e.g. "7:42" */
   time: string

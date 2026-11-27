@@ -9,14 +9,14 @@ export const copy = {
     label: 'Styled by Glance AI',
   },
   ls1: {
-    eyebrow: 'SAT 6 – SUN 7 DEC',
+    eyebrow: 'SAT 5 – SUN 6 DEC',
     headline: 'Wedding next weekend: add a jacket',
     sub: 'Goes over your cream kurta',
     cta: 'See the look',
     dismiss: 'Not now',
   },
   ls2: {
-    eyebrow: 'SANGEET · SAT 6 DEC',
+    eyebrow: 'SANGEET · SAT 5 DEC',
     headline: 'Family says yes',
     sub: '3 of 3 · arrives Wed if you order today',
     cta: 'Buy in L',
@@ -70,7 +70,7 @@ export const copy = {
   },
   a1: {
     title: "Rohan's wedding",
-    dates: 'Sat 6 – Sun 7 Dec · Nashik',
+    dates: 'Sat 5 – Sun 6 Dec · Nashik',
     tag: { new: 'New · ₹1,699', yours: 'Yours' },
     toggle: ['Sangeet', 'Wedding'],
     why: {
@@ -199,7 +199,7 @@ export const copy = {
   },
   a3: {
     title: 'Checkout',
-    delivery: 'Arrives Wed 3 Dec · before you leave on Fri',
+    delivery: 'Arrives Wed 2 Dec · before you leave on Fri',
     item: 'Maroon Nehru jacket · L · Fabindia · ₹1,699',
     owned: 'Cream kurta · Yours, not added',
     seller: 'Sold & delivered by Myntra',
@@ -261,7 +261,7 @@ export const copy = {
   },
   a4: {
     title: 'Ordered',
-    delivery: 'Arrives Wed 3 Dec',
+    delivery: 'Arrives Wed 2 Dec',
     sunday: 'Sunday morning: same jacket, white shirt',
     lockscreen: 'Your lock screen goes back to your photo after the wedding.',
     done: 'Done',

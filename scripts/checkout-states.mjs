@@ -37,7 +37,7 @@ const shot = async (name, route, patch, fn, { w = 360, h = 800 } = {}) => {
 }
 
 const votes = (choices) =>
-  `s.votesSentAt='2026-11-29T19:42'; s.votes=${JSON.stringify(choices)}.map((c,i)=>({memberId:'f'+(i+1),choice:c,at:'2026-11-29T20:00'}))`
+  `s.votesSentAt='2026-11-28T19:42'; s.votes=${JSON.stringify(choices)}.map((c,i)=>({memberId:'f'+(i+1),choice:c,at:'2026-11-28T20:00'}))`
 const bought = (remind) => `s.purchased=true; s.purchasedId='j1'; s.purchasedPrice=1699; s.remindMe=${remind}`
 const wait = (p, ms = 500) => p.waitForTimeout(ms)
 

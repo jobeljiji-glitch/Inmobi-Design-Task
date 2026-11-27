@@ -27,7 +27,7 @@ Anything in `[brackets]` is something you fill in.
 | **Brief** | An AI stylist on the lock screen that shows the user wearing real products, picked for something in their day, taking them from "that's me" to "I'll buy it". Deliverables: at least 1 high-fidelity lock screen, at least 1 app screen, a clickable flow from glance to purchase, and 3–5 lines of reasoning per decision. |
 | **Platform** | Android only: the Glance OEM lock-screen layer plus the Glance app. Frame 360×800 dp. |
 | **Persona** | **Sanjay, 35**, accounts lead in Pune, married to Priya, with a 5-year-old daughter. Medium build, size L, 34 waist. Uses a ₹15–20k Samsung Galaxy M-series and has never changed his lock screen (a family photo, with Glance on). Avoids shopping and always asks "is it worth it?". Stays in his comfort zone. Priya and his sister Meera approve purchases in the family WhatsApp group; he pays himself. |
-| **Moment** | Cousin Rohan's wedding in Nashik. **Sat 6 Dec sangeet (evening), Sun 7 Dec wedding (morning).** The family drives up Friday, so the order must arrive by **Thu 4 Dec**. |
+| **Moment** | Cousin Rohan's wedding in Nashik. **Sat 5 Dec sangeet (evening), Sun 6 Dec wedding (morning).** The family drives up Friday, so the order must arrive by **Thu 3 Dec**. |
 | **Direction** | **"One new piece, for the moment."** The lock screen names the event and the single item he needs. The app answers his doubts on one screen (why this, is it worth it, will it fit), then helps him ask family (optional) and check out with only items that arrive in time. |
 | **Positions we defend** | Honest over flattering · help him spend well, not more · it's his lock screen, so the look only appears for real moments · familiar first, with step-ups he chooses. |
 
@@ -37,7 +37,7 @@ Anything in `[brackets]` is something you fill in.
 
 ```
 0 Opt-in (once)    selfie + event access + order history, each asked separately and each skippable
-1 Detect           calendar: "Rohan's wedding, Nashik, 6–7 Dec"
+1 Detect           calendar: "Rohan's wedding, Nashik, 5–6 Dec"
 2 Eligible?        opted in · event 5–14 days away · an item can arrive 1 day before travel · not stopped
                    └─ no → stay silent
 3 Build            dress code + venue weather + owned items + 1 new piece (size L, in stock, usual price band)
@@ -61,9 +61,9 @@ Anything in `[brackets]` is something you fill in.
 | ID | Route | Screen | Primary action | Secondary / gestures |
 | --- | --- | --- | --- | --- |
 | R0 | `/` | Reviewer start (outside the phone frame): title, Start, jump-to menu, reset, edge-state toggles | Start prototype | Jump to any screen |
-| LS1 | `/lock/1` | Lock screen · Sat 29 Nov, 7:42 pm · Glance 1 | See the look | Not now · long-press menu · swipe to the next Glance card (cricket) |
-| LS2 | `/lock/2` | Lock screen · Mon 1 Dec, 6:58 pm · Glance 2 (family says yes) | Buy in L | Not now · long-press |
-| LS3 | `/lock/3` | Lock screen · Sat 6 Dec, 5:00 pm · opt-in reminder | Open look | Dismiss |
+| LS1 | `/lock/1` | Lock screen · Sat 28 Nov, 7:42 pm · Glance 1 | See the look | Not now · long-press menu · swipe to the next Glance card (cricket) |
+| LS2 | `/lock/2` | Lock screen · Mon 30 Nov, 6:58 pm · Glance 2 (family says yes) | Buy in L | Not now · long-press |
+| LS3 | `/lock/3` | Lock screen · Sat 5 Dec, 5:00 pm · opt-in reminder | Open look | Dismiss |
 | LS0 | `/lock/0` | Lock screen · after the event · family photo only | — | Shows the stylist is gone |
 | UN | (overlay) | Unlock transition: fingerprint pulse, then the card expands into the app hero (shared element) | — | — |
 | A0 | `/app/consent` | One-time opt-in (3 permissions) | Continue | Skip each one |
@@ -77,7 +77,7 @@ Anything in `[brackets]` is something you fill in.
 | W1 | `/v/sanjay` | Family vote page (mobile web, Chrome chrome) | Looks good | Try another |
 | A3 | `/app/checkout` | Checkout | Pay ₹1,699 via UPI | Back · reminder checkbox |
 | A3u | (overlay) | UPI app picker plus success (mock) | — | — |
-| A4 | `/app/ordered` | Ordered: arrives Wed 3 Dec, Sunday look preview | Done | View Sunday look |
+| A4 | `/app/ordered` | Ordered: arrives Wed 2 Dec, Sunday look preview | Done | View Sunday look |
 | A5 | `/app/settings` | Glance AI settings: Show on lock screen (moments only / show me less / off), Hide my photo, Quiet hours, Data and permissions | — | — |
 
 **Happy path for reviewers (about 90 seconds):** LS1 → See the look → A1 → Worth it? → Fit → Ask family → W1 (vote) → LS2 → Buy in L → A3 → Pay → A4 → LS3 → LS0.
@@ -312,12 +312,12 @@ The palette takes its warmth from the sangeet image (marigold and dusk). Every t
 | Key | Text |
 | --- | --- |
 | lock.label | Styled by Glance AI |
-| ls1.eyebrow | SAT 6 – SUN 7 DEC |
+| ls1.eyebrow | SAT 6 – SUN 6 DEC |
 | ls1.headline | Wedding next weekend: add a jacket |
 | ls1.sub | Goes over your cream kurta |
 | ls1.cta | See the look |
 | ls1.dismiss | Not now |
-| ls2.eyebrow | SANGEET · SAT 6 DEC |
+| ls2.eyebrow | SANGEET · SAT 5 DEC |
 | ls2.headline | Family says yes |
 | ls2.sub | 3 of 3 · arrives Wed if you order today |
 | ls2.cta | Buy in L |
@@ -334,7 +334,7 @@ The palette takes its warmth from the sangeet image (marigold and dusk). Every t
 | Key | Text |
 | --- | --- |
 | a1.title | Rohan's wedding |
-| a1.dates | Sat 6 – Sun 7 Dec · Nashik |
+| a1.dates | Sat 6 – Sun 6 Dec · Nashik |
 | a1.tag.new | New · ₹1,699 |
 | a1.tag.yours | Yours |
 | a1.toggle | Sangeet · Wedding |
@@ -410,7 +410,7 @@ The palette takes its warmth from the sangeet image (marigold and dusk). Every t
 | Key | Text |
 | --- | --- |
 | a3.title | Checkout |
-| a3.delivery | Arrives Wed 3 Dec · before you leave on Fri |
+| a3.delivery | Arrives Wed 2 Dec · before you leave on Fri |
 | a3.item | Maroon Nehru jacket · L · Fabindia · ₹1,699 |
 | a3.owned | Cream kurta · Yours, not added |
 | a3.seller | Sold & delivered by Myntra |
@@ -421,7 +421,7 @@ The palette takes its warmth from the sangeet image (marigold and dusk). Every t
 | a3.soldout (edge) | Swapped: the original is sold out in L. This is the closest match at ₹1,819. |
 | a3.late (edge) | Nothing can reach you before Friday now. Here's how to wear what you own → |
 | a4.title | Ordered |
-| a4.delivery | Arrives Wed 3 Dec |
+| a4.delivery | Arrives Wed 2 Dec |
 | a4.sunday | Sunday morning: same jacket, white shirt |
 | a4.lockscreen | Your lock screen goes back to your photo after the wedding. |
 | a4.done | Done |
@@ -451,11 +451,11 @@ The palette takes its warmth from the sangeet image (marigold and dusk). Every t
     "title": "Rohan's wedding",
     "place": "Nashik",
     "parts": [
-      { "key": "sangeet", "label": "Sangeet", "date": "2026-12-06", "time": "evening" },
-      { "key": "wedding", "label": "Wedding", "date": "2026-12-07", "time": "morning" }
+      { "key": "sangeet", "label": "Sangeet", "date": "2026-12-05", "time": "evening" },
+      { "key": "wedding", "label": "Wedding", "date": "2026-12-06", "time": "morning" }
     ],
-    "travelDate": "2026-12-05",
-    "deliverBy": "2026-12-04"
+    "travelDate": "2026-12-04",
+    "deliverBy": "2026-12-03"
   },
   "owned": [
     { "id": "o1", "name": "Cream cotton kurta + white pyjama", "usedIn": ["sangeet"] },
@@ -467,13 +467,13 @@ The palette takes its warmth from the sangeet image (marigold and dusk). Every t
       "price": 1699, "url": "https://www.myntra.com/nehru-jackets/fabindia/fabindia-men-pure-cotton-nehru-jacket/37341932/buy",
       "packshot": "/img/products/j1.webp", "renders": { "sangeet": "/img/sanjay/03-sangeet-j1.webp", "wedding": "/img/sanjay/06-wedding-j1.webp" },
       "fit": { "shoulders": "true to size", "waist": "relaxed", "length": "hip length" },
-      "arrives": "2026-12-03", "priceHistoryIllustrative": [1699, 1699, 1699, 1699, 1699, 1699] },
+      "arrives": "2026-12-02", "priceHistoryIllustrative": [1699, 1699, 1699, 1699, 1699, 1699] },
     { "id": "j2", "role": "step", "label": "A step further", "name": "Printed Cotton Woven Nehru Jacket", "brand": "Fabindia", "store": "Myntra",
       "price": 1899, "url": "https://www.myntra.com/nehru-jackets/fabindia/fabindia-printed-cotton-woven-nehru-jackets/44836806/buy",
-      "packshot": "/img/products/j2.webp", "renders": { "sangeet": "/img/sanjay/04-sangeet-j2.webp" }, "arrives": "2026-12-03" },
+      "packshot": "/img/products/j2.webp", "renders": { "sangeet": "/img/sanjay/04-sangeet-j2.webp" }, "arrives": "2026-12-02" },
     { "id": "j3", "role": "warm", "label": "Warmer", "name": "Men Woven Design Pure Wool Nehru Jacket", "brand": "Fabindia", "store": "Myntra",
       "price": 1819, "url": "https://www.myntra.com/nehru-jackets/fabindia/fabindia-men-woven-design-pure-wool-nehru-jacket/31957836/buy",
-      "packshot": "/img/products/j3.webp", "renders": { "sangeet": "/img/sanjay/05-sangeet-j3.webp" }, "arrives": "2026-12-04" }
+      "packshot": "/img/products/j3.webp", "renders": { "sangeet": "/img/sanjay/05-sangeet-j3.webp" }, "arrives": "2026-12-03" }
   ],
   "valueAlternative": { "id": "r1", "name": "Vastraa Fusion Men Checkered Nehru Jacket", "store": "Flipkart", "price": 1148, "rating": 4.1, "ratings": "1.5K+",
     "note": "Thinner fabric, no known brand",
@@ -483,7 +483,7 @@ The palette takes its warmth from the sangeet image (marigold and dusk). Every t
     { "id": "f2", "name": "Meera", "initial": "M" },
     { "id": "f3", "name": "Anil", "initial": "A" }
   ],
-  "lockTimes": { "ls1": "Sat 29 Nov · 7:42", "ls2": "Mon 1 Dec · 6:58", "ls3": "Sat 6 Dec · 5:00", "ls0": "Mon 8 Dec · 8:15" },
+  "lockTimes": { "ls1": "Sat 28 Nov · 7:42", "ls2": "Mon 30 Nov · 6:58", "ls3": "Sat 5 Dec · 5:00", "ls0": "Mon 7 Dec · 8:15" },
   "disclosure": "Glance earns a small commission from Myntra if you buy. No brand paid to be shown here."
 }
 ```

@@ -43,7 +43,7 @@ export const useProto = create<Store>()(
     }),
     {
       name: 'glance-stylist-proto',
-      version: 1,
+      version: 2,
       storage: createJSONStorage(() => safeStorage),
       partialize: ({ dispatch: _d, ...state }) => state,
     },

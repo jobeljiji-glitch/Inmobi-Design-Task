@@ -37,7 +37,7 @@ describe('lock-screen copy', () => {
 
   it('uses the A8 wording from BUILD_KIT §8', () => {
     expect(copy.ls1.headline).toBe('Wedding next weekend: add a jacket')
-    expect(copy.ls2.eyebrow).toBe('SANGEET · SAT 6 DEC')
+    expect(copy.ls2.eyebrow).toBe('SANGEET · SAT 5 DEC')
     expect(copy.lockExtra.ambient).toBe('Look ready for the wedding')
   })
 

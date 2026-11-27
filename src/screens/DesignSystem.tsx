@@ -129,7 +129,7 @@ export function DesignSystem() {
         <Section id="ds-lock" title="Lock screen · LS1 (full 360 × 800)" dark>
           <LockBackdrop className="flex min-h-[800px] flex-col">
             <StatusBar tone="light" hideTime className="relative" />
-            <LockClock date="Sat, 29 Nov" time="7:42" className="mt-8" />
+            <LockClock date="Sat, 28 Nov" time="7:42" className="mt-8" />
             <div className="flex-1" />
             <GlanceCard
               className="mx-4"

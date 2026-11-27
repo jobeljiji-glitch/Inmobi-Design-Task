@@ -8,8 +8,8 @@ const run = (...actions: Action[]): ProtoState => actions.reduce(reducer, initia
 
 describe('reducer', () => {
   it('scenario clock moves between time points', () => {
-    expect(nowOf(initialState)).toBe('2026-11-29T19:42')
-    expect(nowOf(run({ type: 'setPoint', point: 'ls0' }))).toBe('2026-12-08T08:15')
+    expect(nowOf(initialState)).toBe('2026-11-28T19:42')
+    expect(nowOf(run({ type: 'setPoint', point: 'ls0' }))).toBe('2026-12-07T08:15')
   })
   it('swap is undoable', () => {
     const s = run({ type: 'swap', productId: 'j2' })
@@ -26,7 +26,7 @@ describe('reducer', () => {
   it('Not for this event stops the event; Undo restores it', () => {
     const s = run({ type: 'dismiss', action: 'notForEvent', card: 'ls1' })
     expect(s.settings.stoppedEventIds).toEqual(['rohan-wedding'])
-    expect(canShowCard(s.cardHistory, '2026-11-30T19:00', s.settings, s.eventId).show).toBe(false)
+    expect(canShowCard(s.cardHistory, '2026-11-29T19:00', s.settings, s.eventId).show).toBe(false)
     expect(reducer(s, { type: 'undo' }).settings.stoppedEventIds).toEqual([])
   })
   it('Fewer like this switches to show me less; Turn off does not silently turn off', () => {
@@ -39,7 +39,7 @@ describe('reducer', () => {
   })
   it('votes: sending stamps the time; simulated votes follow the try-another edge', () => {
     const yes = run({ type: 'sendToFamily' }, { type: 'simulateFamilyVotes', memberIds: family })
-    expect(yes.votesSentAt).toBe('2026-11-29T19:42')
+    expect(yes.votesSentAt).toBe('2026-11-28T19:42')
     expect(voteSummary(yes.votes, family.length).verdict).toBe('yes')
     const no = run({ type: 'setEdge', edge: 'familyTryAnother', value: true }, { type: 'simulateFamilyVotes', memberIds: family })
     expect(voteSummary(no.votes, family.length).verdict).toBe('tryAnother')

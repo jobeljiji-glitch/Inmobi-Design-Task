@@ -15,9 +15,9 @@ const base: CheckoutState = {
 }
 
 describe('checkout', () => {
-  it('happy path: j1 in L, ₹1,699, arrives Wed 3 Dec, owned kurta excluded', () => {
+  it('happy path: j1 in L, ₹1,699, arrives Wed 2 Dec, owned kurta excluded', () => {
     const r = checkout(base)
-    expect(r).toMatchObject({ status: 'ready', total: 1699, canPay: true, arrives: '2026-12-03', notices: [] })
+    expect(r).toMatchObject({ status: 'ready', total: 1699, canPay: true, arrives: '2026-12-02', notices: [] })
     expect(r.item).toEqual({ product: j1, size: 'L', price: 1699 })
     expect(r.excludedOwned.map((o) => o.id)).toEqual(['o1'])
   })
@@ -52,9 +52,9 @@ describe('checkout', () => {
     expect(r.item).toBeUndefined()
     expect(r.excludedOwned).toHaveLength(1)
   })
-  it('cut-off passed (clock): after Tue 2 Dec 23:59', () => {
-    expect(checkout({ ...base, now: '2026-12-03T00:00' }).status).toBe('late')
-    expect(checkout({ ...base, now: '2026-12-02T23:59' }).status).toBe('ready')
+  it('cut-off passed (clock): after Tue 1 Dec 23:59', () => {
+    expect(checkout({ ...base, now: '2026-12-02T00:00' }).status).toBe('late')
+    expect(checkout({ ...base, now: '2026-12-01T23:59' }).status).toBe('ready')
   })
   it('no in-band replacement → late state, never an empty cart', () => {
     expect(checkout({ ...base, catalog: [j1] }, { soldOut: true })).toMatchObject({ status: 'late', canPay: false })
@@ -104,8 +104,8 @@ describe('recheck before Pay', () => {
 
 describe('checkout copy (BUILD_KIT §8 verbatim for j1)', () => {
   it('dates', () => {
-    expect(formatDay('2026-12-03')).toBe('Wed 3 Dec')
-    expect(formatDay('2026-12-04')).toBe('Thu 4 Dec')
+    expect(formatDay('2026-12-02')).toBe('Wed 2 Dec')
+    expect(formatDay('2026-12-03')).toBe('Thu 3 Dec')
     expect(weekdayOf(event.travelDate)).toBe('Fri')
   })
   it('a3 and a4 strings', () => {
@@ -123,7 +123,7 @@ describe('checkout copy (BUILD_KIT §8 verbatim for j1)', () => {
   it('the sold-out swap still arrives before Friday travel', () => {
     const r = checkout(base, { soldOut: true })
     expect(copy.a3Extra.delivery(formatDay(r.arrives!), weekdayOf(event.travelDate))).toBe(
-      'Arrives Thu 4 Dec · before you leave on Fri',
+      'Arrives Thu 3 Dec · before you leave on Fri',
     )
   })
 })
