@@ -1,9 +1,10 @@
+import type { IconName } from './iconNames'
 import type { ButtonHTMLAttributes } from 'react'
 import { Icon } from './Icon'
 import type { ButtonSurface } from './Button'
 
 type Props = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children' | 'aria-label'> & {
-  icon: string
+  icon: IconName
   /** Required: icon buttons have no visible text. */
   'aria-label': string
   surface?: ButtonSurface

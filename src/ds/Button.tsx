@@ -1,3 +1,4 @@
+import type { IconName } from './iconNames'
 import type { ButtonHTMLAttributes, ReactNode } from 'react'
 import { Icon } from './Icon'
 
@@ -8,7 +9,7 @@ type Props = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> & {
   variant?: ButtonVariant
   /** lock = over the lock-screen image (filled uses primary-container, text uses white). */
   surface?: ButtonSurface
-  icon?: string
+  icon?: IconName
   fullWidth?: boolean
   children: ReactNode
 }

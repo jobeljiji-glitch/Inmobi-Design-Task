@@ -1,3 +1,4 @@
+import type { IconName } from '../../ds/iconNames'
 import { useState } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
 import { Button, Checkbox, Icon, TopAppBar } from '../../ds'
@@ -16,7 +17,7 @@ const noticeText = (n: CheckoutNotice) =>
   n.key === 'a3.price-changed' ? x.priceChanged(n.from, n.to) : n.key === 'a3.soldout' ? x.soldout(look.user.size, n.to.price) : copy.a3.late
 
 /** Owned pieces in the look: a neutral tile (no photo of his own clothes exists) with a ✓, never in the cart. */
-const OWNED_ICON: Record<string, string> = { o1: 'checkroom', o4: 'steps' }
+const OWNED_ICON: Record<string, IconName> = { o1: 'checkroom', o4: 'steps' }
 
 /**
  * A3 · Checkout. Delivery first (the real cut-off, no countdown), then what changed, the one new piece, what he

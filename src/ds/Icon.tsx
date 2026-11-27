@@ -1,10 +1,11 @@
 import type { CSSProperties } from 'react'
+import type { IconName } from './iconNames'
 
 export type IconSize = 's' | 'm' | 'l'
 
 type Props = {
   /** Material Symbols Rounded ligature name, e.g. "checkroom". */
-  name: string
+  name: IconName
   size?: IconSize
   /** Filled variant (FILL axis 1). */
   fill?: boolean

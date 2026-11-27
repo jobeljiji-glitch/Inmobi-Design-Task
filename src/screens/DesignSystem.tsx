@@ -308,7 +308,7 @@ export function DesignSystem() {
           {copy.longpress.items.map((item, i) => (
             <li key={item}>
               <InfoRow
-                icon={['schedule', 'event_busy', 'thumb_down', 'visibility_off'][i]}
+                icon={(['schedule', 'event_busy', 'thumb_down', 'visibility_off'] as const)[i]}
                 title={item}
                 trailing={<span />}
                 onClick={() => {

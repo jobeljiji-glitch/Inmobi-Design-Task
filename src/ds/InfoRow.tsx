@@ -1,8 +1,9 @@
+import type { IconName } from './iconNames'
 import type { ReactNode } from 'react'
 import { Icon } from './Icon'
 
 type Props = {
-  icon?: string
+  icon?: IconName
   title: string
   sub?: string
   /** Custom trailing content; defaults to a chevron when the row is tappable. */

@@ -1,10 +1,11 @@
+import type { IconName } from './iconNames'
 import { Icon } from './Icon'
 
 export type ChipVariant = 'tonal' | 'outlined' | 'lock'
 
 type Props = {
   /** Required: chips never rely on colour alone (QA B9). */
-  icon: string
+  icon: IconName
   label: string
   variant?: ChipVariant
   selected?: boolean

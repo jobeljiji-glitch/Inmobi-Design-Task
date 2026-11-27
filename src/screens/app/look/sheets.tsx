@@ -1,3 +1,4 @@
+import type { IconName } from '../../../ds/iconNames'
 import { useState } from 'react'
 import { BottomSheet, Button, Chip, Icon, InfoRow } from '../../../ds'
 import { copy } from '../../../data/copy'
@@ -146,7 +147,7 @@ function SwapBody({ onClose, current, onChoose }: SwapProps) {
   )
 }
 
-const notMeIcons = ['face', 'accessibility_new', 'palette', 'more_horiz']
+const notMeIcons: IconName[] = ['face', 'accessibility_new', 'palette', 'more_horiz']
 
 /** A1n: pick what looks off, then Fix it (regenerates and retires this preview). */
 export function NotMeSheet({ open, onClose, onFix }: Base & { onFix: () => void }) {

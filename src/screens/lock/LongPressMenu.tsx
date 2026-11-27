@@ -1,10 +1,11 @@
+import type { IconName } from '../../ds/iconNames'
 import { BottomSheet, Icon } from '../../ds'
 import { copy } from '../../data/copy'
 import type { Dismissal } from '../../logic/reducer'
 
 type Props = { open: boolean; onClose: () => void; onPick: (a: Dismissal) => void }
 
-const items: { action: Dismissal; icon: string }[] = [
+const items: { action: Dismissal; icon: IconName }[] = [
   { action: 'notNow', icon: 'schedule' },
   { action: 'notForEvent', icon: 'event_busy' },
   { action: 'fewer', icon: 'remove_circle_outline' },

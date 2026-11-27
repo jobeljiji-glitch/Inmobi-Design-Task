@@ -1,6 +1,14 @@
 @import './styles/tokens.css';
 @import '@fontsource-variable/roboto-flex';
-@import 'material-symbols/rounded.css';
+
+/* Material Symbols Rounded, subset to src/ds/iconNames.ts (scripts/subset-icons.mjs). */
+@font-face {
+  font-family: 'Material Symbols Rounded';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('./assets/fonts/material-symbols-rounded-subset.woff2') format('woff2');
+}
 
 @tailwind base;
 @tailwind components;
@@ -40,7 +48,14 @@
     direction: ltr;
     -webkit-font-smoothing: antialiased;
     user-select: none;
+    font-feature-settings: 'liga';
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    overflow: hidden;
   }
+  /* Ligature names must never show: icons stay transparent until the font is ready (main.tsx). */
+  html:not(.icons-ready) .icon { color: transparent; }
 }
 
 /* Phone frame (src/demo/PhoneFrame.tsx) */

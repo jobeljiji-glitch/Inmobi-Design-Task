@@ -1,3 +1,4 @@
+import type { IconName } from '../../ds/iconNames'
 import { BottomSheet, Icon } from '../../ds'
 import { copy } from '../../data/copy'
 import { SharedLook } from '../shared/SharedLook'
@@ -11,7 +12,7 @@ type Props = {
 }
 
 /** Neutral Material icons only: no third-party logos (AGENTS.md). */
-const ICONS = ['chat', 'sms', 'mail', 'link']
+const ICONS: IconName[] = ['chat', 'sms', 'mail', 'link']
 
 /**
  * A2s · Android share sheet (simulated): what's being shared on top, then four targets as text names with
