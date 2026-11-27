@@ -1,0 +1,42 @@
+{
+  "user": { "name": "Sanjay", "size": "L", "pincode": "411038", "keptOrders": 3 },
+  "event": {
+    "id": "rohan-wedding",
+    "title": "Rohan's wedding",
+    "place": "Nashik",
+    "parts": [
+      { "key": "sangeet", "label": "Sangeet", "date": "2026-12-06", "time": "evening" },
+      { "key": "wedding", "label": "Wedding", "date": "2026-12-07", "time": "morning" }
+    ],
+    "travelDate": "2026-12-05",
+    "deliverBy": "2026-12-04"
+  },
+  "owned": [
+    { "id": "o1", "name": "Cream cotton kurta + white pyjama", "usedIn": ["sangeet"] },
+    { "id": "o2", "name": "White formal shirt + beige trousers", "usedIn": ["wedding"] },
+    { "id": "o3", "name": "Navy blazer (2019)", "usedIn": [], "note": "used for the 'don't buy' edge state" }
+  ],
+  "products": [
+    { "id": "j1", "role": "usual", "label": "Usual", "name": "Woven Design Nehru Jacket", "brand": "Fabindia", "store": "Myntra",
+      "price": 2239, "url": "https://www.myntra.com/nehru-jackets/fabindia/fabindia-woven-design-nehru-jackets/45940221/buy",
+      "packshot": "/img/products/j1.webp", "renders": { "sangeet": "/img/sanjay/03-sangeet-j1.webp", "wedding": "/img/sanjay/06-wedding-j1.webp" },
+      "fit": { "shoulders": "true to size", "waist": "relaxed", "length": "hip length" },
+      "arrives": "2026-12-03", "priceHistoryIllustrative": [2449, 2399, 2299, 2239, 2239, 2239] },
+    { "id": "j2", "role": "step", "label": "A step further", "name": "Printed Pure Cotton Nehru Jacket", "brand": "Fabindia", "store": "Myntra",
+      "price": 1679, "url": "https://www.myntra.com/nehru-jackets/fabindia/fabindia-printed-pure-cotton-nehru-jacket/22224562/buy",
+      "packshot": "/img/products/j2.webp", "renders": { "sangeet": "/img/sanjay/04-sangeet-j2.webp" }, "arrives": "2026-12-03" },
+    { "id": "j3", "role": "warm", "label": "Warmer", "name": "Men Woolen Nehru Jacket", "brand": "Fabindia", "store": "Myntra",
+      "price": 3499, "url": "https://www.myntra.com/nehru-jackets/fabindia/fabindia-men-woolen-nehru-jacket/32341065/buy",
+      "packshot": "/img/products/j3.webp", "renders": { "sangeet": "/img/sanjay/05-sangeet-j3.webp" }, "arrives": "2026-12-04" }
+  ],
+  "valueAlternative": { "id": "r1", "name": "Vastraa Fusion Men Solid Nehru Jacket", "store": "Flipkart", "price": 850, "rating": 4.0, "ratings": "1.3K+",
+    "note": "Thinner fabric, no known brand",
+    "url": "https://www.flipkart.com/vastraa-fusion-sleeveless-solid-men-jacket/p/itm877cd6e626c19" },
+  "family": [
+    { "id": "f1", "name": "Priya", "initial": "P" },
+    { "id": "f2", "name": "Meera", "initial": "M" },
+    { "id": "f3", "name": "Anil", "initial": "A" }
+  ],
+  "lockTimes": { "ls1": "Sat 29 Nov · 7:42", "ls2": "Mon 1 Dec · 6:58", "ls3": "Sat 6 Dec · 5:00", "ls0": "Mon 8 Dec · 8:15" },
+  "disclosure": "Glance earns a small commission from Myntra if you buy. No brand paid to be shown here."
+}

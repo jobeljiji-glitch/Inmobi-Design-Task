@@ -1,0 +1,84 @@
+@import './styles/tokens.css';
+@import '@fontsource-variable/roboto-flex';
+@import 'material-symbols/rounded.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body {
+    margin: 0;
+    font: var(--body-m);
+    color: var(--md-on-surface);
+    background: var(--device-backdrop);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@layer components {
+  .type-clock { font: var(--clock); font-variant-numeric: tabular-nums; }
+  .type-display-s { font: var(--display-s); }
+  .type-headline-s { font: var(--headline-s); }
+  .type-title-l { font: var(--title-l); }
+  .type-title-m { font: var(--title-m); }
+  .type-body-l { font: var(--body-l); }
+  .type-body-m { font: var(--body-m); }
+  .type-label-l { font: var(--label-l); }
+  .type-label-m { font: var(--label-m); }
+
+  .icon {
+    font-family: 'Material Symbols Rounded';
+    font-weight: normal;
+    font-style: normal;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    white-space: nowrap;
+    direction: ltr;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+}
+
+/* Phone frame (src/demo/PhoneFrame.tsx) */
+@layer components {
+  .phone-stage {
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--s-6);
+    background: var(--device-backdrop);
+  }
+  .phone-bezel {
+    padding: var(--bezel-w);
+    border-radius: var(--frame-radius);
+    background: var(--device-bezel);
+    box-shadow: var(--e-3);
+  }
+  .phone-screen {
+    position: relative;
+    width: var(--frame-w);
+    height: var(--frame-h);
+    overflow: hidden;
+    border-radius: calc(var(--frame-radius) - var(--bezel-w));
+  }
+  .phone-safe { position: absolute; inset: 0; }
+  @media (max-width: 499.98px) {
+    .phone-stage { padding: 0; display: block; }
+    .phone-bezel { padding: 0; border-radius: 0; box-shadow: none; }
+    .phone-screen {
+      width: 100%;
+      height: 100dvh;
+      border-radius: 0;
+    }
+    .phone-safe {
+      top: env(safe-area-inset-top);
+      right: env(safe-area-inset-right);
+      bottom: env(safe-area-inset-bottom);
+      left: env(safe-area-inset-left);
+    }
+  }
+}

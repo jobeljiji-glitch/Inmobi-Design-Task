@@ -1,0 +1,21 @@
+/** Every route in BUILD_KIT §3, used by the router and the reviewer jump list. */
+export type ScreenDef = { id: string; path: string; name: string }
+
+export const phoneScreens: ScreenDef[] = [
+  { id: 'LS1', path: '/lock/1', name: 'Lock screen · Sat 29 Nov, 7:42 pm · Glance 1' },
+  { id: 'LS2', path: '/lock/2', name: 'Lock screen · Mon 1 Dec, 6:58 pm · Glance 2' },
+  { id: 'LS3', path: '/lock/3', name: 'Lock screen · Sat 6 Dec, 5:00 pm · reminder' },
+  { id: 'LS0', path: '/lock/0', name: 'Lock screen · after the event' },
+  { id: 'A0', path: '/app/consent', name: 'One-time opt-in' },
+  { id: 'A1', path: '/app/look', name: 'Look hub' },
+  { id: 'A2', path: '/app/ask', name: 'Ask the family' },
+  { id: 'A3', path: '/app/checkout', name: 'Checkout' },
+  { id: 'A4', path: '/app/ordered', name: 'Ordered' },
+  { id: 'A5', path: '/app/settings', name: 'Glance AI settings' },
+  { id: 'W1', path: '/v/sanjay', name: 'Family vote page' },
+]
+
+export const pageScreens: ScreenDef[] = [
+  { id: 'CASE', path: '/case', name: 'Case study' },
+  { id: 'DS', path: '/ds', name: 'Design system' },
+]
