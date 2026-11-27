@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { BottomSheet, Button, Chip, Icon, InfoRow } from '../../../ds'
 import { copy } from '../../../data/copy'
 import look from '../../../data/look.json'
-import { illustrativeHistory } from '../../../logic/look'
+import { illustrativeHistory, type LookPart } from '../../../logic/look'
 import type { Product } from '../../../logic/types'
 import { LAZY_LOAD, SIZES, packshotSrc } from '../../shared/images'
 import { Sparkline } from './Sparkline'
@@ -84,66 +84,24 @@ export function FitSheet({ open, onClose, onNotMe }: Base & { onNotMe: () => voi
   )
 }
 
-type SwapProps = { onClose: () => void; current: string; onChoose: (id: string) => void }
-
-/** A1s: three jackets as a radio group; Choose swaps (undoable from the snackbar), Cancel leaves it. */
-export function SwapSheet({ open, ...rest }: Base & SwapProps) {
+/** Why this look: the stylist's reasoning for the event shown, then the other one. */
+export function WhySheet({ open, onClose, part }: Base & { part: LookPart }) {
+  const order: LookPart[] = part === 'sangeet' ? ['sangeet', 'wedding'] : ['wedding', 'sangeet']
   return (
-    <BottomSheet open={open} onClose={rest.onClose} title={copy.swap.title}>
-      {/* The body mounts on each open, so the selection always starts at the current jacket. */}
-      <SwapBody {...rest} />
+    <BottomSheet open={open} onClose={onClose} title={copy.a1Extra.whyTitle}>
+      <dl className="flex flex-col gap-3">
+        {order.map((k) => (
+          <div key={k}>
+            <dt className="type-label-m text-on-surface-variant">{copy.a1Extra.whyParts[k]}</dt>
+            <dd className="type-body-m mt-px text-on-surface">{copy.a1.why[k]}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className="type-label-m mt-3 flex items-center gap-1 font-normal text-on-surface-variant">
+        <Icon name="auto_awesome" size="s" fill />
+        {copy.a1Extra.styledBy}
+      </p>
     </BottomSheet>
-  )
-}
-
-function SwapBody({ onClose, current, onChoose }: SwapProps) {
-  const [sel, setSel] = useState(current)
-  const products = look.products as Product[]
-  return (
-    <>
-      <div role="radiogroup" aria-label={copy.swap.title} className="flex flex-col gap-2">
-        {products.map((p) => {
-          const c = copy.a1Extra.swapParts(p.id)
-          const on = sel === p.id
-          return (
-            <button
-              key={p.id}
-              type="button"
-              role="radio"
-              aria-checked={on}
-              onClick={() => setSel(p.id)}
-              className={`flex min-h-touch items-center gap-3 rounded-l p-2 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
-                on ? 'bg-secondary-container outline outline-2 -outline-offset-2 outline-primary' : 'bg-surface-container'
-              }`}
-            >
-              <img
-                {...packshotSrc(p.id)}
-                sizes={SIZES.thumb}
-                width={64}
-                height={64}
-                {...LAZY_LOAD}
-                alt={copy.a1Extra.packshotAlt(p.name)}
-                className="h-16 w-16 shrink-0 rounded-m object-cover"
-              />
-              <span className="min-w-0 flex-1">
-                <span className="type-label-m block text-on-surface-variant">{c.label}</span>
-                <span className="type-title-m block text-on-surface">{c.desc}</span>
-                <span className="type-body-m block text-on-surface-variant">
-                  {p.brand} · {c.price}
-                </span>
-              </span>
-              <Icon name={on ? 'radio_button_checked' : 'radio_button_unchecked'} className={on ? 'text-primary' : 'text-on-surface-variant'} />
-            </button>
-          )
-        })}
-      </div>
-      <div className="mt-4 flex justify-end gap-2">
-        <Button variant="text" onClick={onClose}>
-          {copy.a1Extra.cancel}
-        </Button>
-        <Button onClick={() => onChoose(sel)}>{copy.swap.cta}</Button>
-      </div>
-    </>
   )
 }
 

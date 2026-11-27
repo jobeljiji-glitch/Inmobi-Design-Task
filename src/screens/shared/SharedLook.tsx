@@ -41,7 +41,7 @@ export function SharedLook({ label = true, className = '', priority = false, siz
         className={`h-full w-full ${img.flat ? 'object-contain' : 'object-cover object-[50%_30%]'}`}
       />
       {label && !img.flat && (
-        <span className="type-label-m pointer-events-none absolute bottom-2 left-2 inline-flex min-h-8 items-center gap-1 rounded-full bg-lock-chip-bg px-3 text-lock-text">
+        <span className="type-caption pointer-events-none absolute bottom-2 left-2 inline-flex min-h-6 items-center gap-1 rounded-full bg-lock-chip-bg px-2 text-lock-text">
           <Icon name="visibility" size="s" />
           {copy.a1.preview}
         </span>

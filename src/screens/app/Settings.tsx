@@ -1,30 +1,36 @@
 import { useEffect, useRef } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { Icon, InfoRow, Segmented, Switch, TopAppBar } from '../../ds'
+import { Icon, InfoRow, RadioRow, Switch, TopAppBar } from '../../ds'
 import { copy } from '../../data/copy'
 import type { ShowMode } from '../../logic/types'
 import { dispatch, useProto } from '../../store/useProto'
 
 const MODES: ShowMode[] = ['moments', 'less', 'off']
-const label = (m: ShowMode) => copy.a5.show[MODES.indexOf(m)]
-const modeOf = (l: string) => MODES[(copy.a5.show as readonly string[]).indexOf(l)] ?? 'moments'
+
+/** Section label: 12 medium, the M3 list subheader. */
+function Subheader({ id, children }: { id: string; children: string }) {
+  return (
+    <h2 id={id} className="type-label-m px-4 pb-1 pt-4 text-on-surface-variant">
+      {children}
+    </h2>
+  )
+}
 
 /**
- * A5: Glance AI settings. Reached from the A1 overflow and from the long-press "Turn off on lock screen",
- * which arrives with ?focus=off: Off gets focus and a hint, but nothing changes until he chooses (never silently off).
+ * A5: Glance AI settings, as an M3 list. "Show on lock screen" is a radio list (title + one-line description), so the
+ * kit labels never wrap. Reached from the A1 overflow and from the long-press "Turn off on lock screen", which arrives
+ * with ?focus=off: Off gets focus and a hint, but nothing changes until he chooses (never silently off).
  */
 export function Settings() {
   const navigate = useNavigate()
   const { search } = useLocation()
   const focusOff = new URLSearchParams(search).get('focus') === 'off'
   const settings = useProto((s) => s.settings)
-  const group = useRef<HTMLDivElement>(null)
+  const off = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
     if (!focusOff) return
-    const id = window.requestAnimationFrame(() =>
-      group.current?.querySelectorAll<HTMLElement>('[role="radio"]')[MODES.indexOf('off')]?.focus(),
-    )
+    const id = window.requestAnimationFrame(() => off.current?.focus())
     return () => window.cancelAnimationFrame(id)
   }, [focusOff])
 
@@ -32,58 +38,58 @@ export function Settings() {
   const back = () => (idx > 0 ? navigate(-1) : navigate('/app/look'))
 
   return (
-    <div className="flex min-h-full flex-col">
+    <div className="flex min-h-full flex-col bg-surface">
       <TopAppBar title={copy.a5Extra.title} onBack={back} />
-      <div className="flex flex-col gap-6 px-4 pb-6">
-        <section aria-labelledby="a5-show">
-          <h2 id="a5-show" className="type-title-m text-on-surface">
-            {copy.a5.showLabel}
-          </h2>
-          <div ref={group} className="mt-3">
-            <Segmented
-              label={copy.a5.showLabel}
-              options={copy.a5.show}
-              value={label(settings.showMode)}
-              onChange={(l) => dispatch({ type: 'setSettings', patch: { showMode: modeOf(l) } })}
+
+      <section aria-labelledby="a5-show">
+        <Subheader id="a5-show">{copy.a5.showLabel}</Subheader>
+        <div role="radiogroup" aria-labelledby="a5-show">
+          {MODES.map((m, i) => (
+            <RadioRow
+              key={m}
+              ref={m === 'off' ? off : undefined}
+              name="show-mode"
+              title={copy.a5.show[i]}
+              description={copy.a5Extra.modeHint[m]}
+              checked={settings.showMode === m}
+              onChange={() => dispatch({ type: 'setSettings', patch: { showMode: m } })}
+              divider={i < MODES.length - 1}
             />
-          </div>
-          <p className="type-body-m mt-2 text-on-surface-variant" aria-live="polite">
-            {copy.a5Extra.modeHint[settings.showMode]}
+          ))}
+        </div>
+        {focusOff && settings.showMode !== 'off' && (
+          <p className="type-label-m flex gap-1 px-4 pt-2 font-normal text-on-surface-variant" aria-live="polite">
+            <Icon name="info" size="s" className="shrink-0 text-accent" />
+            {copy.a5Extra.focusOff}
           </p>
-          {focusOff && settings.showMode !== 'off' && (
-            <p className="type-body-m mt-3 flex gap-3 rounded-l bg-secondary-container p-4 text-on-secondary-container">
-              <Icon name="info" size="m" className="shrink-0" />
-              {copy.a5Extra.focusOff}
-            </p>
-          )}
-        </section>
+        )}
+      </section>
 
-        <section className="flex flex-col">
-          <Switch
-            label={copy.a5.hide}
-            checked={settings.hidePhoto}
-            onChange={(v) => dispatch({ type: 'setSettings', patch: { hidePhoto: v } })}
-          />
-          <Switch
-            label={copy.a5.quiet}
-            checked={settings.quietHours}
-            onChange={(v) => dispatch({ type: 'setSettings', patch: { quietHours: v } })}
-          />
-        </section>
+      <section aria-labelledby="a5-photo" className="mt-2">
+        <Subheader id="a5-photo">{copy.a5Extra.lockSection}</Subheader>
+        <Switch
+          label={copy.a5.hide}
+          checked={settings.hidePhoto}
+          onChange={(v) => dispatch({ type: 'setSettings', patch: { hidePhoto: v } })}
+          className="min-h-row border-b border-outline-variant px-4"
+        />
+        <Switch
+          label={copy.a5.quiet}
+          checked={settings.quietHours}
+          onChange={(v) => dispatch({ type: 'setSettings', patch: { quietHours: v } })}
+          className="min-h-row px-4"
+        />
+      </section>
 
-        <section aria-labelledby="a5-privacy">
-          <h2 id="a5-privacy" className="type-title-m text-on-surface">
-            {copy.a5Extra.privacy}
-          </h2>
-          <InfoRow
-            icon="shield_person"
-            title={copy.a5Extra.dataTitle}
-            sub={copy.a5.data}
-            onClick={() => navigate('/app/consent?from=settings')}
-            className="-mx-4 mt-1 w-[calc(100%+2rem)]"
-          />
-        </section>
-      </div>
+      <section aria-labelledby="a5-privacy" className="mt-2">
+        <Subheader id="a5-privacy">{copy.a5Extra.privacy}</Subheader>
+        <InfoRow
+          icon="shield_person"
+          title={copy.a5Extra.dataTitle}
+          sub={copy.a5.data}
+          onClick={() => navigate('/app/consent?from=settings')}
+        />
+      </section>
     </div>
   )
 }

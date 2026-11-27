@@ -120,6 +120,17 @@ export const copy = {
     regenerating: 'Making a new preview…',
     packshotAlt: (name: string) => `Product photo: ${name}.`,
     sizeAria: 'Your size: L',
+    /** Step 11 look hub panel, chips, swap strip and bottom bar (docs/decisions.md). */
+    productLine: (brand: string, size: string, day: string) => `${brand} · ${size} · Arrives ${day}`,
+    chips: { worth: 'Worth it?', fit: (size: string) => `Fit: ${size}`, why: 'Why this' },
+    swapLabel: 'Choose a jacket',
+    swapAria: (id: string) => {
+      const c = copy.a1Extra.swapParts(id)
+      return `${c.label}: ${c.desc}, ${c.price}`
+    },
+    buyCta: (size: string, price: number) => `Buy in ${size} · ${formatINR(price)}`,
+    askAgain: 'Ask again',
+    whyParts: { sangeet: 'Sangeet', wedding: 'Wedding' },
   },
   worth: {
     title: 'Is it worth it?',
@@ -236,6 +247,9 @@ export const copy = {
     owned: { o1: 'Cream kurta · Yours, not added', o4: 'Tan mojaris · Yours, not added' } as Record<string, string>,
     ownedAria: 'Already yours, not in the cart',
     ownedTitle: 'Already yours',
+    /** Step 11: one line, "Already yours: cream kurta, tan mojaris" (from the owned rows above). */
+    ownedLine: (ids: string[]) =>
+      `${copy.a3Extra.ownedTitle}: ${ids.map((id) => (copy.a3Extra.owned[id] ?? id).split(' · ')[0].toLowerCase()).join(', ')}`,
     priceChanged: (from: number, to: number) =>
       `Price updated from ${formatINR(from)} to ${formatINR(to)} since this morning.`,
     soldout: (size: string, price: number) =>
@@ -300,6 +314,8 @@ export const copy = {
       'Your size and what you already own, so we suggest one new piece instead of a whole outfit. Nothing is bought without your tap.',
     ],
     needed: 'Without your events and orders, nothing appears on your lock screen.',
+    /** Step 11: the info button on each row opens that permission's details in a sheet. */
+    learnMoreAria: (title: string) => `Learn more: ${title}`,
   },
   /** Not in BUILD_KIT §8: A5 strings added in step 07. */
   a5Extra: {
@@ -311,6 +327,7 @@ export const copy = {
     },
     focusOff: 'Choose Off to stop looks on your lock screen. You can turn them back on here.',
     privacy: 'Privacy',
+    lockSection: 'Lock screen',
     dataTitle: 'Data and permissions',
   },
 } as const

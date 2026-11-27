@@ -102,3 +102,9 @@ export function glance2(input: {
 /** The vote page has no login: each visit is simulated as the next family member who hasn't voted yet. */
 export const nextVoter = (votes: Vote[], family: { id: string }[]): string | null =>
   family.find((f) => !votes.some((v) => v.memberId === f.id))?.id ?? null
+
+/**
+ * A1's bottom bar flips from "Ask family" to "Buy in L · ₹…" once a majority of the whole family said yes
+ * (2 of 3 is enough, even while the third vote is pending). Counts only.
+ */
+export const familyApproves = (s: VoteSummary): boolean => s.yes > s.total / 2

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { glance2, glance2Variant, nextVoter, shouldShowGlance2, voteSummary } from './votes'
+import { familyApproves, glance2, glance2Variant, nextVoter, shouldShowGlance2, voteSummary } from './votes'
 import { cutoffFor } from './checkout'
 import { event } from './fixtures'
 import type { Vote, VoteChoice } from './types'
@@ -132,5 +132,16 @@ describe('nextVoter', () => {
     expect(nextVoter([], fam)).toBe('f1')
     expect(nextVoter([v('f1', 'yes')], fam)).toBe('f2')
     expect(nextVoter([v('f1', 'yes'), v('f3', 'yes'), v('f2', 'tryAnother')], fam)).toBeNull()
+  })
+})
+
+describe('familyApproves (A1 bottom bar)', () => {
+  const s = (votes: Vote[]) => voteSummary(votes, 3)
+  it('needs a majority of the whole family, not of the votes cast', () => {
+    expect(familyApproves(s([]))).toBe(false)
+    expect(familyApproves(s([v('f1', 'yes')]))).toBe(false)
+    expect(familyApproves(s([v('f1', 'yes'), v('f2', 'yes')]))).toBe(true)
+    expect(familyApproves(s([v('f1', 'yes'), v('f2', 'tryAnother'), v('f3', 'tryAnother')]))).toBe(false)
+    expect(familyApproves(s([v('f1', 'yes'), v('f2', 'yes'), v('f3', 'yes')]))).toBe(true)
   })
 })

@@ -55,38 +55,38 @@ export function VotePage() {
   return (
     <div className="flex min-h-full flex-col bg-surface">
       <ChromeBar />
-      <div className="mx-auto flex w-full max-w-[30rem] flex-1 flex-col px-5 pb-6 pt-5">
-        <p className="type-title-m text-on-surface-variant">{copy.w1.title}</p>
-        <h1 className="type-headline-s mt-1 text-on-surface">{copy.w1.question}</h1>
+      <div className="mx-auto flex w-full max-w-[30rem] flex-1 flex-col px-4 pb-4 pt-4">
+        <p className="type-label-m text-on-surface-variant">{copy.w1.title}</p>
+        <h1 className="type-title-l mt-1 text-on-surface">{copy.w1.question}</h1>
 
-        <figure className="mt-4">
-          <SharedLook priority className={`${showFlatLay(s.settings) ? 'aspect-square' : 'aspect-[4/5]'} w-full rounded-xl`} />
-          <figcaption className="type-body-m mt-2 text-on-surface-variant">
+        <figure className="mt-3">
+          <SharedLook priority className={`${showFlatLay(s.settings) ? 'aspect-square' : 'aspect-[4/5] max-h-[52cqh]'} w-full rounded-m`} />
+          <figcaption className="type-label-m mt-1 font-normal text-on-surface-variant">
             {copy.w1Extra.caption(`${parts.desc} Nehru jacket`, product.price)}
           </figcaption>
         </figure>
 
-        <div className="mt-4" aria-live="polite">
+        <div className="mt-3" aria-live="polite">
           {thanks ? (
-            <p className="type-title-m flex min-h-14 items-center justify-center gap-2 rounded-l bg-secondary-container px-4 text-center text-on-secondary-container">
-              <Icon name="check_circle" size="m" fill />
+            <p className="type-title-m flex min-h-touch items-center justify-center gap-2 px-4 text-center text-on-surface">
+              <Icon name="check_circle" size="m" fill className="text-success" />
               {copy.w1.thanks}
             </p>
           ) : voter ? (
             <div className="flex gap-3">
-              <Button icon="thumb_up" className="min-h-14 min-w-0 flex-1" onClick={() => vote('yes')}>
+              <Button icon="thumb_up" className="min-w-0 flex-1" onClick={() => vote('yes')}>
                 {copy.w1.yes}
               </Button>
-              <Button variant="outlined" icon="autorenew" className="min-h-14 min-w-0 flex-1" onClick={() => vote('tryAnother')}>
+              <Button variant="outlined" icon="autorenew" className="min-w-0 flex-1" onClick={() => vote('tryAnother')}>
                 {copy.w1.no}
               </Button>
             </div>
           ) : (
-            <p className="type-title-m flex min-h-14 items-center justify-center rounded-l bg-surface-container px-4 text-center text-on-surface">
+            <p className="type-title-m flex min-h-touch items-center justify-center px-4 text-center text-on-surface">
               {copy.w1Extra.closed}
             </p>
           )}
-          <p className="type-label-l mt-3 text-center text-on-surface">{copy.w1Extra.count(voted, total)}</p>
+          <p className="type-label-l mt-2 text-center text-on-surface">{copy.w1Extra.count(voted, total)}</p>
           <p className="type-label-m mt-1 text-center text-on-surface-variant">{copy.w1.note}</p>
         </div>
       </div>

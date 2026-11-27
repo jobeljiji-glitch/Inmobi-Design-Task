@@ -1,6 +1,6 @@
-import { forwardRef } from 'react'
+import { forwardRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
-import { Chip, Icon } from '../../../ds'
+import { Hotspot, Icon } from '../../../ds'
 import { copy } from '../../../data/copy'
 import type { HeroPick } from '../../../logic/look'
 import { HERO_LAYOUT_ID } from '../../shared/hero'
@@ -11,23 +11,27 @@ type Props = {
   price: number
   /** The 1.2 s "regenerating" sweep after Not me. */
   shimmer: boolean
+  /** The jacket hotspot's label jumps to the swap strip. */
   onJacket: () => void
 }
 
-/** Tag anchors in the render's own coordinates (same pose in 03–06): jacket chest, and the kurta / shirt sleeve. */
+/** Hotspot anchors in the render's own coordinates (same pose in 03–06): jacket chest, and the kurta / shirt sleeve. */
 const TAG = { jacket: { x: 51, y: 44 }, owned: { x: 66, y: 53 } }
 
 /**
- * A1 hero: the top 62 % of the screen, the render laid out exactly as on the lock screen so the unlock clip lands
- * on the same pixels. Tags are icon + text (never colour alone); the honesty labels sit bottom-left.
+ * A1 hero: the top 68 % of the screen, full-bleed and square-cornered, the render laid out exactly as on the lock
+ * screen so the unlock clip lands on the same pixels. Garments carry small dot hotspots that open to "New · ₹1,699" /
+ * "Yours". Honesty captions sit bottom-left / bottom-right above the panel that overlaps the hero by 16 dp.
  */
 export const LookHero = forwardRef<HTMLDivElement, Props>(function LookHero({ pick, price, shimmer, onJacket }, ref) {
   const reduce = useReducedMotion()
+  const [openTag, setOpenTag] = useState<'jacket' | 'owned' | null>('jacket')
   const key = `${pick.render}-${pick.recrop}`
-  // 10 is a re-framing of 03, so the tags move with the garment.
+  // 10 is a re-framing of 03, so the hotspots move with the garment.
   const regenerated = pick.render === REGENERATED_KEY
   const jacketAt = regenerated ? recropPoint(TAG.jacket) : TAG.jacket
   const ownedAt = regenerated ? recropPoint(TAG.owned) : TAG.owned
+  const toggle = (t: 'jacket' | 'owned') => setOpenTag((o) => (o === t ? null : t))
   return (
     <motion.div ref={ref} layoutId={HERO_LAYOUT_ID} className="hero-frame relative overflow-hidden bg-device-screen">
       <div className="hero-canvas">
@@ -47,15 +51,17 @@ export const LookHero = forwardRef<HTMLDivElement, Props>(function LookHero({ pi
         </AnimatePresence>
 
         <div className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: `${jacketAt.x}%`, top: `${jacketAt.y}%` }}>
-          <Chip icon="add" label={copy.a1Extra.tagNew(price)} variant="tonal" onClick={onJacket} className="shadow-e3" />
+          <Hotspot
+            icon="add"
+            label={copy.a1Extra.tagNew(price)}
+            open={openTag === 'jacket'}
+            onToggle={() => toggle('jacket')}
+            onAction={onJacket}
+            side="left"
+          />
         </div>
-        <div
-          className="absolute -translate-x-1/2 -translate-y-1/2"
-          style={{ left: `${ownedAt.x}%`, top: `${ownedAt.y}%` }}
-          aria-label={copy.a1Extra.yoursAria}
-          role="note"
-        >
-          <Chip icon="check" label={copy.a1.tag.yours} variant="lock" />
+        <div className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: `${ownedAt.x}%`, top: `${ownedAt.y}%` }}>
+          <Hotspot icon="check" label={copy.a1.tag.yours} open={openTag === 'owned'} onToggle={() => toggle('owned')} />
         </div>
       </div>
 
@@ -69,13 +75,14 @@ export const LookHero = forwardRef<HTMLDivElement, Props>(function LookHero({ pi
         />
       )}
 
-      {/* Non-interactive labels: at 200 % text they may wrap over the tags, so they never block the jacket tag. */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-2 p-3">
-        <span className="type-label-m inline-flex min-h-8 items-center gap-1 rounded-full bg-lock-chip-bg px-3 text-lock-text">
+      {/* Captions over a short bottom scrim; 16 dp + 8 dp up so the panel's overlap never covers them. */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-lock-scrim-bottom" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-6 flex flex-wrap items-end justify-between gap-x-3 px-4 text-lock-text">
+        <span className="type-caption inline-flex items-center gap-1">
           <Icon name="visibility" size="s" />
           {copy.a1.preview}
         </span>
-        <span className="type-label-m inline-flex min-h-8 items-center gap-1 rounded-full bg-lock-chip-bg px-3 text-lock-text">
+        <span className="type-caption inline-flex items-center gap-1">
           <Icon name="auto_awesome" size="s" fill />
           {copy.a1Extra.styledBy}
         </span>

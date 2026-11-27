@@ -1,7 +1,7 @@
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 
-export type SheetName = 'worth' | 'fit' | 'swap' | 'notme'
-const SHEETS: SheetName[] = ['worth', 'fit', 'swap', 'notme']
+export type SheetName = 'worth' | 'fit' | 'swap' | 'notme' | 'why'
+const SHEETS: SheetName[] = ['worth', 'fit', 'swap', 'notme', 'why']
 
 /**
  * Sheets live in the query (?sheet=worth) so every sheet is linkable from the reviewer panel.

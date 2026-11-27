@@ -9,10 +9,10 @@ const big = args.includes('--412')
 const only = args.find((a) => a.startsWith('--only='))?.slice(7).split(',')
 const base = `http://localhost:${process.env.PORT ?? '5173'}/Inmobi-Design-Task/#/`
 const ROUTES = [
-  ['LS1', 'lock/1'], ['LS2', 'lock/2'], ['LS3', 'lock/3'], ['LS0', 'lock/0'], ['A0', 'app/consent'],
+  ['LS1', 'lock/1'], ['LS2', 'lock/2'], ['LS3', 'lock/3'], ['A0', 'app/consent'],
   ['A1', 'app/look'], ['A1w', 'app/look?sheet=worth'], ['A1f', 'app/look?sheet=fit'], ['A1s', 'app/look?sheet=swap'],
   ['A1n', 'app/look?sheet=notme'], ['A2', 'app/ask'], ['A3', 'app/checkout'], ['A4', 'app/ordered'],
-  ['A5', 'app/settings'], ['W1', 'v/sanjay'], ['DS', 'ds'],
+  ['A5', 'app/settings'], ['W1', 'v/sanjay'], ['DS', 'ds'], ['LS0', 'lock/0'],
 ].filter(([id]) => !only || only.includes(id))
 
 mkdirSync(dir, { recursive: true })

@@ -1,23 +1,33 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { motion, useReducedMotion } from 'motion/react'
-import { Button, Icon, InfoRow, Segmented, Snackbar, StatusBar, TopAppBar } from '../../ds'
+import { useReducedMotion } from 'motion/react'
+import { Button, Chip, Icon, Segmented, Snackbar, StatusBar, TopAppBar } from '../../ds'
 import { copy } from '../../data/copy'
+import look from '../../data/look.json'
 import { heroFor, type LookPart } from '../../logic/look'
+import { formatINR } from '../../logic/money'
+import { formatDay } from '../../logic/time'
+import type { Product } from '../../logic/types'
+import { familyApproves } from '../../logic/votes'
 import { dispatch, productById, selectVoted, selectVotes, useProto } from '../../store/useProto'
 import { lockClockParts } from '../../store/clock'
+import { LAZY_LOAD, SIZES, packshotSrc } from '../shared/images'
 import { LookHero } from './look/LookHero'
-import { FitSheet, NotMeSheet, SwapSheet, WorthSheet } from './look/sheets'
+import { FitSheet, NotMeSheet, WhySheet, WorthSheet } from './look/sheets'
 import { useSheet } from './look/useSheet'
 
 const parts: Record<string, LookPart> = { [copy.a1.toggle[0]]: 'sangeet', [copy.a1.toggle[1]]: 'wedding' }
 type Toggle = (typeof copy.a1.toggle)[number]
-
 type Snack = { message: string; undo?: boolean } | null
 
+const SIZE = copy.fit.size
+const products = look.products as Product[]
+
 /**
- * A1 look hub. The hero is the top 62 % of the screen (the unlock clip lands on it); the status + app bar float over
- * it on a scrim and turn into a surface bar once the hero has scrolled away. Every price comes from the chosen jacket.
+ * A1 look hub. Hero 68 % full-bleed (the unlock clip lands on it) under a transparent bar, Sangeet / Wedding as a
+ * small pill on the hero. Below, a panel overlapping the hero by 16 dp holds everything he needs to decide without
+ * scrolling: jacket, price, arrival, the three jackets inline, Worth it? / Fit / Why chips (details live in sheets),
+ * and the vote status. One primary action in the sticky bar: Ask family, then Buy once most of the family said yes.
  */
 export function LookHub() {
   const navigate = useNavigate()
@@ -32,10 +42,12 @@ export function LookHub() {
   const scroller = useRef<HTMLDivElement>(null)
   const hero = useRef<HTMLDivElement>(null)
   const header = useRef<HTMLDivElement>(null)
+  const strip = useRef<HTMLDivElement>(null)
   const part = parts[toggle]
   const pick = heroFor(product, part, s.previewRetired)
   const votes = selectVotes(s)
   const voted = selectVoted(s)
+  const approved = familyApproves(votes)
 
   // The app opened from a lock moment: keep that moment's time in the status bar.
   const time = lockClockParts(s.point === 'ls0' ? 'ls1' : s.point).time
@@ -45,6 +57,20 @@ export function LookHub() {
     const bar = header.current?.offsetHeight ?? 0
     setSolid((scroller.current?.scrollTop ?? 0) > h - bar)
   }
+
+  /** The swap choice lives inline now: bring the strip into view and focus the chosen jacket. */
+  const focusStrip = () => {
+    strip.current?.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' })
+    strip.current?.querySelector<HTMLElement>('[aria-checked=true]')?.focus({ preventScroll: true })
+  }
+
+  // ?sheet=swap (LS2 "See options", reviewer A1s) is the strip, not a sheet.
+  useEffect(() => {
+    if (sheet !== 'swap') return
+    close()
+    window.requestAnimationFrame(focusStrip)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sheet])
 
   // A new sheet or toggle supersedes the last snackbar (no timers: it leaves on the next action).
   const openSheet = (name: Parameters<typeof open>[0]) => {
@@ -59,7 +85,6 @@ export function LookHub() {
   }
 
   const onChoose = (id: string) => {
-    close()
     if (id === s.swapChoice) return
     dispatch({ type: 'swap', productId: id })
     setSnack({ message: copy.a1Extra.swapped(`the ${copy.a1Extra.swapParts(id).desc.toLowerCase()} jacket`), undo: true })
@@ -77,85 +102,149 @@ export function LookHub() {
     window.setTimeout(finish, 1200)
   }
 
-  return (
-    <div className="relative h-full">
-      <div ref={scroller} onScroll={onScroll} className="h-full overflow-y-auto">
-        <LookHero ref={hero} pick={pick} price={product.price} shimmer={shimmer} onJacket={() => openSheet('swap')} />
+  const voteLine = s.votesSentAt
+    ? votes.closed && voted > 0
+      ? copy.a2Extra.votesIn(voted, votes.total)
+      : copy.a2Extra.waiting(voted, votes.total)
+    : null
 
-        <div className="flex flex-col gap-4 px-4 pt-4">
+  return (
+    <div className="relative h-full bg-surface">
+      <div ref={scroller} onScroll={onScroll} className="flex h-full flex-col overflow-y-auto">
+        <div className="relative shrink-0">
+          <LookHero ref={hero} pick={pick} price={product.price} shimmer={shimmer} onJacket={focusStrip} />
           <Segmented
             label={copy.a1Extra.toggleLabel}
             options={copy.a1.toggle}
             value={toggle}
+            tone="overlay"
             onChange={(v) => {
               setSnack(null)
               setToggle(v)
             }}
+            className="absolute right-4 top-[calc(var(--status-h)+var(--app-bar-h)+0.5rem)] z-10"
           />
         </div>
 
-        {/* The two doubts sit right under the toggle so they're visible without scrolling at 360 × 800. */}
-        <div className="mt-2 flex flex-col">
-          <InfoRow icon="savings" title={copy.a1Extra.rowWorth(product.price)} onClick={() => openSheet('worth')} />
-          <InfoRow icon="straighten" title={copy.a1.row.fit} onClick={() => openSheet('fit')} />
-        </div>
+        {/* The panel overlaps the hero by 16 dp. */}
+        <section aria-label={copy.a3Extra.itemName(product.id)} className="relative z-10 -mt-4 flex-1 rounded-t-sheet bg-surface px-4 pb-4 pt-4">
+          <div className="flex items-start gap-3">
+            <div className="min-w-0 flex-1">
+              <h2 className="type-title-m text-on-surface">{copy.a3Extra.itemName(product.id)}</h2>
+              <p className="type-label-m mt-px flex items-center gap-1 font-normal text-on-surface-variant">
+                <Icon name="local_shipping" size="s" className="shrink-0" />
+                {copy.a1Extra.productLine(product.brand, SIZE, formatDay(product.arrives))}
+              </p>
+            </div>
+            <p className="type-price shrink-0 text-on-surface">{formatINR(product.price)}</p>
+          </div>
 
-        <div className="px-4 pt-2">
-          <section aria-labelledby="why-title">
-            <h2 id="why-title" className="type-title-m text-on-surface">
-              {copy.a1Extra.whyTitle}
-            </h2>
-            <motion.p
-              key={part}
-              className="type-body-l mt-1 text-on-surface-variant"
-              initial={{ opacity: reduce ? 1 : 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: reduce ? 0 : 0.2 }}
-            >
-              {copy.a1.why[part]}
-            </motion.p>
-          </section>
-        </div>
+          {/* Three jackets inline (was the swap sheet): 56 dp thumbnails, the chosen one ringed. */}
+          <div ref={strip} role="radiogroup" aria-label={copy.a1Extra.swapLabel} className="mt-3 flex gap-3">
+            {products.map((p) => {
+              const on = p.id === s.swapChoice
+              return (
+                <button
+                  key={p.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={on}
+                  aria-label={copy.a1Extra.swapAria(p.id)}
+                  tabIndex={on ? 0 : -1}
+                  onClick={() => onChoose(p.id)}
+                  onKeyDown={(e) => {
+                    const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0
+                    if (!d) return
+                    e.preventDefault()
+                    const i = (products.findIndex((x) => x.id === p.id) + d + products.length) % products.length
+                    onChoose(products[i].id)
+                    window.requestAnimationFrame(() =>
+                      strip.current?.querySelector<HTMLElement>('[aria-checked=true]')?.focus(),
+                    )
+                  }}
+                  className={`relative h-thumb-m w-thumb-m shrink-0 rounded-m p-[2px] transition-shadow duration-short focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                    on ? 'ring-2 ring-accent' : 'ring-1 ring-outline-variant'
+                  }`}
+                >
+                  <img
+                    {...packshotSrc(p.id)}
+                    sizes={SIZES.thumb}
+                    width={56}
+                    height={56}
+                    {...LAZY_LOAD}
+                    alt=""
+                    className="h-full w-full rounded-s bg-surface-container object-cover"
+                  />
+                  {on && (
+                    <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-accent text-on-primary">
+                      <Icon name="check" size="s" className="!text-[0.75rem]" />
+                    </span>
+                  )}
+                </button>
+              )
+            })}
+            <p className="type-label-m min-w-0 flex-1 self-center font-normal text-on-surface-variant">
+              <span className="block font-medium text-on-surface">{copy.a1Extra.swapParts(product.id).label}</span>
+              {copy.a1Extra.swapParts(product.id).desc}
+            </p>
+          </div>
 
-        {s.edges.ownedWorks && (
-          <p className="type-body-m mx-4 mt-2 flex gap-3 rounded-l bg-secondary-container p-4 text-on-secondary-container">
-            <Icon name="checkroom" size="m" className="shrink-0 pt-px" />
-            {copy.a1.ownedAlt}
-          </p>
-        )}
+          {/* Details live in sheets (progressive disclosure). */}
+          <div className="-mx-1 mt-1 flex flex-wrap gap-x-2">
+            <Chip label={copy.a1Extra.chips.worth} chevron onClick={() => openSheet('worth')} />
+            <Chip label={copy.a1Extra.chips.fit(SIZE)} chevron onClick={() => openSheet('fit')} />
+            <Chip label={copy.a1Extra.chips.why} chevron onClick={() => openSheet('why')} />
+          </div>
 
-        <div className="sticky bottom-0 z-10 mt-4 bg-surface px-4 pb-gesture pt-3 shadow-e3">
           {/* After asking: the vote status stays in view (QA B5). Counts only. */}
-          {s.votesSentAt && (
-            <p
-              className="type-label-l mb-2 flex min-h-6 items-center gap-2 text-on-surface-variant"
-              aria-live="polite"
-            >
-              <Icon name={votes.closed && voted > 0 ? 'how_to_vote' : 'schedule'} size="s" className="text-primary" />
-              {votes.closed && voted > 0 ? copy.a2Extra.votesIn(voted, votes.total) : copy.a2Extra.waiting(voted, votes.total)}
+          {voteLine && (
+            <p className="type-label-m mt-1 flex items-center gap-1 font-normal text-on-surface-variant" aria-live="polite">
+              <Icon name={votes.closed && voted > 0 ? 'how_to_vote' : 'schedule'} size="s" className="text-accent" />
+              {voteLine}
             </p>
           )}
-          <div className="flex gap-2">
-            <Button variant="outlined" className="mb-3 min-w-0 flex-1" onClick={() => navigate('/app/checkout')}>
-              {copy.a1.secondary}
-            </Button>
-            <Button icon="groups" className="mb-3 min-w-0 flex-1" onClick={() => navigate('/app/ask')}>
-              {copy.a1.cta}
-            </Button>
-          </div>
+
+          {s.edges.ownedWorks && (
+            <p className="type-label-m mt-2 flex gap-1 font-normal text-on-surface-variant">
+              <Icon name="checkroom" size="s" className="shrink-0 text-accent" />
+              {copy.a1.ownedAlt}
+            </p>
+          )}
+        </section>
+
+        {/* Sticky action bar: one primary. */}
+        <div className="sticky bottom-0 z-10 flex gap-2 bg-surface px-4 pb-gesture pt-1 shadow-bar">
+          {approved ? (
+            <>
+              <Button variant="outlined" className="min-w-0 flex-1" onClick={() => navigate('/app/ask')}>
+                {copy.a1Extra.askAgain}
+              </Button>
+              <Button className="min-w-0 flex-[2]" onClick={() => navigate('/app/checkout')}>
+                {copy.a1Extra.buyCta(SIZE, product.price)}
+              </Button>
+            </>
+          ) : (
+            <>
+              <Button variant="outlined" className="min-w-0 flex-1" onClick={() => navigate('/app/checkout')}>
+                {copy.a1.secondary}
+              </Button>
+              <Button icon="groups" className="min-w-0 flex-[2]" onClick={() => navigate('/app/ask')}>
+                {copy.a1.cta}
+              </Button>
+            </>
+          )}
         </div>
       </div>
 
       {/* Status + app bar: on a scrim over the hero, a surface bar once scrolled. */}
       <div ref={header} className={`absolute inset-x-0 top-0 z-20 ${solid ? 'bg-surface shadow-e1' : ''}`}>
-        {/* Scrim sized to the bar itself (it grows with 200 % text), then the lock screen's fade below it. */}
         {!solid && (
           <div className="pointer-events-none absolute inset-0" aria-hidden="true">
             <div className="h-full bg-lock-scrim-clock" />
             <div className="h-10 bg-lock-scrim-clock-fade" />
           </div>
         )}
-        <StatusBar tone={solid ? 'dark' : 'light'} time={time} className="relative" />
+        <StatusBar tone={solid ? 'dark' : 'light'} time={time} className="frame-bar relative" />
         <TopAppBar
           tone={solid ? 'surface' : 'overlay'}
           title={copy.a1.title}
@@ -166,10 +255,8 @@ export function LookHub() {
         />
       </div>
 
-      {/* Above the action bar: 48 dp buttons + 24 dp padding + gesture bar + 8 dp gap (+ the 24 + 8 dp vote line). */}
-      <div className="absolute inset-x-4 z-20" style={{
-          bottom: `calc(var(--gesture-h) + var(--touch-min) + 2rem${s.votesSentAt ? ' + 2rem' : ''})`,
-        }}>
+      {/* Above the action bar: 48 dp buttons + 4 dp + the gesture bar + 8 dp gap. */}
+      <div className="absolute inset-x-4 z-20" style={{ bottom: 'calc(var(--gesture-h) + var(--touch-min) + 0.75rem)' }}>
         <Snackbar
           open={!!snack}
           message={snack?.message ?? ''}
@@ -183,7 +270,7 @@ export function LookHub() {
 
       <WorthSheet open={sheet === 'worth'} onClose={close} product={product} />
       <FitSheet open={sheet === 'fit'} onClose={close} onNotMe={() => replace('notme')} />
-      <SwapSheet open={sheet === 'swap'} onClose={close} current={s.swapChoice} onChoose={onChoose} />
+      <WhySheet open={sheet === 'why'} onClose={close} part={part} />
       <NotMeSheet open={sheet === 'notme'} onClose={close} onFix={onFix} />
     </div>
   )
