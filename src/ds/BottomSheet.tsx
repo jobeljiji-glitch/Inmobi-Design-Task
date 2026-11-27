@@ -18,7 +18,7 @@ const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
 
 /**
- * M3 modal bottom sheet: scrim, 28 dp top corners, 32 × 4 drag handle.
+ * Modal bottom sheet: scrim, 20 dp top corners, content height, 32 × 4 drag handle.
  * Closes on scrim tap, Esc, or a swipe down on the handle. Focus moves in, is trapped, and returns on close.
  */
 export function BottomSheet({ open, onClose, title, hideTitle = false, children }: Props) {
@@ -114,7 +114,7 @@ export function BottomSheet({ open, onClose, title, hideTitle = false, children 
             aria-modal="true"
             aria-labelledby={titleId}
             tabIndex={-1}
-            className="absolute inset-x-0 bottom-0 flex max-h-[90%] flex-col rounded-t-xl bg-surface-container-low pb-gesture text-on-surface shadow-e3 focus:outline-none"
+            className="absolute inset-x-0 bottom-0 flex max-h-[90%] flex-col rounded-t-sheet bg-surface pb-gesture text-on-surface shadow-e3 focus:outline-none"
             initial={{ y: '100%' }}
             animate={{ y: 0 }}
             exit={{ y: '100%' }}
@@ -127,16 +127,16 @@ export function BottomSheet({ open, onClose, title, hideTitle = false, children 
             onDragEnd={onDragEnd}
           >
             <div
-              className="flex h-touch shrink-0 cursor-grab touch-none items-center justify-center"
+              className="flex h-6 shrink-0 cursor-grab touch-none items-center justify-center"
               onPointerDown={(e) => drag.start(e)}
               aria-hidden="true"
             >
               <span className="h-[var(--sheet-handle-h)] w-[var(--sheet-handle-w)] rounded-full bg-outline" />
             </div>
-            <h2 id={titleId} className={hideTitle ? 'sr-only' : 'type-title-l px-6 pb-2'}>
+            <h2 id={titleId} className={hideTitle ? 'sr-only' : 'type-price px-4 pb-2'}>
               {title}
             </h2>
-            <div className="min-h-0 overflow-y-auto px-6 pb-4">{children}</div>
+            <div className="min-h-0 overflow-y-auto px-4 pb-4">{children}</div>
           </motion.div>
         </div>
       )}

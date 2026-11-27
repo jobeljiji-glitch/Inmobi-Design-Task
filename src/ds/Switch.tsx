@@ -13,11 +13,11 @@ type Props = {
 export function Switch({ label, sub, checked, onChange, disabled, className = '' }: Props) {
   return (
     <label
-      className={`flex min-h-touch cursor-pointer items-center gap-4 py-2 ${disabled ? 'cursor-default opacity-40' : ''} ${className}`}
+      className={`flex min-h-touch cursor-pointer items-center gap-3 py-2 ${disabled ? 'cursor-default opacity-40' : ''} ${className}`}
     >
       <span className="min-w-0 flex-1">
-        <span className="type-body-l block text-on-surface">{label}</span>
-        {sub && <span className="type-body-m block text-on-surface-variant">{sub}</span>}
+        <span className="type-body-m block text-on-surface">{label}</span>
+        {sub && <span className="type-label-m block font-normal text-on-surface-variant">{sub}</span>}
       </span>
       <span className="relative flex h-touch shrink-0 items-center">
         <input

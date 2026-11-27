@@ -87,7 +87,7 @@
   --lock-date: 500 1rem/1.5rem var(--font);    /* lock clock date line 16/24 */
   --icon-s: 1rem; --icon-m: 1.25rem; --icon-l: 1.5rem;
   --sheet-handle-w: 2rem; --sheet-handle-h: 0.25rem;
-  --app-bar-h: 4rem;
+  --app-bar-h: 3.5rem;
 }
 
 /* Added in src only (see docs/decisions.md): lock screen, step 03. The kit's --lock-scrim-top (.45 → 0 by 28 %)
@@ -107,4 +107,74 @@
 :root {
   --hero-shimmer: linear-gradient(100deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.38) 50%, rgba(255,255,255,0) 70%);
   --hero-aspect: 0.5581;                                            /* renders are 1536 × 2752 */
+}
+
+/* Added in src only (see docs/decisions.md, step 11): "quiet editorial" over M3 baseline. Overrides the kit's
+   M3 Expressive values above: ink primary CTA, one warm accent, off-white surfaces, smaller type and shapes.
+   Contrast on surface / container: on-surface 16.4 / 14.5:1, on-surface-variant 7.1 / 6.3:1, accent 7.3 / 6.4:1, outline (UI only) 4.4 / 3.9:1. */
+:root {
+  --md-primary: #1C1A17;
+  --md-on-primary: #FFFFFF;
+  --md-primary-container: #EFEAE4;
+  --md-on-primary-container: #1C1A17;
+  --md-secondary: #5C534A;
+  --md-secondary-container: #EFEAE4;
+  --md-on-secondary-container: #1C1A17;
+  --md-surface: #FBF8F4;
+  --md-surface-container-low: #F5F1EC;
+  --md-surface-container: #EFEAE4;
+  --md-surface-container-high: #E8E2DA;
+  --md-on-surface: #1C1A17;
+  --md-on-surface-variant: #5C534A;
+  --md-outline: #7D7368;
+  --md-outline-variant: #E3DCD3;
+  --accent: #6B4E16;                  /* the kit's warm brown: links, small highlights, selected ring */
+  --md-inverse-surface: #2B2824;
+  --md-inverse-primary: #E9C285;
+
+  /* Lock screen: notification glass and a compact light pill */
+  --lock-card-bg: rgba(0, 0, 0, 0.55);
+  --lock-card-border: rgba(255, 255, 255, 0.10);
+  --lock-text-muted: rgba(255, 255, 255, 0.82);
+  --lock-cta-bg: rgba(255, 255, 255, 0.94);
+  --lock-cta-fg: #1C1A17;
+  --lock-chip-bg: rgba(0, 0, 0, 0.45);
+  --lock-shortcut-bg: rgba(0, 0, 0, 0.35);
+
+  /* Browser chrome colour per screen (read at runtime by useThemeColor) */
+  --theme-lock: #000000;
+  --theme-app: #FBF8F4;
+
+  /* Type: nothing above 22 except the lock clock */
+  --display-s: 500 1.375rem/1.75rem var(--font);
+  --headline-s: 500 1.375rem/1.75rem var(--font);
+  --title-l: 500 1.375rem/1.75rem var(--font);     /* = headline 22/28, one per screen */
+  --title-m: 500 1rem/1.375rem var(--font);        /* title 16/22 */
+  --price: 500 1.125rem/1.5rem var(--font);        /* price, sheet title 18/24 */
+  --body-l: 400 0.875rem/1.25rem var(--font);      /* body 14/20 (body-l merged) */
+  --body-m: 400 0.875rem/1.25rem var(--font);
+  --label-l: 500 0.875rem/1.25rem var(--font);     /* button label */
+  --label-m: 500 0.75rem/1rem var(--font);         /* label 12/16 */
+  --caption: 400 0.6875rem/0.875rem var(--font);   /* caption 11/14 */
+  --clock-compact: 300 3.5rem/3.75rem var(--font); /* lock clock with a card (Android shrinks it) */
+  --lock-date: 500 0.875rem/1.25rem var(--font);
+  --card-headline: 500 0.9375rem/1.25rem var(--font);
+  --card-meta: 400 0.75rem/1rem var(--font);
+  --track-tight: -0.01em;
+
+  /* Shape: compact */
+  --r-xl: 24px;            /* lock card */
+  --r-sheet: 20px;         /* sheets, A1 panel */
+
+  /* Sizes */
+  --control-h: 2.5rem;     /* button visual 40 dp (48 dp hit box) */
+  --control-h-s: 2.25rem;  /* chip / lock CTA visual 36 dp */
+  --row-h: 3.5rem;         /* list row 56 dp */
+  --thumb-s: 2.5rem; --thumb-m: 3.5rem; --thumb-l: 6rem;
+  --lock-shortcut: 2.75rem;
+  --icon-s: 1rem; --icon-m: 1.25rem; --icon-l: 1.5rem;
+
+  /* Elevation: quieter */
+  --e-3: 0 2px 8px rgba(0,0,0,.08);
+  --e-bar: 0 -1px 0 var(--md-outline-variant);
 }

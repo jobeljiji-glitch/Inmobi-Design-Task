@@ -26,13 +26,14 @@ const HERO = renderSrc('03-sangeet-j1')
 
 const swatches = [
   'bg-primary',
-  'bg-primary-container',
-  'bg-secondary',
-  'bg-secondary-container',
+  'bg-accent',
+  'bg-surface',
+  'bg-surface-container-low',
   'bg-surface-container',
   'bg-surface-container-high',
-  'bg-on-surface',
+  'bg-on-surface-variant',
   'bg-outline',
+  'bg-outline-variant',
   'bg-inverse-surface',
   'bg-inverse-primary',
   'bg-success',
@@ -40,14 +41,14 @@ const swatches = [
 ]
 
 const types = [
-  ['type-display-s', 'Display S 36/44'],
-  ['type-headline-s', 'Headline S 24/32'],
-  ['type-title-l', 'Title L 22/28'],
-  ['type-title-m', 'Title M 16/24'],
-  ['type-body-l', 'Body L 16/24'],
-  ['type-body-m', 'Body M 14/20'],
-  ['type-label-l', 'Label L 14/20'],
-  ['type-label-m', 'Label M 12/16'],
+  ['type-title-l', 'Headline 22/28 medium (one per screen)'],
+  ['type-price', 'Price 18/24 medium · ₹1,699'],
+  ['type-title-m', 'Title 16/22 medium'],
+  ['type-body-m', 'Body 14/20'],
+  ['type-label-l', 'Button 14/20 medium'],
+  ['type-label-m', 'Label 12/16 medium'],
+  ['type-caption', 'Caption 11/14'],
+  ['type-card-headline', 'Lock card headline 15/20 medium'],
 ] as const
 
 function Section({ id, title, children, dark = false }: { id: string; title: string; children: ReactNode; dark?: boolean }) {
@@ -98,7 +99,7 @@ export function DesignSystem() {
     <div className="min-h-full bg-surface text-on-surface">
       <div className="mx-auto max-w-[26rem] pb-16">
         <header className="px-4 pt-8">
-          <p className="type-label-m text-on-surface-variant">Glance AI Stylist · prompt 02</p>
+          <p className="type-label-m text-on-surface-variant">Glance AI Stylist · quiet editorial (step 11)</p>
           <h1 className="type-display-s mt-2">Design system</h1>
           <p className="type-body-m mt-2 text-on-surface-variant">
             Every component in src/ds, in each state. Tokens only; type and spacing in rem.
@@ -246,8 +247,8 @@ export function DesignSystem() {
           </div>
         </Section>
 
-        <Section id="ds-seg" title="Segmented">
-          <Segmented label="Occasion" options={copy.a1.toggle} value={occasion} onChange={setOccasion} />
+        <Section id="ds-seg" title="Segmented and radio list">
+          <Segmented label="Occasion" options={copy.a1.toggle} value={occasion} onChange={setOccasion} className="w-48" />
           <Caption>{occasion === 'Sangeet' ? copy.a1.why.sangeet : copy.a1.why.wedding}</Caption>
         </Section>
 

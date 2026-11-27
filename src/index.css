@@ -28,10 +28,15 @@
 @layer components {
   .type-clock { font: var(--clock); font-variant-numeric: tabular-nums; }
   .type-lock-date { font: var(--lock-date); }
-  .type-display-s { font: var(--display-s); }
-  .type-headline-s { font: var(--headline-s); }
-  .type-title-l { font: var(--title-l); }
-  .type-title-m { font: var(--title-m); }
+  .type-clock-compact { font: var(--clock-compact); font-variant-numeric: tabular-nums; letter-spacing: var(--track-tight); }
+  .type-display-s { font: var(--display-s); letter-spacing: var(--track-tight); }
+  .type-headline-s { font: var(--headline-s); letter-spacing: var(--track-tight); }
+  .type-title-l { font: var(--title-l); letter-spacing: var(--track-tight); }
+  .type-title-m { font: var(--title-m); letter-spacing: -0.005em; }
+  .type-price { font: var(--price); font-variant-numeric: tabular-nums; letter-spacing: var(--track-tight); }
+  .type-caption { font: var(--caption); }
+  .type-card-headline { font: var(--card-headline); letter-spacing: -0.005em; }
+  .type-card-meta { font: var(--card-meta); }
   .type-body-l { font: var(--body-l); }
   .type-body-m { font: var(--body-m); }
   .type-label-l { font: var(--label-l); }

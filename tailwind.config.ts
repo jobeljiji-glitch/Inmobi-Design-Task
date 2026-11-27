@@ -32,6 +32,7 @@ export default {
       'inverse-surface': v('md-inverse-surface'),
       'inverse-on-surface': v('md-inverse-on-surface'),
       'inverse-primary': v('md-inverse-primary'),
+      accent: v('accent'),
       lock: {
         text: v('lock-text'),
         'text-muted': v('lock-text-muted'),
@@ -43,6 +44,7 @@ export default {
         'scrim-clock': v('lock-scrim-clock'),
         'flatlay-bg': v('lock-flatlay-bg'),
         dot: v('lock-dot'),
+        'shortcut-bg': v('lock-shortcut-bg'),
       },
       device: {
         bezel: v('device-bezel'),
@@ -57,6 +59,7 @@ export default {
       m: v('r-m'),
       l: v('r-l'),
       xl: v('r-xl'),
+      sheet: v('r-sheet'),
       full: v('r-full'),
       frame: v('frame-radius'),
     },
@@ -77,6 +80,13 @@ export default {
       16: 'calc(var(--s-1) * 16)',
       20: 'calc(var(--s-1) * 20)',
       touch: v('touch-min'),
+      control: v('control-h'),
+      'control-s': v('control-h-s'),
+      row: v('row-h'),
+      'thumb-s': v('thumb-s'),
+      'thumb-m': v('thumb-m'),
+      'thumb-l': v('thumb-l'),
+      shortcut: v('lock-shortcut'),
       'app-bar': v('app-bar-h'),
       'icon-s': v('icon-s'),
       'icon-m': v('icon-m'),
@@ -100,6 +110,7 @@ export default {
       boxShadow: {
         e1: v('e-1'),
         e3: v('e-3'),
+        bar: v('e-bar'),
       },
       transitionTimingFunction: {
         standard: v('ease-standard'),

@@ -1,5 +1,4 @@
 import { useRef, type KeyboardEvent } from 'react'
-import { Icon } from './Icon'
 
 type Props<T extends string> = {
   /** Accessible name for the group. */
@@ -7,12 +6,19 @@ type Props<T extends string> = {
   options: readonly T[]
   value: T
   onChange: (v: T) => void
+  /** overlay = small glass pill over an image (A1 hero). */
+  tone?: 'surface' | 'overlay'
   className?: string
 }
 
-/** M3 segmented buttons (single select): 48 dp, check icon on the selected segment, arrow-key nav. */
-export function Segmented<T extends string>({ label, options, value, onChange, className = '' }: Props<T>) {
+/**
+ * Compact segmented control (single select): a 36 dp track with the selected segment as a raised pill.
+ * Each segment's hit box is 48 dp tall (it overhangs the track by 6 dp). Arrow keys move the selection.
+ * Use only for 2–3 short labels; longer choices are a radio list (RadioRow).
+ */
+export function Segmented<T extends string>({ label, options, value, onChange, tone = 'surface', className = '' }: Props<T>) {
   const refs = useRef<(HTMLButtonElement | null)[]>([])
+  const overlay = tone === 'overlay'
 
   const onKey = (e: KeyboardEvent, i: number) => {
     const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0
@@ -24,7 +30,13 @@ export function Segmented<T extends string>({ label, options, value, onChange, c
   }
 
   return (
-    <div role="radiogroup" aria-label={label} className={`flex rounded-full outline outline-1 -outline-offset-1 outline-outline ${className}`}>
+    <div
+      role="radiogroup"
+      aria-label={label}
+      className={`flex min-h-control-s items-center rounded-full p-[3px] ${
+        overlay ? 'bg-lock-chip-bg backdrop-blur-[20px]' : 'bg-surface-container'
+      } ${className}`}
+    >
       {options.map((o, i) => {
         const on = o === value
         return (
@@ -39,16 +51,25 @@ export function Segmented<T extends string>({ label, options, value, onChange, c
             tabIndex={on ? 0 : -1}
             onClick={() => onChange(o)}
             onKeyDown={(e) => onKey(e, i)}
-            className={[
-              'type-label-l flex min-h-touch min-w-0 flex-1 items-center justify-center gap-2 break-words px-3 py-2 text-center',
-              'first:rounded-l-full last:rounded-r-full transition-colors duration-short ease-standard',
-              i > 0 ? 'border-l border-outline' : '',
-              'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
-              on ? 'bg-secondary-container text-on-secondary-container' : 'text-on-surface',
-            ].join(' ')}
+            className="group -my-[9px] flex min-h-touch min-w-0 flex-1 items-center justify-center focus-visible:outline-none"
           >
-            {on && <Icon name="check" size="m" />}
-            <span>{o}</span>
+            <span
+              className={[
+                'type-label-m flex min-h-[1.875rem] w-full items-center justify-center whitespace-nowrap rounded-full px-3',
+                'transition-colors duration-short ease-standard',
+                'group-focus-visible:outline group-focus-visible:outline-2 group-focus-visible:outline-offset-1',
+                overlay ? 'group-focus-visible:outline-lock-text' : 'group-focus-visible:outline-primary',
+                on
+                  ? overlay
+                    ? 'bg-lock-cta-bg text-lock-cta-fg'
+                    : 'bg-surface text-on-surface shadow-e1'
+                  : overlay
+                    ? 'text-lock-text'
+                    : 'text-on-surface-variant',
+              ].join(' ')}
+            >
+              {o}
+            </span>
           </button>
         )
       })}
