@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { BottomSheet, GestureBar, Icon, OVERLAY_ROOT_ID, StatusBar } from '../ds'
 import { ReviewerPanel } from './ReviewerPanel'
+import { useThemeColor } from './useThemeColor'
 
 /** App routes whose hero image runs under the status bar; the screen draws its own status bar (tone follows scroll). */
 const HERO_ROUTES = ['/app/look']
@@ -20,6 +21,8 @@ export function PhoneFrame() {
   const lock = pathname.startsWith('/lock/')
   const hero = HERO_ROUTES.includes(pathname)
   const web = WEB_ROUTES.includes(pathname)
+  // The real phone's bar matches the screen under it: dark over the lock screen and the A1 hero, surface elsewhere.
+  useThemeColor(lock || hero ? 'theme-lock' : 'theme-app')
   const main =
     lock || hero
       ? 'absolute inset-0 overflow-hidden'
@@ -33,16 +36,15 @@ export function PhoneFrame() {
               <StatusBar
                 tone={lock ? 'light' : 'dark'}
                 hideTime={lock}
-                className={`absolute inset-x-0 top-0 z-20 ${web ? 'frame-only' : ''}`}
+                className="frame-bar absolute inset-x-0 top-0 z-20"
               />
             )}
             <main className={main}>
               <Outlet />
             </main>
             <div id={OVERLAY_ROOT_ID} className="pointer-events-none absolute inset-0 z-30 [&>*]:pointer-events-auto" />
-            <GestureBar tone={lock ? 'light' : 'dark'} className={`pointer-events-none absolute inset-x-0 bottom-0 z-50 ${web ? 'frame-only' : ''}`}
-            />
-            {!web && <DemoButton light={lock || hero} />}
+            <GestureBar tone={lock ? 'light' : 'dark'} className="frame-bar gesture-bar pointer-events-none absolute inset-x-0 bottom-0 z-50" />
+            {!web && <DemoButton />}
           </div>
         </div>
       </div>
@@ -54,11 +56,11 @@ export function PhoneFrame() {
 }
 
 /**
- * Below laptop width the reviewer panel can't sit beside the frame: a small "Demo" chip centred in the status
- * bar (no app content there; its 48 dp target only reaches over the clock or app-bar title, which aren't
- * tappable) opens it as a sheet. Not on W1, which is the family's own page.
+ * Below laptop width the reviewer panel can't sit beside the frame: a small translucent tab on the right edge
+ * (24 × 56 dp visual, 48 dp target), 40 % down, clear of the status bar, app bars and bottom actions, opens it as a
+ * sheet. Not on W1, which is the family's own page.
  */
-function DemoButton({ light }: { light: boolean }) {
+function DemoButton() {
   const [open, setOpen] = useState(false)
   return (
     <>
@@ -66,15 +68,10 @@ function DemoButton({ light }: { light: boolean }) {
         type="button"
         aria-label="Open demo controls"
         onClick={() => setOpen(true)}
-        className="demo-fab absolute left-1/2 top-0 z-[60] h-touch w-20 -translate-x-1/2 items-start justify-center pt-1 focus-visible:outline-none [&:focus-visible>span]:outline [&:focus-visible>span]:outline-2 [&:focus-visible>span]:outline-primary"
+        className="demo-fab absolute right-0 top-[40%] z-[60] h-14 w-touch items-center justify-end focus-visible:outline-none [&:focus-visible>span]:outline [&:focus-visible>span]:outline-2 [&:focus-visible>span]:outline-lock-text"
       >
-        <span
-          className={`type-label-m inline-flex h-6 items-center gap-1 rounded-full px-3 ${
-            light ? 'bg-lock-chip-bg text-lock-text' : 'bg-secondary-container text-on-secondary-container'
-          }`}
-        >
+        <span className="flex h-14 w-6 items-center justify-center rounded-l-m bg-lock-chip-bg text-lock-text backdrop-blur-[20px]">
           <Icon name="tune" size="s" />
-          Demo
         </span>
       </button>
       <BottomSheet open={open} onClose={() => setOpen(false)} title="Demo controls">

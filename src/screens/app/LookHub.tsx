@@ -245,6 +245,7 @@ export function LookHub() {
           </div>
         )}
         <StatusBar tone={solid ? 'dark' : 'light'} time={time} className="frame-bar relative" />
+        <div className="status-spacer relative" aria-hidden="true" />
         <TopAppBar
           tone={solid ? 'surface' : 'overlay'}
           title={copy.a1.title}

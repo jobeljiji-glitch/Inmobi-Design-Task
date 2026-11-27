@@ -1,3 +1,4 @@
+import { useThemeColor } from '../demo/useThemeColor'
 import { useEffect, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { Icon } from '../ds'
@@ -107,6 +108,7 @@ const TOC: [string, string][] = [
 
 /** /#/case: the single submission link. Long scroll outside the phone frame, tokens only, text ≤ 70ch. */
 export function CaseStudy() {
+  useThemeColor('theme-app')
   useEffect(() => {
     const prev = document.title
     document.title = 'Glance AI Stylist · Case study'

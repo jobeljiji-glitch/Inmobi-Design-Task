@@ -70,7 +70,8 @@ export function ChatMock({ time, onClose, onSend, onBack }: Props) {
       transition={{ duration: reduce ? 0 : 0.25, ease: [0.05, 0.7, 0.1, 1] }}
     >
       <div className="shrink-0 bg-surface-container shadow-e1">
-        <StatusBar time={time} className="relative" />
+        <StatusBar time={time} className="frame-bar relative" />
+        <div className="status-spacer" aria-hidden="true" />
         <div className="flex min-h-[var(--app-bar-h)] items-center gap-2 pl-1 pr-4">
           <IconButton icon="arrow_back" aria-label="Back" onClick={onClose} />
           <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-secondary-container text-on-secondary-container">

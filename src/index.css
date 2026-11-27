@@ -87,7 +87,7 @@
     overflow: hidden;
     border-radius: calc(var(--frame-radius) - var(--bezel-w));
   }
-  /* Reviewer panel beside the frame on laptops; below that a Demo chip in the status bar opens it as a sheet. */
+  /* Reviewer panel beside the frame on laptops; below that a small Demo tab on the right edge opens it as a sheet. */
   .reviewer-aside { display: none; }
   .demo-fab { display: flex; }
   @media (min-width: 1024px) {
@@ -114,13 +114,33 @@
       height: 100dvh;
       border-radius: 0;
     }
-    .phone-safe {
-      top: env(safe-area-inset-top);
-      right: env(safe-area-inset-right);
-      bottom: env(safe-area-inset-bottom);
-      left: env(safe-area-inset-left);
-    }
   }
+}
+
+.status-spacer { display: none; }
+
+/* Real phone (step 11e). The page fills the screen edge to edge and every screen paints its own background into the
+   system insets: --status-h / --gesture-h become the real safe-area insets, so the existing pt-status / pb-gesture /
+   clock-scrim rules cover the status bar and gesture area with the screen's own colour (no band). The phone draws its
+   own status and gesture bars, so the mock ones (.frame-bar) go. Installed full-screen (manifest display: fullscreen)
+   there are no system bars, so the mock bars and their 32 / 24 dp come back (at least the cut-out inset). */
+@media (max-width: 499.98px) {
+  :root {
+    --status-h: env(safe-area-inset-top, 0px);
+    --gesture-h: env(safe-area-inset-bottom, 0px);
+  }
+  .frame-bar { display: none !important; }
+  /* Where a screen drew its own mock status bar, keep its height for the real one. */
+  .status-spacer { display: block; height: var(--status-h); }
+}
+@media (max-width: 499.98px) and (display-mode: fullscreen) {
+  :root {
+    --status-h: max(32px, env(safe-area-inset-top, 0px));
+    --gesture-h: max(24px, env(safe-area-inset-bottom, 0px));
+  }
+  .frame-bar { display: flex !important; }
+  .frame-bar.gesture-bar { display: block !important; }
+  .status-spacer { display: none; }
 }
 
 /* Lock screen (src/screens/lock) */

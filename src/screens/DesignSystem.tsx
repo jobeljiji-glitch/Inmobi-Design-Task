@@ -21,6 +21,7 @@ import {
   TopAppBar,
 } from '../ds'
 import { LAZY_LOAD, SIZES, renderSrc } from './shared/images'
+import { useThemeColor } from '../demo/useThemeColor'
 
 const HERO = renderSrc('03-sangeet-j1')
 
@@ -85,6 +86,7 @@ function LockBackdrop({ children, className = '' }: { children: ReactNode; class
 }
 
 export function DesignSystem() {
+  useThemeColor('theme-app')
   const [menu, setMenu] = useState(false)
   const [worth, setWorth] = useState(false)
   const [snack, setSnack] = useState(true)
