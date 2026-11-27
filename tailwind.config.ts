@@ -106,6 +106,7 @@ export default {
         'lock-scrim-clock-fade': v('lock-scrim-clock-fade'),
         'lock-wallpaper-fallback': v('lock-wallpaper-fallback'),
         'lock-cricket': v('lock-cricket-bg'),
+        'caption-scrim': v('caption-scrim'),
       },
       boxShadow: {
         e1: v('e-1'),

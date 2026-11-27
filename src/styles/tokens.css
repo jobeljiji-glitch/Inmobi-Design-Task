@@ -182,4 +182,6 @@
      (the card carries its own glass). */
   --look-shift: -4cqh;
   --lock-scrim-bottom: linear-gradient(0deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 30%);
+  /* Under 11 sp image captions (A1 hero, A4 Sunday look): full height of its own short box. */
+  --caption-scrim: linear-gradient(0deg, rgba(0,0,0,.62) 0%, rgba(0,0,0,.4) 45%, rgba(0,0,0,0) 100%);
 }

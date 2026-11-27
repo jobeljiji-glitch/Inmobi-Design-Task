@@ -24,19 +24,19 @@ export function Sparkline({ points, price }: Props) {
   const [ex, ey] = xy[xy.length - 1]
 
   return (
-    <figure className="mt-1 flex flex-col gap-1" role="img" aria-label={copy.a1Extra.sparkAria(price)}>
+    <figure className="mt-1 flex flex-col gap-px" role="img" aria-label={copy.a1Extra.sparkAria(price)}>
       <div className="flex items-center gap-3">
-        <svg viewBox={`0 0 ${w} ${h}`} className="h-10 min-w-0 flex-1" preserveAspectRatio="none" aria-hidden="true">
+        <svg viewBox={`0 0 ${w} ${h}`} className="h-8 min-w-0 flex-1" preserveAspectRatio="none" aria-hidden="true">
           <path d={d} className="fill-none stroke-primary" strokeWidth={2} strokeLinecap="round" vectorEffect="non-scaling-stroke" />
-          <circle cx={ex} cy={ey} r={4} className="fill-primary stroke-surface-container-low" strokeWidth={2} />
+          <circle cx={ex} cy={ey} r={4} className="fill-primary stroke-surface" strokeWidth={2} />
         </svg>
-        <span className="type-label-l shrink-0 tabular-nums text-on-surface">{formatINR(points[points.length - 1])}</span>
+        <span className="type-label-m shrink-0 tabular-nums text-on-surface">{formatINR(points[points.length - 1])}</span>
       </div>
       <figcaption className="flex items-center gap-2" aria-hidden="true">
-        <span className="type-label-m rounded-xs px-2 py-px text-on-surface-variant outline outline-1 -outline-offset-1 outline-outline">
+        <span className="type-caption rounded-xs px-1 text-on-surface-variant outline outline-1 -outline-offset-1 outline-outline">
           {copy.a1Extra.illustrative}
         </span>
-        <span className="type-label-m text-on-surface-variant">30 days</span>
+        <span className="type-caption text-on-surface-variant">30 days</span>
       </figcaption>
     </figure>
   )

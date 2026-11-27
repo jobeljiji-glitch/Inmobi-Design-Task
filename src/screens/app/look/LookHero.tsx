@@ -76,7 +76,7 @@ export const LookHero = forwardRef<HTMLDivElement, Props>(function LookHero({ pi
       )}
 
       {/* Captions over a short bottom scrim; 16 dp + 8 dp up so the panel's overlap never covers them. */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-lock-scrim-bottom" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-caption-scrim" aria-hidden="true" />
       <div className="pointer-events-none absolute inset-x-0 bottom-6 flex flex-wrap items-end justify-between gap-x-3 px-4 text-lock-text">
         <span className="type-caption inline-flex items-center gap-1">
           <Icon name="visibility" size="s" />

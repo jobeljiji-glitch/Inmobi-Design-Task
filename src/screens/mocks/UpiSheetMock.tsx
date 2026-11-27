@@ -40,8 +40,8 @@ export function UpiSheetMock({ open, amount, onClose, onPaid }: Props) {
 
   return (
     <BottomSheet open={open} onClose={close} title={u.title}>
-      <p className="type-body-l text-on-surface-variant">{u.amount(amount)}</p>
-      <ul className="mt-3 flex flex-col gap-2">
+      <p className="type-body-m text-on-surface-variant">{u.amount(amount)}</p>
+      <ul className="-mx-4 mt-2 border-t border-outline-variant">
         {u.apps.map((name, i) => (
           <li key={name}>
             <button
@@ -49,17 +49,15 @@ export function UpiSheetMock({ open, amount, onClose, onPaid }: Props) {
               onClick={() => pick(i)}
               disabled={busy !== null && busy !== i}
               aria-busy={busy === i}
-              className="flex min-h-14 w-full items-center gap-4 rounded-m px-2 text-left text-on-surface hover:bg-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary disabled:opacity-40"
+              className="flex min-h-row w-full items-center gap-3 border-b border-outline-variant px-4 text-left text-on-surface hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary disabled:opacity-40"
             >
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-secondary-container text-on-secondary-container">
-                <Icon name="account_balance_wallet" size="m" />
-              </span>
+              <Icon name="account_balance_wallet" size="m" className="shrink-0 text-on-surface-variant" />
               <span className="min-w-0 flex-1">
-                <span className="type-body-l block">{name}</span>
-                <span className="type-body-m block text-on-surface-variant">{u.appSub}</span>
+                <span className="type-body-m block">{name}</span>
+                <span className="type-label-m block font-normal text-on-surface-variant">{u.appSub}</span>
               </span>
               {busy === i ? (
-                <span className="type-label-l flex items-center gap-2 text-primary" aria-live="polite">
+                <span className="type-label-m flex items-center gap-1 text-accent" aria-live="polite">
                   <Icon name="progress_activity" size="m" className="motion-safe:animate-spin" />
                   {u.processing}
                 </span>
@@ -70,7 +68,7 @@ export function UpiSheetMock({ open, amount, onClose, onPaid }: Props) {
           </li>
         ))}
       </ul>
-      <p className="type-body-m mt-4 flex gap-2 text-on-surface-variant">
+      <p className="type-label-m mt-2 flex gap-1 font-normal text-on-surface-variant">
         <Icon name="info" size="s" className="shrink-0 pt-px" />
         {u.note}
       </p>

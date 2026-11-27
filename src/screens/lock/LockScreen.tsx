@@ -181,7 +181,7 @@ function Lock({ point }: { point: ScenarioPoint }) {
                 sizes="(max-width: 500px) 64vw, 264px"
                 {...HERO_LOAD}
                 alt={copy.lockExtra.alt.flatlay}
-                className="absolute left-1/2 top-[27%] aspect-square w-[64%] -translate-x-1/2 rounded-xl object-cover"
+                className="absolute left-1/2 top-[27%] aspect-square w-[64%] -translate-x-1/2 rounded-m object-cover"
               />
             </motion.div>
           ) : (

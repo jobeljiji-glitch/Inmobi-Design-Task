@@ -16,17 +16,17 @@ const items: { action: Dismissal; icon: IconName }[] = [
 export function LongPressMenu({ open, onClose, onPick }: Props) {
   return (
     <BottomSheet open={open} onClose={onClose} title={copy.longpress.title}>
-      <ul className="-mx-6 flex flex-col">
+      <ul className="-mx-4 flex flex-col">
         {items.map((it, i) => (
           <li key={it.action}>
             <button
               type="button"
               onClick={() => onPick(it.action)}
-              className="type-body-l flex min-h-14 w-full items-center gap-4 px-6 py-2 text-left hover:bg-surface-container focus-visible:bg-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
+              className="type-body-m flex min-h-row w-full items-center gap-3 px-4 py-2 text-left hover:bg-surface-container focus-visible:bg-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
             >
-              <Icon name={it.icon} className="text-on-surface-variant" />
+              <Icon name={it.icon} size="m" className="text-on-surface-variant" />
               <span className="flex-1">{copy.longpress.items[i]}</span>
-              {it.action === 'turnOff' && <Icon name="chevron_right" className="text-on-surface-variant" />}
+              {it.action === 'turnOff' && <Icon name="chevron_right" size="m" className="text-on-surface-variant" />}
             </button>
           </li>
         ))}

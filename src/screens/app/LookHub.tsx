@@ -196,14 +196,6 @@ export function LookHub() {
             <Chip label={copy.a1Extra.chips.why} chevron onClick={() => openSheet('why')} />
           </div>
 
-          {/* After asking: the vote status stays in view (QA B5). Counts only. */}
-          {voteLine && (
-            <p className="type-label-m mt-1 flex items-center gap-1 font-normal text-on-surface-variant" aria-live="polite">
-              <Icon name={votes.closed && voted > 0 ? 'how_to_vote' : 'schedule'} size="s" className="text-accent" />
-              {voteLine}
-            </p>
-          )}
-
           {s.edges.ownedWorks && (
             <p className="type-label-m mt-2 flex gap-1 font-normal text-on-surface-variant">
               <Icon name="checkroom" size="s" className="shrink-0 text-accent" />
@@ -212,8 +204,15 @@ export function LookHub() {
           )}
         </section>
 
-        {/* Sticky action bar: one primary. */}
-        <div className="sticky bottom-0 z-10 flex gap-2 bg-surface px-4 pb-gesture pt-1 shadow-bar">
+        {/* Sticky action bar: one primary. After asking, the vote status rides on it, always in view (QA B5). */}
+        <div className="sticky bottom-0 z-10 bg-surface px-4 pb-gesture pt-1 shadow-bar">
+          {voteLine && (
+            <p className="type-label-m flex items-center gap-1 pt-1 font-normal text-on-surface-variant" aria-live="polite">
+              <Icon name={votes.closed && voted > 0 ? 'how_to_vote' : 'schedule'} size="s" className="text-accent" />
+              {voteLine}
+            </p>
+          )}
+          <div className="flex gap-2">
           {approved ? (
             <>
               <Button variant="outlined" className="min-w-0 flex-1" onClick={() => navigate('/app/ask')}>
@@ -233,6 +232,7 @@ export function LookHub() {
               </Button>
             </>
           )}
+          </div>
         </div>
       </div>
 
@@ -255,8 +255,11 @@ export function LookHub() {
         />
       </div>
 
-      {/* Above the action bar: 48 dp buttons + 4 dp + the gesture bar + 8 dp gap. */}
-      <div className="absolute inset-x-4 z-20" style={{ bottom: 'calc(var(--gesture-h) + var(--touch-min) + 0.75rem)' }}>
+      {/* Above the action bar: 48 dp buttons + 4 dp + the gesture bar + 8 dp gap (+ the 20 dp vote line). */}
+      <div
+        className="absolute inset-x-4 z-20"
+        style={{ bottom: `calc(var(--gesture-h) + var(--touch-min) + 0.75rem${voteLine ? ' + 1.25rem' : ''})` }}
+      >
         <Snackbar
           open={!!snack}
           message={snack?.message ?? ''}

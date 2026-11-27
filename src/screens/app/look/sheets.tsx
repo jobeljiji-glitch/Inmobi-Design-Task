@@ -10,72 +10,82 @@ import { Sparkline } from './Sparkline'
 
 type Base = { open: boolean; onClose: () => void }
 
-/** A1w: rows answer "is it worth it?", then the honest cheaper rival and who earns. */
+/** A1w: a compact list that answers "is it worth it?", then the honest cheaper rival and who earns. */
 export function WorthSheet({ open, onClose, product }: Base & { product: Product }) {
   const r1 = look.valueAlternative
   return (
     <BottomSheet open={open} onClose={onClose} title={copy.worth.title}>
-      <div className="-mx-4 flex flex-col">
-        <InfoRow icon="sell" title={copy.a1Extra.worthPrice(product.price, product.store)} sub={copy.worth.priceSub} />
-        <InfoRow icon="event" title={copy.worth.looks} sub={copy.worth.looksSub} />
-        <div className="flex gap-4 px-4 py-2">
-          <Icon name="trending_flat" className="shrink-0 pt-1 text-on-surface-variant" />
+      <ul className="-mx-4">
+        <li>
+          <InfoRow icon="sell" title={copy.a1Extra.worthPrice(product.price, product.store)} sub={copy.worth.priceSub} divider />
+        </li>
+        <li>
+          <InfoRow icon="event" title={copy.worth.looks} sub={copy.worth.looksSub} divider />
+        </li>
+        <li className="flex gap-3 border-b border-outline-variant px-4 py-2">
+          <Icon name="trending_flat" size="m" className="mt-px shrink-0 text-on-surface-variant" />
           <div className="min-w-0 flex-1">
-            <p className="type-body-l text-on-surface">{copy.worth.trend}</p>
-            <p className="type-body-m text-on-surface-variant">{copy.worth.trendSub}</p>
+            <p className="type-body-m text-on-surface">{copy.worth.trend}</p>
+            <p className="type-label-m font-normal text-on-surface-variant">{copy.worth.trendSub}</p>
             <Sparkline points={illustrativeHistory(product)} price={product.price} />
           </div>
-        </div>
-        <div className="flex items-center gap-4 px-4 py-2">
-          <img
-            {...packshotSrc(r1.id)}
-            sizes={SIZES.thumb}
-            width={56}
-            height={56}
-            {...LAZY_LOAD}
-            alt={copy.a1Extra.packshotAlt(r1.name)}
-            className="h-14 w-14 shrink-0 rounded-s bg-surface-container object-cover"
+        </li>
+        <li>
+          <InfoRow
+            leading={
+              <img
+                {...packshotSrc(r1.id)}
+                sizes={SIZES.thumb}
+                width={40}
+                height={40}
+                {...LAZY_LOAD}
+                alt={copy.a1Extra.packshotAlt(r1.name)}
+                className="h-thumb-s w-thumb-s shrink-0 rounded-s bg-surface-container object-cover"
+              />
+            }
+            title={copy.worth.alt}
+            sub={copy.worth.altSub}
           />
-          <div className="min-w-0 flex-1">
-            <p className="type-body-l text-on-surface">{copy.worth.alt}</p>
-            <p className="type-body-m text-on-surface-variant">{copy.worth.altSub}</p>
-          </div>
-        </div>
-      </div>
-      <p className="type-body-m mt-3 text-on-surface-variant">{copy.worth.disclosure}</p>
-      <Button fullWidth className="mt-4" onClick={onClose}>
+        </li>
+      </ul>
+      <p className="type-label-m mt-2 font-normal text-on-surface-variant">{copy.worth.disclosure}</p>
+      <Button fullWidth className="mt-2" onClick={onClose}>
         {copy.worth.ok}
       </Button>
     </BottomSheet>
   )
 }
 
-/** A1f: size from kept orders, fit by area, the honesty badge, and the way out if the render is wrong. */
+/** A1f: size chip from kept orders, fit by area in one list, the honesty note, and the way out if the render is wrong. */
 export function FitSheet({ open, onClose, onNotMe }: Base & { onNotMe: () => void }) {
   return (
     <BottomSheet open={open} onClose={onClose} title={copy.fit.title}>
       <div className="flex items-center gap-3">
         <span
-          className="type-title-l flex h-12 min-w-12 items-center justify-center rounded-m bg-primary-container px-3 text-on-primary-container"
+          className="type-title-m flex h-control min-w-control items-center justify-center rounded-full bg-primary px-3 text-on-primary"
           aria-label={copy.a1Extra.sizeAria}
         >
           {copy.fit.size}
         </span>
         <p className="type-body-m text-on-surface-variant">{copy.fit.sizeSub}</p>
       </div>
-      <ul className="-mx-4 mt-2">
-        {copy.fit.rows.map((r) => (
-          <li key={r}>
-            <InfoRow icon="straighten" title={r} />
-          </li>
-        ))}
+      <ul className="-mx-4 mt-2 border-t border-outline-variant">
+        {copy.fit.rows.map((r) => {
+          const [area, how] = r.split(' · ')
+          return (
+            <li key={r} className="type-body-m flex min-h-touch items-center justify-between border-b border-outline-variant px-4">
+              <span className="text-on-surface-variant">{area}</span>
+              <span className="text-on-surface">{how}</span>
+            </li>
+          )
+        })}
       </ul>
-      <p className="type-body-m mt-2 flex gap-3 rounded-m bg-secondary-container p-3 text-on-secondary-container">
-        <Icon name="info" size="m" className="shrink-0 pt-px" />
+      <p className="type-label-m mt-2 flex gap-1 font-normal text-on-surface-variant">
+        <Icon name="info" size="s" className="shrink-0" />
         {copy.fit.badge}
       </p>
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
-        <Button variant="text" icon="person_alert" onClick={onNotMe}>
+      <div className="mt-2 flex flex-wrap items-center justify-between gap-x-2">
+        <Button variant="text" icon="person_alert" onClick={onNotMe} className="-ml-3">
           {copy.fit.notMe}
         </Button>
         <Button onClick={onClose}>{copy.fit.ok}</Button>

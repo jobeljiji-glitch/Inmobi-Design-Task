@@ -74,7 +74,7 @@ export function Ordered() {
             )}
             {hasRender && (
               <>
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-lock-scrim-bottom" aria-hidden="true" />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-caption-scrim" aria-hidden="true" />
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-x-3 px-3 pb-2 text-lock-text">
                   <span className="type-caption inline-flex items-center gap-1">
                     <Icon name="visibility" size="s" />
