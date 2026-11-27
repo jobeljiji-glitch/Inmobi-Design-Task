@@ -1,0 +1,64 @@
+/** Domain types. Pure TS: no React, no Date.now(). */
+
+/** Scenario instant as a naive local ISO string: `YYYY-MM-DDTHH:mm`. */
+export type Instant = string
+/** Calendar date: `YYYY-MM-DD`. */
+export type DateStr = string
+
+export type ScenarioPoint = 'ls1' | 'ls2' | 'ls3' | 'ls0'
+
+export type ShowMode = 'moments' | 'less' | 'off'
+
+export type Consent = { photo: boolean; calendar: boolean; orders: boolean }
+
+export type Settings = {
+  showMode: ShowMode
+  hidePhoto: boolean
+  /** Quiet hours 22:00–08:00 on/off. */
+  quietHours: boolean
+  consent: Consent
+  /** Events the user chose "Not for this event" on. */
+  stoppedEventIds: string[]
+}
+
+export type EventPart = { key: string; label: string; date: DateStr; time: string }
+
+export type LookEvent = {
+  id: string
+  title: string
+  place: string
+  parts: EventPart[]
+  travelDate: DateStr
+  deliverBy: DateStr
+}
+
+export type Product = {
+  id: string
+  role: string
+  label: string
+  name: string
+  brand: string
+  store: string
+  price: number
+  packshot: string
+  arrives: DateStr
+  /** Sizes in stock; undefined means every size. */
+  inStock?: string[]
+}
+
+export type OwnedItem = { id: string; name: string; usedIn: string[] }
+
+export type CardAction = 'shown' | 'notNow' | 'notForEvent' | 'fewer' | 'turnOff'
+
+export type CardEvent = { at: Instant; eventId: string; card: string; action: CardAction }
+
+export type VoteChoice = 'yes' | 'tryAnother'
+
+export type Vote = { memberId: string; choice: VoteChoice; at: Instant }
+
+export type EdgeFlags = {
+  priceChanged: boolean
+  soldOut: boolean
+  cutOffPassed: boolean
+  familyTryAnother: boolean
+}

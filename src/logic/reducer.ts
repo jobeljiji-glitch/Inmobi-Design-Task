@@ -1,0 +1,109 @@
+import { SCENARIO_TIMES } from './scenario'
+import type { CardAction, CardEvent, EdgeFlags, Instant, ScenarioPoint, Settings, Vote, VoteChoice } from './types'
+
+/** Every piece of simulated prototype state. Pure data, serialisable. */
+export type ProtoState = {
+  point: ScenarioPoint
+  eventId: string
+  swapChoice: string
+  votes: Vote[]
+  votesSentAt?: Instant
+  purchased: boolean
+  purchasedId?: string
+  remindMe: boolean
+  settings: Settings
+  cardHistory: CardEvent[]
+  edges: EdgeFlags
+  /** Snapshot restored by `undo` (every dismiss and swap is undoable). */
+  undo?: Pick<ProtoState, 'settings' | 'cardHistory' | 'swapChoice'>
+}
+
+export type Dismissal = Exclude<CardAction, 'shown'>
+
+export type Action =
+  | { type: 'setPoint'; point: ScenarioPoint }
+  | { type: 'swap'; productId: string }
+  | { type: 'cardShown'; card: string }
+  | { type: 'dismiss'; action: Dismissal; card: string }
+  | { type: 'undo' }
+  | { type: 'sendToFamily' }
+  | { type: 'vote'; memberId: string; choice: VoteChoice }
+  | { type: 'simulateFamilyVotes'; memberIds: string[] }
+  | { type: 'purchase'; productId: string }
+  | { type: 'setRemindMe'; value: boolean }
+  | { type: 'setSettings'; patch: Partial<Settings> }
+  | { type: 'setEdge'; edge: keyof EdgeFlags; value: boolean }
+  | { type: 'reset' }
+
+export const initialSettings: Settings = {
+  showMode: 'moments',
+  hidePhoto: false,
+  quietHours: true,
+  consent: { photo: true, calendar: true, orders: true },
+  stoppedEventIds: [],
+}
+
+export const initialState: ProtoState = {
+  point: 'ls1',
+  eventId: 'rohan-wedding',
+  swapChoice: 'j1',
+  votes: [],
+  purchased: false,
+  remindMe: false,
+  settings: initialSettings,
+  cardHistory: [],
+  edges: { priceChanged: false, soldOut: false, cutOffPassed: false, familyTryAnother: false },
+}
+
+export const nowOf = (s: ProtoState): Instant => SCENARIO_TIMES[s.point]
+
+const snapshot = (s: ProtoState): ProtoState['undo'] => ({
+  settings: s.settings,
+  cardHistory: s.cardHistory,
+  swapChoice: s.swapChoice,
+})
+
+export function reducer(s: ProtoState, a: Action): ProtoState {
+  const now = nowOf(s)
+  switch (a.type) {
+    case 'setPoint':
+      return { ...s, point: a.point }
+    case 'swap':
+      return { ...s, undo: snapshot(s), swapChoice: a.productId }
+    case 'cardShown':
+      return { ...s, cardHistory: [...s.cardHistory, { at: now, eventId: s.eventId, card: a.card, action: 'shown' }] }
+    case 'dismiss': {
+      const cardHistory = [...s.cardHistory, { at: now, eventId: s.eventId, card: a.card, action: a.action }]
+      let settings = s.settings
+      if (a.action === 'notForEvent')
+        settings = { ...settings, stoppedEventIds: [...new Set([...settings.stoppedEventIds, s.eventId])] }
+      if (a.action === 'fewer') settings = { ...settings, showMode: 'less' }
+      // 'turnOff' only records intent: the UI opens Settings with Off focused, never silently off.
+      return { ...s, undo: snapshot(s), cardHistory, settings }
+    }
+    case 'undo':
+      return s.undo ? { ...s, ...s.undo, undo: undefined } : s
+    case 'sendToFamily':
+      return { ...s, votesSentAt: now }
+    case 'vote':
+      return { ...s, votes: [...s.votes, { memberId: a.memberId, choice: a.choice, at: now }] }
+    case 'simulateFamilyVotes': {
+      const choice: VoteChoice = s.edges.familyTryAnother ? 'tryAnother' : 'yes'
+      return {
+        ...s,
+        votesSentAt: s.votesSentAt ?? now,
+        votes: a.memberIds.map((memberId) => ({ memberId, choice, at: now })),
+      }
+    }
+    case 'purchase':
+      return { ...s, purchased: true, purchasedId: a.productId, undo: undefined }
+    case 'setRemindMe':
+      return { ...s, remindMe: a.value }
+    case 'setSettings':
+      return { ...s, settings: { ...s.settings, ...a.patch } }
+    case 'setEdge':
+      return { ...s, edges: { ...s.edges, [a.edge]: a.value } }
+    case 'reset':
+      return initialState
+  }
+}

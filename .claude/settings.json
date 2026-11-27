@@ -1,0 +1,41 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Bash(npm i:*)",
+      "Bash(npm run:*)",
+      "Bash(npm test:*)",
+      "Bash(npm create vite@latest:*)",
+      "Bash(npx tailwindcss:*)",
+      "Bash(npx playwright:*)",
+      "Bash(npx vitest:*)",
+      "Bash(npx tsc:*)",
+      "Bash(node scripts/*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "Read(./**)",
+      "Edit(./src/**)",
+      "Edit(./public/**)",
+      "Edit(./docs/decisions.md)",
+      "Edit(./index.html)",
+      "Edit(./vite.config.ts)",
+      "Edit(./tailwind.config.ts)",
+      "Edit(./postcss.config.js)",
+      "Edit(./package.json)",
+      "Edit(./tsconfig*.json)",
+      "Edit(./scripts/**)"
+    ],
+    "deny": [
+      "Bash(git push --force:*)",
+      "Bash(git reset --hard:*)",
+      "Edit(./AGENTS.md)",
+      "Edit(./CLAUDE.md)",
+      "Edit(./docs/BUILD_KIT.md)",
+      "Edit(./prompts/**)"
+    ]
+  }
+}

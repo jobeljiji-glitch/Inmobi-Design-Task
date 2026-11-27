@@ -1,0 +1,64 @@
+import { describe, expect, it } from 'vitest'
+import { initialState, nowOf, reducer, type Action, type ProtoState } from './reducer'
+import { canShowCard } from './caps'
+import { voteSummary } from './votes'
+import { family } from './fixtures'
+
+const run = (...actions: Action[]): ProtoState => actions.reduce(reducer, initialState)
+
+describe('reducer', () => {
+  it('scenario clock moves between time points', () => {
+    expect(nowOf(initialState)).toBe('2026-11-29T19:42')
+    expect(nowOf(run({ type: 'setPoint', point: 'ls0' }))).toBe('2026-12-08T08:15')
+  })
+  it('swap is undoable', () => {
+    const s = run({ type: 'swap', productId: 'j2' })
+    expect(s.swapChoice).toBe('j2')
+    expect(reducer(s, { type: 'undo' }).swapChoice).toBe('j1')
+  })
+  it('Not now records a snooze, and Undo removes it', () => {
+    const s = run({ type: 'cardShown', card: 'ls1' }, { type: 'dismiss', action: 'notNow', card: 'ls1' })
+    expect(s.cardHistory.map((h) => h.action)).toEqual(['shown', 'notNow'])
+    const u = reducer(s, { type: 'undo' })
+    expect(u.cardHistory.map((h) => h.action)).toEqual(['shown'])
+    expect(u.undo).toBeUndefined()
+  })
+  it('Not for this event stops the event; Undo restores it', () => {
+    const s = run({ type: 'dismiss', action: 'notForEvent', card: 'ls1' })
+    expect(s.settings.stoppedEventIds).toEqual(['rohan-wedding'])
+    expect(canShowCard(s.cardHistory, '2026-11-30T19:00', s.settings, s.eventId).show).toBe(false)
+    expect(reducer(s, { type: 'undo' }).settings.stoppedEventIds).toEqual([])
+  })
+  it('Fewer like this switches to show me less; Turn off does not silently turn off', () => {
+    expect(run({ type: 'dismiss', action: 'fewer', card: 'ls1' }).settings.showMode).toBe('less')
+    expect(run({ type: 'dismiss', action: 'turnOff', card: 'ls1' }).settings.showMode).toBe('moments')
+  })
+  it('settings: show mode, hide photo, quiet hours', () => {
+    const s = run({ type: 'setSettings', patch: { showMode: 'off', hidePhoto: true, quietHours: false } })
+    expect(s.settings).toMatchObject({ showMode: 'off', hidePhoto: true, quietHours: false })
+  })
+  it('votes: sending stamps the time; simulated votes follow the try-another edge', () => {
+    const yes = run({ type: 'sendToFamily' }, { type: 'simulateFamilyVotes', memberIds: family })
+    expect(yes.votesSentAt).toBe('2026-11-29T19:42')
+    expect(voteSummary(yes.votes, family.length).verdict).toBe('yes')
+    const no = run({ type: 'setEdge', edge: 'familyTryAnother', value: true }, { type: 'simulateFamilyVotes', memberIds: family })
+    expect(voteSummary(no.votes, family.length).verdict).toBe('tryAnother')
+  })
+  it('a single vote from the web page counts', () => {
+    const s = run({ type: 'vote', memberId: 'f1', choice: 'yes' })
+    expect(voteSummary(s.votes, 3)).toMatchObject({ yes: 1, pending: 2 })
+  })
+  it('purchase, remind me, edges, reset', () => {
+    const s = run(
+      { type: 'purchase', productId: 'j1' },
+      { type: 'setRemindMe', value: true },
+      { type: 'setEdge', edge: 'soldOut', value: true },
+    )
+    expect(s).toMatchObject({ purchased: true, purchasedId: 'j1', remindMe: true })
+    expect(s.edges.soldOut).toBe(true)
+    expect(reducer(s, { type: 'reset' })).toEqual(initialState)
+  })
+  it('undo with nothing to undo is a no-op', () => {
+    expect(reducer(initialState, { type: 'undo' })).toBe(initialState)
+  })
+})
