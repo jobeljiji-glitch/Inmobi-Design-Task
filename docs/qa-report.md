@@ -124,3 +124,21 @@ Every screen was relaid out (tokens, lock card, app screens, sheets, real-phone 
 3. The new Demo edge tab overlapped A5 switch rows (qa-walk spacing). It now sits 40 % down over imagery and 72 % down on app screens, and hides while a sheet is open. The hotspot label no longer overlaps its dot's 48 dp box.
 
 **Not testable here:** `display-mode: fullscreen` (installed from the home screen) can't be emulated in Playwright; the mock bars come back there by CSS and need a check on the device.
+
+---
+
+# Step 13 · Edge toggles on the live build
+
+Run on **2026-11-28** after deploying 8cbc960 (13a–13c): `node scripts/qa-walk.mjs https://jobeljiji-glitch.github.io/Inmobi-Design-Task/ shots/live13`. Each toggle is flipped from the reviewer panel (Demo tab) in a fresh browser context. Results are in `shots/live13/results.json`, with screenshots in `shots/live13/<size>/edge-*.png`.
+
+| Edge toggle | What the walk checks | 360 × 800 | 412 × 915 |
+|---|---|---|---|
+| Price changed | A3 shows ₹1,759 and the price notice | PASS | PASS |
+| Sold out in L | "Maroon is sold out in L"; Pay disabled before a pick; picking Black wool enables "Pay ₹1,819" (no auto-swap) | PASS | PASS |
+| Delivery cut-off passed | "Nothing can reach you before Friday…" | PASS | PASS |
+| Family says try another | Simulated votes → LS2 "Family suggests another option", sub "3 of 3 suggest another jacket" | PASS | PASS |
+| Something he owns works | A1 banner "…navy Nehru jacket… No need to buy." | PASS | PASS |
+| Hide my photo | LS1 shows the flat-lay, no render of him | PASS | PASS |
+| Show me less | LS1 shows the pill, no card | PASS | PASS |
+
+The happy path (LS1 → A1 → A2 → W1 → LS2 → A3 with the reminder → UPI → A4 → LS3 → LS0) passed 20 / 20 steps at both sizes on the live build. Before the push, the same walk passed 7 / 7 toggles at both sizes on the dev build. The jump-list set-ups ("LS2 (sets up votes)", "LS3 (sets up order + reminder)") were checked on the dev build with `scripts/shots-13.mjs`: each shows the stylist card.
