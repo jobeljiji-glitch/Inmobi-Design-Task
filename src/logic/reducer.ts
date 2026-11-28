@@ -29,6 +29,7 @@ export type Dismissal = Exclude<CardAction, 'shown'>
 
 export type Action =
   | { type: 'setPoint'; point: ScenarioPoint }
+  | { type: 'enterApp' }
   | { type: 'swap'; productId: string }
   | { type: 'cardShown'; card: string }
   | { type: 'dismiss'; action: Dismissal; card: string }
@@ -69,6 +70,14 @@ export const initialState: ProtoState = {
 
 export const nowOf = (s: ProtoState): Instant => SCENARIO_TIMES[s.point]
 
+/**
+ * The moment the purchase flow (A1, A2, A3, W1) runs at. Before an order exists it is always a pre-cut-off moment:
+ * jumping from LS3 / LS0 into the app (or reloading with that point saved) goes back to LS2 if the link was sent,
+ * else LS1. Only the reviewer's "cut-off passed" edge shows "Too late". Never the real clock.
+ */
+export const appPoint = (s: ProtoState): ScenarioPoint =>
+  !s.purchased && (s.point === 'ls3' || s.point === 'ls0') ? (s.votesSentAt ? 'ls2' : 'ls1') : s.point
+
 const snapshot = (s: ProtoState): ProtoState['undo'] => ({
   settings: s.settings,
   cardHistory: s.cardHistory,
@@ -80,6 +89,10 @@ export function reducer(s: ProtoState, a: Action): ProtoState {
   switch (a.type) {
     case 'setPoint':
       return { ...s, point: a.point }
+    case 'enterApp': {
+      const point = appPoint(s)
+      return point === s.point ? s : { ...s, point }
+    }
     case 'swap':
       return { ...s, undo: snapshot(s), swapChoice: a.productId }
     case 'cardShown':

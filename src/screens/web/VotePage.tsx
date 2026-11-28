@@ -5,7 +5,7 @@ import { nextVoter } from '../../logic/votes'
 import type { VoteChoice } from '../../logic/types'
 import { showFlatLay } from '../../logic/lock'
 import look from '../../data/look.json'
-import { dispatch, productById, selectVoted, useProto } from '../../store/useProto'
+import { dispatch, productById, selectVoted, useProto, useEnterApp } from '../../store/useProto'
 import { SharedLook } from '../shared/SharedLook'
 
 /**
@@ -39,6 +39,7 @@ function ChromeBar() {
  */
 export function VotePage() {
   const s = useProto()
+  useEnterApp()
   const voted = selectVoted(s)
   const total = look.family.length
   const voter = nextVoter(s.votes, look.family)

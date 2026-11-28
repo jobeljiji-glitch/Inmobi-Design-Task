@@ -9,7 +9,7 @@ import { formatINR } from '../../logic/money'
 import { formatDay } from '../../logic/time'
 import type { Product } from '../../logic/types'
 import { familyApproves } from '../../logic/votes'
-import { dispatch, productById, selectVoted, selectVotes, useProto } from '../../store/useProto'
+import { dispatch, productById, selectVoted, selectVotes, useProto, useEnterApp } from '../../store/useProto'
 import { lockClockParts } from '../../store/clock'
 import { LAZY_LOAD, SIZES, packshotSrc } from '../shared/images'
 import { LookHero } from './look/LookHero'
@@ -33,6 +33,7 @@ export function LookHub() {
   const navigate = useNavigate()
   const reduce = useReducedMotion()
   const s = useProto()
+  useEnterApp()
   const product = productById(s.swapChoice)
   const { sheet, open, replace, close } = useSheet()
   const [toggle, setToggle] = useState<Toggle>(copy.a1.toggle[0])
@@ -111,7 +112,7 @@ export function LookHub() {
   return (
     <div className="relative h-full bg-surface">
       <div ref={scroller} onScroll={onScroll} className="flex h-full flex-col overflow-y-auto">
-        <div className="relative shrink-0">
+        <div className="relative flex flex-1 flex-col">
           <LookHero ref={hero} pick={pick} price={product.price} shimmer={shimmer} onJacket={focusStrip} />
           <Segmented
             label={copy.a1Extra.toggleLabel}
@@ -127,7 +128,7 @@ export function LookHub() {
         </div>
 
         {/* The panel overlaps the hero by 16 dp. */}
-        <section aria-label={copy.a3Extra.itemName(product.id)} className="relative z-10 -mt-4 flex-1 rounded-t-sheet bg-surface px-4 pb-4 pt-4">
+        <section aria-label={copy.a3Extra.itemName(product.id)} className="relative z-10 -mt-4 shrink-0 rounded-t-sheet bg-surface px-4 pb-2 pt-4">
           <div className="flex items-start gap-3">
             <div className="min-w-0 flex-1">
               <h2 className="type-title-m text-on-surface">{copy.a3Extra.itemName(product.id)}</h2>

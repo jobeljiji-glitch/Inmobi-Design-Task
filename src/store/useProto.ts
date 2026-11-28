@@ -1,6 +1,7 @@
+import { useEffect } from 'react'
 import { create } from 'zustand'
 import { createJSONStorage, persist, type StateStorage } from 'zustand/middleware'
-import { initialState, nowOf, reducer, type Action, type ProtoState } from '../logic/reducer'
+import { appPoint, initialState, nowOf, reducer, type Action, type ProtoState } from '../logic/reducer'
 import { canShowCard } from '../logic/caps'
 import { checkout, cutoffFor, ownedFor } from '../logic/checkout'
 import { CHANGED_PRICE } from '../logic/scenario'
@@ -89,7 +90,7 @@ export const selectCheckout = (s: ProtoState) =>
       size: look.user.size,
       ownedInLook: ownedFor(look.owned as OwnedItem[], 'sangeet'),
       catalog: products,
-      now: nowOf(s),
+      now: nowOf({ ...s, point: appPoint(s) }),
       cutoff: CUTOFF,
     },
     {
@@ -99,6 +100,11 @@ export const selectCheckout = (s: ProtoState) =>
       cutOffPassed: s.edges.cutOffPassed,
     },
   )
+
+/** A1 / A2 / A3 / W1: move the scenario clock back to the last pre-cut-off moment if needed (logic/reducer appPoint). */
+export function useEnterApp() {
+  useEffect(() => dispatch({ type: 'enterApp' }), [])
+}
 
 // Dev only: lets scripts/checkout-states.mjs change state while a screen is open (e.g. price moves before Pay).
 if (import.meta.env.DEV) (window as unknown as { __proto?: { dispatch: typeof dispatch } }).__proto = { dispatch }

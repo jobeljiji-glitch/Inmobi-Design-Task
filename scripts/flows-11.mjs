@@ -1,6 +1,7 @@
 // Step 11: walk the 90-second happy path and every A1 sheet, screenshotting each step into shots/11/flow-*.png.
 // Usage: PORT=5175 node scripts/flows-11.mjs [--412]
 import { chromium } from '@playwright/test'
+import { copyFileSync } from 'node:fs'
 const port = process.env.PORT ?? '5173'
 const base = `http://localhost:${port}/Inmobi-Design-Task/#/`
 const big = process.argv.includes('--412')
@@ -14,9 +15,12 @@ const errors = []
 p.on('pageerror', (e) => errors.push(e.message))
 p.on('console', (m) => m.type() === 'error' && errors.push(m.text()))
 let n = 0
-const shot = async (name) => {
+/** `after` also saves the shot as shots/11/after-<id>.png: A3 / A4 are only shot through the happy path (11f). */
+const shot = async (name, after) => {
   await p.waitForTimeout(650)
-  await p.screenshot({ path: `shots/11/flow-${String(++n).padStart(2, '0')}-${name}${sfx}.png` })
+  const path = `shots/11/flow-${String(++n).padStart(2, '0')}-${name}${sfx}.png`
+  await p.screenshot({ path })
+  if (after && !sfx.includes('reduce')) copyFileSync(path, `shots/11/after-${after}${big ? '-412' : ''}.png`)
   console.log(n, name, p.url().split('#')[1])
 }
 const tap = (name, role = 'button') => p.getByRole(role, { name, exact: true }).first().click()
@@ -51,9 +55,9 @@ await p.evaluate(() => {
   window.__proto.dispatch({ type: 'simulateFamilyVotes', memberIds: ['f1', 'f2', 'f3'] })
 })
 await shot('a1-approved')
-await p.getByRole('button', { name: /^Buy in L/ }).click(); await shot('a3')
+await p.getByRole('button', { name: /^Buy in L/ }).click(); await shot('a3', 'A3')
 await p.getByRole('button', { name: /^Pay / }).click(); await shot('upi')
-await p.getByRole('button', { name: /^UPI app 1/ }).click(); await p.waitForTimeout(1400); await shot('a4')
+await p.getByRole('button', { name: /^UPI app 1/ }).click(); await p.waitForTimeout(1400); await shot('a4', 'A4')
 await tap('Done'); await p.waitForTimeout(800); await shot('after-done')
 console.log('errors:', errors.length ? errors : 'none')
 await browser.close()

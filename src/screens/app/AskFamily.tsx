@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Button, Icon, TopAppBar } from '../../ds'
 import { copy } from '../../data/copy'
-import { dispatch, useProto } from '../../store/useProto'
+import { dispatch, useProto, useEnterApp } from '../../store/useProto'
 import { lockClockParts } from '../../store/clock'
 import { ChatMock } from '../mocks/ChatMock'
 import { ShareSheetMock } from '../mocks/ShareSheetMock'
@@ -18,6 +18,7 @@ type Step = 'preview' | 'share' | 'chat'
 export function AskFamily() {
   const navigate = useNavigate()
   const point = useProto((s) => s.point)
+  useEnterApp()
   const [step, setStep] = useState<Step>('preview')
   const time = lockClockParts(point === 'ls0' ? 'ls1' : point).time
 
@@ -33,19 +34,16 @@ export function AskFamily() {
 
       <div className="flex flex-1 flex-col px-4 pb-4">
         {/* Link preview: what the family will see. The answer pills are a static preview. */}
-        <section aria-label={copy.a2.title} className="flex gap-3 rounded-m border border-outline-variant bg-surface-container-low p-3">
-          <SharedLook priority label={false} sizes={SIZES.thumb} className="h-thumb-l w-thumb-l shrink-0 rounded-s" />
-          <div className="min-w-0 flex-1">
+        {/* 11f: the preview is the screen's subject, so it is shown large: full-width image (4:3 at least, grows into the free height), question, both answers. */}
+        <section aria-label={copy.a2.title} className="flex flex-1 basis-0 flex-col overflow-hidden rounded-m border border-outline-variant bg-surface-container-low">
+          <SharedLook priority sizes={SIZES.screen} className="min-h-[calc(75cqw-2rem)] w-full flex-1 basis-0" />
+          <div className="shrink-0 p-3">
             <p className="type-title-m text-on-surface">{copy.a2.question}</p>
-            <p className="type-caption mt-px flex items-center gap-1 text-on-surface-variant">
-              <Icon name="visibility" size="s" />
-              {copy.a1.preview}
-            </p>
-            <ul className="mt-2 flex flex-wrap gap-1" aria-label="Answers">
+            <ul className="mt-3 grid grid-cols-2 gap-2" aria-label="Answers">
               {copy.a2.answers.map((a, i) => (
                 <li
                   key={a}
-                  className="type-label-m inline-flex min-h-[1.75rem] items-center gap-1 rounded-full bg-surface px-2 text-on-surface outline outline-1 -outline-offset-1 outline-outline-variant"
+                  className="type-label-l flex min-h-touch items-center justify-center gap-2 rounded-full bg-surface px-3 text-on-surface outline outline-1 -outline-offset-1 outline-outline-variant"
                 >
                   <Icon name={i === 0 ? 'thumb_up' : 'autorenew'} size="s" />
                   {a}

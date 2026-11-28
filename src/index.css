@@ -173,7 +173,8 @@
 /* A1 look hub (src/screens/app/look) */
 @layer components {
   /* The top 68 % of the screen, exactly where the unlock clip stops. */
-  .hero-frame { height: 68cqh; }
+  /* 68 % is the floor (where the unlock clip lands); the hero grows into any band the panel leaves (11f). */
+  .hero-frame { flex: 1 0 68cqh; min-height: 68cqh; }
   /* The render laid out the way the lock screen lays it out (cover, anchored bottom, full screen height), so the crop
      is pixel-identical; tags are then placed in the render's own % coordinates. */
   .hero-canvas {

@@ -6,7 +6,7 @@ import look from '../../data/look.json'
 import { recheck, seenOf, type CheckoutNotice } from '../../logic/checkout'
 import { formatINR } from '../../logic/money'
 import { formatDay, weekdayOf } from '../../logic/time'
-import { dispatch, selectCheckout, useProto } from '../../store/useProto'
+import { dispatch, selectCheckout, useProto, useEnterApp } from '../../store/useProto'
 import { UpiSheetMock } from '../mocks/UpiSheetMock'
 import { LAZY_LOAD, SIZES, packshotSrc } from '../shared/images'
 
@@ -23,6 +23,7 @@ const noticeText = (n: CheckoutNotice) =>
 export function Checkout() {
   const navigate = useNavigate()
   const s = useProto()
+  useEnterApp()
   const r = selectCheckout(s)
   const [seen, setSeen] = useState(() => seenOf(r))
   const [rechecked, setRechecked] = useState(false)
