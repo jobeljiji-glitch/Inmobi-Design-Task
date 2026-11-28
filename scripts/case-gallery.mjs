@@ -1,10 +1,11 @@
-// Fresh gallery captures for /#/case: LS1, A1, Worth it?, LS2, Checkout, Ordered, LS0.
+// Fresh gallery captures for /#/case (step 12): LS1, A1, Worth it?, W1, LS2 (family said yes), Ordered, LS0,
+// plus the before/after pair: shots/11/before-LS1.png (step 10 card) → public/img/case/before-ls1.webp.
 // Each shot: fresh context, persisted-store patch, direct load at 360 × 800 (DPR 2), then WebP via sharp:
 // public/img/case/<id>.webp (720 w) and <id>-360.webp (360 w). Committed so the Pages build needs no browser.
 // Usage: node scripts/case-gallery.mjs   (dev server on PORT, default 5173)
 import { chromium } from '@playwright/test'
 import sharp from 'sharp'
-import { mkdirSync } from 'node:fs'
+import { existsSync, mkdirSync } from 'node:fs'
 
 const port = process.env.PORT ?? '5173'
 const base = `http://localhost:${port}/Inmobi-Design-Task/#/`
@@ -20,8 +21,8 @@ const shots = [
   ['ls1', 'lock/1', null],
   ['a1', 'app/look', null],
   ['a1w', 'app/look?sheet=worth', null],
+  ['w1', 'v/sanjay', null],
   ['ls2', 'lock/2', votes3],
-  ['a3', 'app/checkout', null],
   ['a4', 'app/ordered', bought],
   ['ls0', 'lock/0', bought],
 ]
@@ -57,3 +58,10 @@ for (const [id, route, patch] of shots) {
   await ctx.close()
 }
 await browser.close()
+
+const before = 'shots/11/before-LS1.png'
+if (existsSync(before)) {
+  await sharp(before).resize(720).webp({ quality: 80 }).toFile(`${out}/before-ls1.webp`)
+  await sharp(before).resize(360).webp({ quality: 80 }).toFile(`${out}/before-ls1-360.webp`)
+  console.log(`${out}/before-ls1.webp  ←  ${before}`)
+} else console.log('missing', before)

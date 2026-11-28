@@ -195,3 +195,12 @@
   .frame-only { display: none !important; }
   .web-main { padding-top: 0 !important; padding-bottom: 0 !important; }
 }
+
+/* Step 12: /#/case prints as the short case-study PDF (scripts/case-pdf.mjs): A4, page background kept, no reviewer UI. */
+@page { size: A4; margin: 12mm 12mm 12mm 12mm; }
+@media print {
+  html, body, #root { height: auto; background: var(--md-surface); }
+  .demo-fab { display: none !important; }
+  .case-page { font-size: 92%; }
+  .case-page img { break-inside: avoid; }
+}
