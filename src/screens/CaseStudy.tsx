@@ -5,8 +5,10 @@ import { Icon } from '../ds'
 import { QR } from '../data/qr'
 import {
   BEFORE_AFTER,
+  DECISION_COMMERCE,
   DECISIONS,
   FLOW,
+  FOUR_QUESTIONS,
   GUARDRAILS,
   HOOK,
   IDEA,
@@ -14,6 +16,7 @@ import {
   LINKS,
   MOMENT,
   NEXT_TESTS,
+  PARKED,
   PERSONA,
   PRINCIPLES,
   PROBLEM,
@@ -22,6 +25,8 @@ import {
   TEST_COUNT,
   type Phone,
 } from './case/content'
+
+const ALL_DECISIONS = [...DECISIONS, { title: DECISION_COMMERCE.title, text: DECISION_COMMERCE.text, shots: [DECISION_COMMERCE.shot] }]
 
 const img = (key: string) => `${import.meta.env.BASE_URL}img/case/${key}`
 
@@ -197,10 +202,22 @@ export function CaseStudy() {
           </ol>
         </Section>
 
+        {/* 4b · The brief's four questions, one line each */}
+        <Section id="brief" title="The brief's four questions">
+          <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-2 print:gap-y-2">
+            {FOUR_QUESTIONS.map((f) => (
+              <div key={f.q}>
+                <dt className="type-title-m">{f.q}</dt>
+                <dd className="type-body-m">{f.a}</dd>
+              </div>
+            ))}
+          </dl>
+        </Section>
+
         {/* 5 · Key decisions */}
         <Section id="decisions" title="Key decisions">
           <article className="grid items-center gap-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] print:break-inside-avoid">
-            <div className="grid max-w-[20rem] grid-cols-2 gap-3 print:max-w-[12.5rem]">
+            <div className="grid max-w-[20rem] grid-cols-2 gap-3 print:max-w-[9rem]">
               <Shot s={{ ...BEFORE_AFTER.before, label: 'Before' }} />
               <Shot s={{ ...BEFORE_AFTER.after, label: 'After' }} />
             </div>
@@ -209,8 +226,8 @@ export function CaseStudy() {
               <p className="type-body-m mt-2 max-w-[52ch]">{BEFORE_AFTER.why}</p>
             </div>
           </article>
-          <div className="mt-8 grid gap-6 sm:grid-cols-3 print:mt-5">
-            {DECISIONS.map((d) => (
+          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4 print:mt-5 print:grid-cols-4">
+            {ALL_DECISIONS.map((d) => (
               <article key={d.title} className="flex flex-col print:break-inside-avoid">
                 <div className="grid grid-cols-2 gap-3 print:max-w-[10rem]">
                   {d.shots.map((s) => (
@@ -264,6 +281,8 @@ export function CaseStudy() {
             </div>
           </div>
         </Section>
+
+        <p className="type-body-m text-on-surface-variant">{PARKED}</p>
 
         {/* Footer: appendix + sources, de-emphasised */}
         <footer className="type-body-m border-t border-outline-variant pt-6 text-on-surface-variant print:pt-3">

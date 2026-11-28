@@ -10,7 +10,7 @@ const p = Object.fromEntries(look.products.map((x) => [x.id, x.price])) as Recor
 export const PRICE = { j1: formatINR(p.j1), r1: formatINR(look.valueAlternative.price) }
 
 /** `npm test` total at the time of writing (src/logic, Vitest). Update with the suite. */
-export const TEST_COUNT = 126
+export const TEST_COUNT = 131
 
 const base = import.meta.env.BASE_URL
 export const LINKS = {
@@ -36,7 +36,7 @@ export const HOOK: Phone[] = [
   {
     key: 'a1',
     label: 'The look',
-    alt: `Look hub for Rohan's wedding: the render labelled "Preview, not a photo", a tag "New · ${PRICE.j1}" on the jacket, three jacket thumbnails, chips Worth it?, Fit: L and Why this, and buttons Buy and Ask family.`,
+    alt: `Look hub for Rohan's wedding: the render labelled "Preview, not a photo", a tag "New · ${PRICE.j1}" on the jacket, three jacket thumbnails and a More on Myntra tile, chips Worth it?, Fit: L and Why this, and buttons Buy and Ask family.`,
   },
   {
     key: 'a4',
@@ -134,6 +134,38 @@ export const DECISIONS: { title: string; text: string; shots: Phone[] }[] = [
     ],
   },
 ]
+
+export const DECISION_COMMERCE = {
+  title: 'Glance styles, the retailer sells',
+  text: 'No search, three jackets: one moment, a man who avoids shopping, less choice overload; Glance is not a marketplace. Myntra is merchant of record: his linked account, UPI intent, or a hand-off to the Myntra app.',
+  shot: {
+    key: 'a3',
+    label: 'Checkout',
+    alt: `Checkout: "Arrives Wed 2 Dec · before you leave on Fri", Maroon Nehru jacket in L at ${PRICE.j1}, "Already yours: cream kurta, tan mojaris", "Ordering from your Myntra account · Home, Pune", the reminder switch, "Sold & delivered by Myntra", Pay ${PRICE.j1} via UPI and the link "Prefer the Myntra app? Continue there".`,
+  } as Phone,
+}
+
+/** The brief's four questions, one line each. */
+export const FOUR_QUESTIONS: { q: string; a: string }[] = [
+  {
+    q: 'Why hand over a photo?',
+    a: 'Value comes first and the photo is optional: photo, calendar and orders are three separate permissions.',
+  },
+  {
+    q: "Doesn't look like me, or flatters?",
+    a: `No slimming, every render says "Preview, not a photo", and "Doesn't look like me?" retires it.`,
+  },
+  {
+    q: 'A public lock screen?',
+    a: 'His rules: no names or prices, Hide my photo, and the card retires after the event.',
+  },
+  {
+    q: 'Taste without sameness?',
+    a: 'It learns from orders he kept, swaps he picks, family votes and "Fewer like this"; one safe pick plus one step further, never a feed.',
+  },
+]
+
+export const PARKED = 'Parked: price hold until the event, rental, wardrobe import, iOS.'
 
 export const GUARDRAILS = [
   'No notifications',

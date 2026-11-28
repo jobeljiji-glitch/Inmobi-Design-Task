@@ -1,4 +1,4 @@
-// Fresh gallery captures for /#/case (step 12): LS1, A1, Worth it?, W1, LS2 (family said yes), Ordered, LS0,
+// Fresh gallery captures for /#/case (step 12; A3 checkout added in 13): LS1, A1, Worth it?, W1, LS2 (family said yes), A3, Ordered, LS0,
 // plus the before/after pair: shots/11/before-LS1.png (step 10 card) → public/img/case/before-ls1.webp.
 // Each shot: fresh context, persisted-store patch, direct load at 360 × 800 (DPR 2), then WebP via sharp:
 // public/img/case/<id>.webp (720 w) and <id>-360.webp (360 w). Committed so the Pages build needs no browser.
@@ -23,6 +23,7 @@ const shots = [
   ['a1w', 'app/look?sheet=worth', null],
   ['w1', 'v/sanjay', null],
   ['ls2', 'lock/2', votes3],
+  ['a3', 'app/checkout', null],
   ['a4', 'app/ordered', bought],
   ['ls0', 'lock/0', bought],
 ]
