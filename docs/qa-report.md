@@ -142,3 +142,27 @@ Run on **2026-11-28** after deploying 8cbc960 (13a–13c): `node scripts/qa-walk
 | Show me less | LS1 shows the pill, no card | PASS | PASS |
 
 The happy path (LS1 → A1 → A2 → W1 → LS2 → A3 with the reminder → UPI → A4 → LS3 → LS0) passed 20 / 20 steps at both sizes on the live build. Before the push, the same walk passed 7 / 7 toggles at both sizes on the dev build. The jump-list set-ups ("LS2 (sets up votes)", "LS3 (sets up order + reminder)") were checked on the dev build with `scripts/shots-13.mjs`: each shows the stylist card.
+
+---
+
+# Step 14 · "Get opinions" on the live build
+
+Run on **2026-11-28** after deploying fc48067: `node scripts/qa-walk.mjs https://jobeljiji-glitch.github.io/Inmobi-Design-Task/ shots/live14`. Results are in `shots/live14/results.json`. `npm test`: 136 passing in 11 files (adds `majorityYes` for groups of 2 / 3 / 4 / 5, `primaryAction` × 3, `setAskGroup` clears votes).
+
+| Check | 360 × 800 | 412 × 915 |
+|---|---|---|
+| Routes loaded directly (targets, names, alt, broken images, overflow, network) | 18 / 18 clean | 18 / 18 clean |
+| Happy path, tapped (A1 → "Get opinions" → A2 → W1 → LS2 "They said yes" → A3 → UPI → A4 → LS3 → LS0) | 20 / 20 | 20 / 20 |
+
+| Edge toggle | What the walk checks | 360 × 800 | 412 × 915 |
+|---|---|---|---|
+| Price changed | A3 shows ₹1,759 and the price notice | PASS | PASS |
+| Sold out in L | "Maroon is sold out in L"; Pay disabled until he picks; Black wool enables "Pay ₹1,819" | PASS | PASS |
+| Delivery cut-off passed | "Nothing can reach you before Friday…" | PASS | PASS |
+| They say try another | Simulated votes → LS2 "They'd pick another", visible sub "3 of 3 suggest another jacket" | PASS | PASS |
+| Decides alone (new) | A1 bar: outlined "Get opinions", primary "Buy in L · ₹1,699" | PASS | PASS |
+| Something he owns works | A1 banner "…navy Nehru jacket… No need to buy." | PASS | PASS |
+| Hide my photo | LS1 shows the flat-lay, no render of him | PASS | PASS |
+| Show me less | LS1 shows the pill, no card | PASS | PASS |
+
+Lock audit (A8) unchanged: no price and no names on any lock card; LS2 shows counts only and never names the group. The A2 Change sheet, the A1 states (asks first, decides alone, after a yes), LS2 yes / try-another and W1 were screenshotted at 360 × 800 with `scripts/shots-14.mjs` on the dev build before the push.
