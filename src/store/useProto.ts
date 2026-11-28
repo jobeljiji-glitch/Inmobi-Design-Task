@@ -6,7 +6,7 @@ import { canShowCard } from '../logic/caps'
 import { checkout, cutoffFor, ownedFor } from '../logic/checkout'
 import { CHANGED_PRICE } from '../logic/scenario'
 import { glance2, voteSummary } from '../logic/votes'
-import type { OwnedItem, Product } from '../logic/types'
+import type { AskGroup, OwnedItem, Product } from '../logic/types'
 import look from '../data/look.json'
 
 /** localStorage wrapped in try/catch: private windows and blocked storage must not break the prototype. */
@@ -44,8 +44,19 @@ export const useProto = create<Store>()(
     }),
     {
       name: 'glance-stylist-proto',
-      version: 2,
+      version: 3,
       storage: createJSONStorage(() => safeStorage),
+      // v3 (step 14): who he asks + how he decides. Older saves keep everything else.
+      migrate: (persisted, version) => {
+        const s = (persisted ?? {}) as Partial<ProtoState>
+        if (version >= 3) return s as ProtoState
+        return {
+          ...initialState,
+          ...s,
+          askGroupId: s.askGroupId ?? initialState.askGroupId,
+          settings: { ...initialState.settings, ...s.settings },
+        } as ProtoState
+      },
       partialize: ({ dispatch: _d, ...state }) => state,
     },
   ),
@@ -60,8 +71,13 @@ export const CUTOFF = cutoffFor(look.event.deliverBy)
 
 export const selectNow = (s: ProtoState) => nowOf(s)
 
+/** Who "Get opinions" goes to (A2 Change sheet). Falls back to the family group. */
+export const ASK_GROUPS = look.askGroups as AskGroup[]
+export const groupById = (id: string) => ASK_GROUPS.find((g) => g.id === id) ?? ASK_GROUPS[0]
+export const selectGroup = (s: ProtoState) => groupById(s.askGroupId)
+
 export const selectVotes = (s: ProtoState) =>
-  voteSummary(s.votes, look.family.length, { now: nowOf(s), sentAt: s.votesSentAt })
+  voteSummary(s.votes, selectGroup(s).members.length, { now: nowOf(s), sentAt: s.votesSentAt })
 
 export const selectCard = (s: ProtoState) => canShowCard(s.cardHistory, nowOf(s), s.settings, s.eventId)
 
@@ -69,7 +85,7 @@ export const selectCard = (s: ProtoState) => canShowCard(s.cardHistory, nowOf(s)
 export const selectGlance2 = (s: ProtoState) =>
   glance2({
     votes: s.votes,
-    familySize: look.family.length,
+    groupSize: selectGroup(s).members.length,
     sentAt: s.votesSentAt,
     now: nowOf(s),
     cutoff: CUTOFF,

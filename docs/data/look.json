@@ -39,6 +39,12 @@
     { "id": "f2", "name": "Meera", "initial": "M" },
     { "id": "f3", "name": "Anil", "initial": "A" }
   ],
+  "askGroups": [
+    { "id": "family", "label": "Family (WhatsApp)", "chat": "Family", "members": ["f1", "f2", "f3"] },
+    { "id": "college", "label": "College friends (WhatsApp)", "chat": "College friends", "members": ["c1", "c2", "c3", "c4", "c5"] },
+    { "id": "work", "label": "Work friends (WhatsApp)", "chat": "Work friends", "members": ["w1", "w2", "w3", "w4"] },
+    { "id": "contacts", "label": "Pick contacts", "chat": "2 contacts", "members": ["p1", "p2"] }
+  ],
   "lockTimes": { "ls1": "Sat 28 Nov · 7:42", "ls2": "Mon 30 Nov · 6:58", "ls3": "Sat 5 Dec · 5:00", "ls0": "Mon 7 Dec · 8:15" },
   "disclosure": "Glance earns a small commission from Myntra if you buy. No brand paid to be shown here."
 }

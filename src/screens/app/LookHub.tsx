@@ -8,8 +8,8 @@ import { heroFor, type LookPart } from '../../logic/look'
 import { formatINR } from '../../logic/money'
 import { formatDay } from '../../logic/time'
 import type { Product } from '../../logic/types'
-import { familyApproves } from '../../logic/votes'
-import { dispatch, productById, selectVoted, selectVotes, useProto, useEnterApp } from '../../store/useProto'
+import { majorityYes, primaryAction } from '../../logic/votes'
+import { dispatch, productById, selectGroup, selectVoted, selectVotes, useProto, useEnterApp } from '../../store/useProto'
 import { lockClockParts } from '../../store/clock'
 import { LAZY_LOAD, SIZES, packshotSrc } from '../shared/images'
 import { RetailerSheet } from '../shared/RetailerSheet'
@@ -28,7 +28,8 @@ const products = look.products as Product[]
  * A1 look hub. Hero 68 % full-bleed (the unlock clip lands on it) under a transparent bar, Sangeet / Wedding as a
  * small pill on the hero. Below, a panel overlapping the hero by 16 dp holds everything he needs to decide without
  * scrolling: jacket, price, arrival, the three jackets inline, Worth it? / Fit / Why chips (details live in sheets),
- * and the vote status. One primary action in the sticky bar: Ask family, then Buy once most of the family said yes.
+ * and the vote status. One primary action in the sticky bar, chosen by primaryAction: Get opinions first if he asks
+ * before he buys, Buy if he decides alone, and Buy for everyone once most of the people asked said yes.
  */
 export function LookHub() {
   const navigate = useNavigate()
@@ -50,7 +51,9 @@ export function LookHub() {
   const pick = heroFor(product, part, s.previewRetired)
   const votes = selectVotes(s)
   const voted = selectVoted(s)
-  const approved = familyApproves(votes)
+  const group = selectGroup(s)
+  // The main action follows how he decides (logic/votes primaryAction, tested).
+  const bar = primaryAction(s.settings.decisionStyle, majorityYes(votes))
 
   // The app opened from a lock moment: keep that moment's time in the status bar.
   const time = lockClockParts(s.point === 'ls0' ? 'ls1' : s.point).time
@@ -107,8 +110,8 @@ export function LookHub() {
 
   const voteLine = s.votesSentAt
     ? votes.closed && voted > 0
-      ? copy.a2Extra.votesIn(voted, votes.total)
-      : copy.a2Extra.waiting(voted, votes.total)
+      ? copy.a2Extra.votesIn(group.chat, voted, votes.total)
+      : copy.a2Extra.waiting(group.chat, voted, votes.total)
     : null
 
   return (
@@ -232,25 +235,23 @@ export function LookHub() {
             </p>
           )}
           <div className="flex gap-2">
-          {approved ? (
-            <>
-              <Button variant="outlined" className="min-w-0 flex-1" onClick={() => navigate('/app/ask')}>
-                {copy.a1Extra.askAgain}
-              </Button>
-              <Button className="min-w-0 flex-[2]" onClick={() => navigate('/app/checkout')}>
-                {copy.a1Extra.buyCta(SIZE, product.price)}
-              </Button>
-            </>
-          ) : (
-            <>
-              <Button variant="outlined" className="min-w-0 flex-1" onClick={() => navigate('/app/checkout')}>
-                {copy.a1.secondary}
-              </Button>
+            {/* The secondary keeps its one-line label (never narrower than its text); the primary takes the rest. */}
+            <Button
+              variant="outlined"
+              className="flex-1 whitespace-nowrap"
+              onClick={() => navigate(bar.secondary === 'buy' ? '/app/checkout' : '/app/ask')}
+            >
+              {bar.secondary === 'buy' ? copy.a1.secondary : bar.secondary === 'ask' ? copy.a1.cta : copy.a1Extra.askAgain}
+            </Button>
+            {bar.primary === 'ask' ? (
               <Button icon="groups" className="min-w-0 flex-[2]" onClick={() => navigate('/app/ask')}>
                 {copy.a1.cta}
               </Button>
-            </>
-          )}
+            ) : (
+              <Button className="min-w-0 flex-[2]" onClick={() => navigate('/app/checkout')}>
+                {copy.a1Extra.buyCta(SIZE, product.price)}
+              </Button>
+            )}
           </div>
         </div>
       </div>

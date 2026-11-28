@@ -18,11 +18,11 @@ export const phoneScreens: ScreenDef[] = [
   { id: 'A1f', path: '/app/look?sheet=fit', name: 'Look hub · Will it fit?' },
   { id: 'A1s', path: '/app/look?sheet=swap', name: 'Look hub · Swap jacket' },
   { id: 'A1n', path: '/app/look?sheet=notme', name: "Look hub · Doesn't look like me" },
-  { id: 'A2', path: '/app/ask', name: 'Ask the family' },
+  { id: 'A2', path: '/app/ask', name: 'Get opinions' },
   { id: 'A3', path: '/app/checkout', name: 'Checkout' },
   { id: 'A4', path: '/app/ordered', name: 'Ordered' },
   { id: 'A5', path: '/app/settings', name: 'Glance AI settings' },
-  { id: 'W1', path: '/v/sanjay', name: 'Family vote page' },
+  { id: 'W1', path: '/v/sanjay', name: 'Vote page' },
 ]
 
 export const pageScreens: ScreenDef[] = [

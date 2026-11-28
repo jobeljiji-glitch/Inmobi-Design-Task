@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { familyApproves, glance2, glance2Variant, nextVoter, shouldShowGlance2, voteSummary } from './votes'
+import { glance2, majorityYes, primaryAction, glance2Variant, nextVoter, shouldShowGlance2, voteSummary } from './votes'
 import { cutoffFor } from './checkout'
 import { event } from './fixtures'
 import type { Vote, VoteChoice } from './types'
@@ -71,7 +71,7 @@ describe('shouldShowGlance2', () => {
 describe('glance2 (LS2 only once the votes are actually in)', () => {
   const LS1 = '2026-11-28T19:42'
   const LS2 = '2026-11-30T18:58'
-  const base = { familySize: 3, now: LS2, cutoff: CUTOFF, purchased: false }
+  const base = { groupSize: 3, now: LS2, cutoff: CUTOFF, purchased: false }
   const yes3 = [v('f1', 'yes'), v('f2', 'yes'), v('f3', 'yes')]
   it('hidden if the question was never sent', () => {
     expect(glance2({ ...base, votes: [] }).show).toBe(false)
@@ -91,10 +91,10 @@ describe('glance2 (LS2 only once the votes are actually in)', () => {
       total: 3,
     })
   })
-  it('1 yes of 3 after the 24 h window: no "Family says yes" (not a majority), family photo only', () => {
+  it('1 yes of 3 after the 24 h window: no "They said yes" (not a majority), family photo only', () => {
     expect(glance2({ ...base, votes: [v('f1', 'yes')], sentAt: LS1 }).show).toBe(false)
   })
-  it('2 of 3 yes after the window: "Family says yes"', () => {
+  it('2 of 3 yes after the window: "They said yes"', () => {
     expect(glance2({ ...base, votes: yes3.slice(0, 2), sentAt: LS1 })).toMatchObject({ show: true, variant: 'yes', yes: 2 })
   })
   it('2 yes + 1 try another: yes (majority of the family)', () => {
@@ -135,13 +135,34 @@ describe('nextVoter', () => {
   })
 })
 
-describe('familyApproves (A1 bottom bar)', () => {
-  const s = (votes: Vote[]) => voteSummary(votes, 3)
-  it('needs a majority of the whole family, not of the votes cast', () => {
-    expect(familyApproves(s([]))).toBe(false)
-    expect(familyApproves(s([v('f1', 'yes')]))).toBe(false)
-    expect(familyApproves(s([v('f1', 'yes'), v('f2', 'yes')]))).toBe(true)
-    expect(familyApproves(s([v('f1', 'yes'), v('f2', 'tryAnother'), v('f3', 'tryAnother')]))).toBe(false)
-    expect(familyApproves(s([v('f1', 'yes'), v('f2', 'yes'), v('f3', 'yes')]))).toBe(true)
+describe('majorityYes (more than half of the people asked)', () => {
+  const s = (votes: Vote[], size = 3) => voteSummary(votes, size)
+  it('needs a majority of the whole group, not of the votes cast', () => {
+    expect(majorityYes(s([]))).toBe(false)
+    expect(majorityYes(s([v('f1', 'yes')]))).toBe(false)
+    expect(majorityYes(s([v('f1', 'yes'), v('f2', 'yes')]))).toBe(true)
+    expect(majorityYes(s([v('f1', 'yes'), v('f2', 'tryAnother'), v('f3', 'tryAnother')]))).toBe(false)
+    expect(majorityYes(s([v('f1', 'yes'), v('f2', 'yes'), v('f3', 'yes')]))).toBe(true)
+  })
+  it('follows the size of the group asked: 2 of 4 is not enough, 3 of 5 is, 2 of 2 is', () => {
+    expect(majorityYes(s([v('w1', 'yes'), v('w2', 'yes')], 4))).toBe(false)
+    expect(majorityYes(s([v('w1', 'yes'), v('w2', 'yes'), v('w3', 'yes')], 4))).toBe(true)
+    expect(majorityYes(s([v('c1', 'yes'), v('c2', 'yes')], 5))).toBe(false)
+    expect(majorityYes(s([v('c1', 'yes'), v('c2', 'yes'), v('c3', 'yes')], 5))).toBe(true)
+    expect(majorityYes(s([v('p1', 'yes')], 2))).toBe(false)
+    expect(majorityYes(s([v('p1', 'yes'), v('p2', 'yes')], 2))).toBe(true)
+  })
+})
+
+describe('primaryAction (A1 bottom bar follows how he decides)', () => {
+  it('asksFirst before a majority yes: Get opinions leads, Buy is secondary', () => {
+    expect(primaryAction('asksFirst', false)).toEqual({ primary: 'ask', secondary: 'buy' })
+  })
+  it('decidesAlone: Buy leads, Get opinions is secondary', () => {
+    expect(primaryAction('decidesAlone', false)).toEqual({ primary: 'buy', secondary: 'ask' })
+  })
+  it('any style after a majority yes: Buy leads, Ask again is secondary', () => {
+    expect(primaryAction('asksFirst', true)).toEqual({ primary: 'buy', secondary: 'askAgain' })
+    expect(primaryAction('decidesAlone', true)).toEqual({ primary: 'buy', secondary: 'askAgain' })
   })
 })

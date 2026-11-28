@@ -4,8 +4,7 @@ import { copy } from '../../data/copy'
 import { nextVoter } from '../../logic/votes'
 import type { VoteChoice } from '../../logic/types'
 import { showFlatLay } from '../../logic/lock'
-import look from '../../data/look.json'
-import { dispatch, productById, selectVoted, useProto, useEnterApp } from '../../store/useProto'
+import { dispatch, productById, selectGroup, selectVoted, useProto, useEnterApp } from '../../store/useProto'
 import { SharedLook } from '../shared/SharedLook'
 
 /**
@@ -33,16 +32,17 @@ function ChromeBar() {
 }
 
 /**
- * W1 · family vote page, public by link: no app, no login. It shows only what A2 promised: the look (or just the
+ * W1 · vote page for whoever he asked, public by link: no app, no login. It shows only what A2 promised: the look (or just the
  * jacket with hide-my-photo on), the question, the jacket's own price, and counts. No surname, no phone numbers,
- * no other prices. Each visit is simulated as the next family member who hasn't voted.
+ * no other prices. Each visit is simulated as the next person asked who hasn't voted.
  */
 export function VotePage() {
   const s = useProto()
   useEnterApp()
   const voted = selectVoted(s)
-  const total = look.family.length
-  const voter = nextVoter(s.votes, look.family)
+  const members = selectGroup(s).members
+  const total = members.length
+  const voter = nextVoter(s.votes, members.map((id) => ({ id })))
   const [thanks, setThanks] = useState(false)
   const parts = copy.a1Extra.swapParts(s.swapChoice)
   const product = productById(s.swapChoice)

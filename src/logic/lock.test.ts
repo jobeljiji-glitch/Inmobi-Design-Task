@@ -95,7 +95,7 @@ describe('LS2 is gated on the family votes', () => {
   const ls2View = (s: ProtoState) => {
     const g = glance2({
       votes: s.votes,
-      familySize: 3,
+      groupSize: 3,
       sentAt: s.votesSentAt,
       now: nowOf(s),
       cutoff: cutoffFor(event.deliverBy),
@@ -112,8 +112,8 @@ describe('LS2 is gated on the family votes', () => {
     })
   }
   const toLs2: Action = { type: 'setPoint', point: 'ls2' }
-  const sent: Action = { type: 'sendToFamily' }
-  const fam: Action = { type: 'simulateFamilyVotes', memberIds: ['f1', 'f2', 'f3'] }
+  const sent: Action = { type: 'sendToGroup' }
+  const fam: Action = { type: 'simulateVotes', memberIds: ['f1', 'f2', 'f3'] }
   it('no stylist card on Mon if he never asked', () => {
     expect(ls2View(run(shown1, toLs2))).toBe('wallpaper')
   })
@@ -123,7 +123,7 @@ describe('LS2 is gated on the family votes', () => {
   it('card once the votes are in (3 of 3)', () => {
     expect(ls2View(run(shown1, sent, fam, toLs2))).toBe('card')
   })
-  it('votes from the vote page count too, but 1 yes of 3 is not "Family says yes"', () => {
+  it('votes from the vote page count too, but 1 yes of 3 is not "They said yes"', () => {
     const one: Action = { type: 'vote', memberId: 'f1', choice: 'yes' }
     const two: Action = { type: 'vote', memberId: 'f2', choice: 'yes' }
     expect(ls2View(run(shown1, sent, one, toLs2))).toBe('wallpaper')

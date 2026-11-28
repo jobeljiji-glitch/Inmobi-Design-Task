@@ -162,7 +162,7 @@ for (const [w, h] of SIZES) {
     await step('A1w → Got it', () => tap('button', 'Got it'))
     await step('A1 → Fit', () => tap('button', /^Fit/))
     await step('A1f → Got it', () => tap('button', 'Got it'))
-    await step('A1 → Ask family', async () => { await tap('button', 'Ask family'); await page.waitForURL(/app\/ask/, { timeout: 4000 }) })
+    await step('A1 → Get opinions', async () => { await tap('button', 'Get opinions'); await page.waitForURL(/app\/ask/, { timeout: 4000 }) })
     await step('A2 → Send to WhatsApp', () => tap('button', 'Send to WhatsApp'))
     await step('A2s → WhatsApp target', () => tap('button', /^WhatsApp$/))
     await step('A2s chat → Send', () => tap('button', /^Send$/))
@@ -201,7 +201,8 @@ for (const [w, h] of SIZES) {
     ['Price changed', 'app/checkout', /1,759/],
     ['Sold out in L', 'app/checkout', /Maroon is sold out in L/],
     ['Delivery cut-off passed', 'app/checkout', /Nothing can reach you before Friday/],
-    ['Family says try another', 'app/look', /another option/i],
+    ['They say try another', 'app/look', /pick another/i],
+    ['Decides alone', 'app/look', /Get opinions\s*Buy in L · ₹1,699/],
     ['Something he owns works', 'app/look', /No need to buy/],
     ['Hide my photo', 'lock/1', null],
     ['Show me less', 'lock/1', null],
@@ -217,8 +218,8 @@ for (const [w, h] of SIZES) {
       await page.getByRole('switch', { name: new RegExp(label) }).click({ timeout: 4000 })
       await page.keyboard.press('Escape')
       await settle(page, 800)
-      if (label === 'Family says try another') {
-        // The try-another votes come back once the family is asked: simulate them, then look at LS2.
+      if (label === 'They say try another') {
+        // The try-another votes come back once the group is asked: simulate them, then look at LS2.
         await page.getByRole('button', { name: 'Open demo controls' }).click({ timeout: 4000 }); await settle(page, 500)
         await page.getByRole('button', { name: 'Simulate votes' }).click({ timeout: 4000 }); await settle(page, 2000)
         await page.keyboard.press('Escape'); await page.goto(base + '#/lock/2'); await settle(page, 900)
@@ -229,7 +230,7 @@ for (const [w, h] of SIZES) {
         await page.getByText(/^Black wool · /).click({ timeout: 4000 }); await settle(page, 400)
         if (await page.getByRole('button', { name: /^Pay ₹1,819/ }).isDisabled()) throw new Error('Pay still disabled after the pick')
       }
-      if (label === 'Family says try another' && !/suggest another jacket/.test(await page.evaluate(() => document.body.textContent)))
+      if (label === 'They say try another' && !/suggest another jacket/.test(await page.evaluate(() => document.body.textContent)))
         throw new Error('LS2 sub-line is not "suggest another jacket"')
       const text = await page.evaluate(() => document.body.innerText)
       res.ok = expect ? expect.test(text) : true

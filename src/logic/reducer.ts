@@ -6,6 +6,8 @@ export type ProtoState = {
   point: ScenarioPoint
   eventId: string
   swapChoice: string
+  /** Who "Get opinions" goes to (look.json askGroups id). */
+  askGroupId: string
   votes: Vote[]
   votesSentAt?: Instant
   purchased: boolean
@@ -34,9 +36,10 @@ export type Action =
   | { type: 'cardShown'; card: string }
   | { type: 'dismiss'; action: Dismissal; card: string }
   | { type: 'undo' }
-  | { type: 'sendToFamily' }
+  | { type: 'setAskGroup'; groupId: string }
+  | { type: 'sendToGroup' }
   | { type: 'vote'; memberId: string; choice: VoteChoice }
-  | { type: 'simulateFamilyVotes'; memberIds: string[] }
+  | { type: 'simulateVotes'; memberIds: string[] }
   | { type: 'purchase'; productId: string; price: number }
   | { type: 'setRemindMe'; value: boolean }
   | { type: 'setSettings'; patch: Partial<Settings> }
@@ -55,12 +58,14 @@ export const initialSettings: Settings = {
   quietHours: true,
   consent: { photo: true, calendar: true, orders: true },
   stoppedEventIds: [],
+  decisionStyle: 'asksFirst',
 }
 
 export const initialState: ProtoState = {
   point: 'ls1',
   eventId: 'rohan-wedding',
   swapChoice: 'j1',
+  askGroupId: 'family',
   votes: [],
   purchased: false,
   remindMe: false,
@@ -111,7 +116,11 @@ export function reducer(s: ProtoState, a: Action): ProtoState {
     }
     case 'undo':
       return s.undo ? { ...s, ...s.undo, undo: undefined } : s
-    case 'sendToFamily':
+    case 'setAskGroup':
+      // Each group answers its own question: a different group starts from no votes.
+      if (a.groupId === s.askGroupId) return s
+      return { ...s, askGroupId: a.groupId, votes: [], votesSentAt: undefined }
+    case 'sendToGroup':
       return { ...s, votesSentAt: now }
     case 'vote':
       // A vote implies the link was sent (W1 opened standalone on another phone).
@@ -120,7 +129,7 @@ export function reducer(s: ProtoState, a: Action): ProtoState {
         votesSentAt: s.votesSentAt ?? now,
         votes: [...s.votes, { memberId: a.memberId, choice: a.choice, at: now }],
       }
-    case 'simulateFamilyVotes': {
+    case 'simulateVotes': {
       const choice: VoteChoice = s.edges.familyTryAnother ? 'tryAnother' : 'yes'
       return {
         ...s,

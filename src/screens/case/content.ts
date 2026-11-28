@@ -10,7 +10,7 @@ const p = Object.fromEntries(look.products.map((x) => [x.id, x.price])) as Recor
 export const PRICE = { j1: formatINR(p.j1), r1: formatINR(look.valueAlternative.price) }
 
 /** `npm test` total at the time of writing (src/logic, Vitest). Update with the suite. */
-export const TEST_COUNT = 131
+export const TEST_COUNT = 136
 
 const base = import.meta.env.BASE_URL
 export const LINKS = {
@@ -36,7 +36,7 @@ export const HOOK: Phone[] = [
   {
     key: 'a1',
     label: 'The look',
-    alt: `Look hub for Rohan's wedding: the render labelled "Preview, not a photo", a tag "New · ${PRICE.j1}" on the jacket, three jacket thumbnails and a More on Myntra tile, chips Worth it?, Fit: L and Why this, and buttons Buy and Ask family.`,
+    alt: `Look hub for Rohan's wedding: the render labelled "Preview, not a photo", a tag "New · ${PRICE.j1}" on the jacket, three jacket thumbnails and a More on Myntra tile, chips Worth it?, Fit: L and Why this, and buttons Buy and Get opinions.`,
   },
   {
     key: 'a4',
@@ -83,7 +83,7 @@ export const FLOW: { icon: IconName; label: string }[] = [
   { icon: 'event', label: 'Wedding in his calendar' },
   { icon: 'wallpaper', label: 'One small card' },
   { icon: 'checkroom', label: 'The look, doubts answered' },
-  { icon: 'how_to_vote', label: 'Family votes by link' },
+  { icon: 'how_to_vote', label: 'Opinions by link' },
   { icon: 'shopping_bag', label: 'Buy in L (UPI)' },
   { icon: 'event_busy', label: 'Card retires' },
 ]
@@ -107,18 +107,18 @@ export const DECISIONS: { title: string; text: string; shots: Phone[] }[] = [
     ],
   },
   {
-    title: 'The family votes by link, and he sees counts only',
-    text: 'Priya and Meera vote on a web page from a WhatsApp link, no app needed. Glance 2 says "Family says yes" only when most of the whole family did; who voted stays inside the app, and there is no price on the lock screen.',
+    title: 'The main action follows how he decides',
+    text: "The main action follows how he decides. Sanjay asks before he buys, so 'Get opinions' leads until most say yes, then Buy does. Anyone can be asked: family, friends, a colleague.",
     shots: [
       {
         key: 'w1',
         label: 'Vote page',
-        alt: `Family vote page on the web: "Sanjay asks: Jacket for the sangeet?", the preview of Sanjay in the jacket labelled Preview, not a photo, "Maroon cotton Nehru jacket · ${PRICE.j1}", buttons Looks good and Try another, "0 of 3 voted" and "No app or login needed".`,
+        alt: `Vote page on the web: "Sanjay asks: Jacket for the sangeet?", the preview of Sanjay in the jacket labelled Preview, not a photo, "Maroon cotton Nehru jacket · ${PRICE.j1}", buttons Looks good and Try another, "0 of 3 voted" and "No app or login needed".`,
       },
       {
         key: 'ls2',
         label: 'Mon 6:58 pm',
-        alt: 'Lock screen, Monday 30 November, 6:58. A small card: "Styled by Glance AI · Sangeet · Sat 5 Dec", "Family says yes", button Buy in L. No names, no price.',
+        alt: 'Lock screen, Monday 30 November, 6:58. A small card: "Styled by Glance AI · Sangeet · Sat 5 Dec", "They said yes", "3 of 3", button Buy in L. No names, no price.',
       },
     ],
   },
@@ -161,7 +161,7 @@ export const FOUR_QUESTIONS: { q: string; a: string }[] = [
   },
   {
     q: 'Taste without sameness?',
-    a: 'It learns from orders he kept, swaps he picks, family votes and "Fewer like this"; one safe pick plus one step further, never a feed.',
+    a: 'It learns from orders he kept, swaps he picks, the votes he gets and "Fewer like this"; one safe pick plus one step further, never a feed.',
   },
 ]
 

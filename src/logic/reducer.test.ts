@@ -23,6 +23,15 @@ describe('reducer', () => {
     expect(nowOf(initialState)).toBe('2026-11-28T19:42')
     expect(nowOf(run({ type: 'setPoint', point: 'ls0' }))).toBe('2026-12-07T08:15')
   })
+  it('asks the family by default; another group starts from no votes, the same group keeps them', () => {
+    expect(initialState.askGroupId).toBe('family')
+    expect(initialState.settings.decisionStyle).toBe('asksFirst')
+    const voted = run({ type: 'sendToGroup' }, { type: 'simulateVotes', memberIds: family })
+    expect(reducer(voted, { type: 'setAskGroup', groupId: 'family' })).toBe(voted)
+    const work = reducer(voted, { type: 'setAskGroup', groupId: 'work' })
+    expect(work).toMatchObject({ askGroupId: 'work', votes: [], votesSentAt: undefined })
+    expect(run({ type: 'setSettings', patch: { decisionStyle: 'decidesAlone' } }).settings.decisionStyle).toBe('decidesAlone')
+  })
   it('swap is undoable', () => {
     const s = run({ type: 'swap', productId: 'j2' })
     expect(s.swapChoice).toBe('j2')
@@ -50,10 +59,10 @@ describe('reducer', () => {
     expect(s.settings).toMatchObject({ showMode: 'off', hidePhoto: true, quietHours: false })
   })
   it('votes: sending stamps the time; simulated votes follow the try-another edge', () => {
-    const yes = run({ type: 'sendToFamily' }, { type: 'simulateFamilyVotes', memberIds: family })
+    const yes = run({ type: 'sendToGroup' }, { type: 'simulateVotes', memberIds: family })
     expect(yes.votesSentAt).toBe('2026-11-28T19:42')
     expect(voteSummary(yes.votes, family.length).verdict).toBe('yes')
-    const no = run({ type: 'setEdge', edge: 'familyTryAnother', value: true }, { type: 'simulateFamilyVotes', memberIds: family })
+    const no = run({ type: 'setEdge', edge: 'familyTryAnother', value: true }, { type: 'simulateVotes', memberIds: family })
     expect(voteSummary(no.votes, family.length).verdict).toBe('tryAnother')
   })
   it('a single vote from the web page counts', () => {
@@ -77,7 +86,7 @@ describe('reducer', () => {
   it('jump to LS2 sets up a full yes vote so the card shows (try-another with that edge on)', () => {
     const at = (st: ProtoState) => ({ ...st, point: 'ls2' as const })
     const show = (st: ProtoState) =>
-      glance2({ votes: st.votes, familySize: 3, sentAt: st.votesSentAt, now: SCENARIO_TIMES.ls2, cutoff: '2026-12-01T23:59', purchased: st.purchased })
+      glance2({ votes: st.votes, groupSize: 3, sentAt: st.votesSentAt, now: SCENARIO_TIMES.ls2, cutoff: '2026-12-01T23:59', purchased: st.purchased })
     const s = at(run({ type: 'purchase', productId: 'j1', price: 1699 }, { type: 'prepareJump', to: 'ls2', memberIds: family }))
     expect(s.purchased).toBe(false)
     expect(show(s)).toMatchObject({ show: true, variant: 'yes', yes: 3 })

@@ -44,8 +44,8 @@ await shot('longpress', null, async (p) => {
 })
 await shot('cricket', null, async (p) => { await p.getByRole('button', { name: 'Glance card 2 of 2' }).click(); await wait(p, 700) })
 await shot('ls2', async (p) => {
-  await d(p, { type: 'sendToFamily' })
-  await d(p, { type: 'simulateFamilyVotes', memberIds: ['m1', 'm2', 'm3'] })
+  await d(p, { type: 'sendToGroup' })
+  await d(p, { type: 'simulateVotes', memberIds: ['m1', 'm2', 'm3'] })
   await p.goto(base + 'lock/2'); await wait(p, 600)
 })
 await shot('ls3', async (p) => {

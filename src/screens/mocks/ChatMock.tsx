@@ -7,6 +7,8 @@ import { copy } from '../../data/copy'
 import { SharedLook } from '../shared/SharedLook'
 
 type Props = {
+  /** The chat's name: the group he chose on A2 ("Family"). */
+  title: string
   time: string
   onClose: () => void
   onSend: () => void
@@ -36,7 +38,7 @@ function LinkCard() {
  * waits in the composer; Send moves it into the thread with sent ticks, then "Back to Glance" returns to A1.
  * Full screen over the app, so it draws its own status bar. Esc closes back to A2.
  */
-export function ChatMock({ time, onClose, onSend, onBack }: Props) {
+export function ChatMock({ title, time, onClose, onSend, onBack }: Props) {
   const reduce = useReducedMotion()
   const [sent, setSent] = useState(false)
   const root = useRef<HTMLDivElement>(null)
@@ -62,7 +64,7 @@ export function ChatMock({ time, onClose, onSend, onBack }: Props) {
       ref={root}
       role="dialog"
       aria-modal="true"
-      aria-label={`${copy.a2Extra.chatTitle} ${copy.a2Extra.simulated}`}
+      aria-label={`${title} ${copy.a2Extra.simulated}`}
       onKeyDown={onKeyDown}
       className={`${host ? 'absolute' : 'fixed'} inset-0 z-40 flex flex-col bg-surface-container-low text-on-surface`}
       initial={{ opacity: 0, x: reduce ? 0 : 24 }}
@@ -78,7 +80,7 @@ export function ChatMock({ time, onClose, onSend, onBack }: Props) {
             <Icon name="groups" size="m" />
           </span>
           <div className="min-w-0">
-            <p className="type-title-m">{copy.a2Extra.chatTitle}</p>
+            <p className="type-title-m">{title}</p>
             <p className="type-label-m text-on-surface-variant">{copy.a2Extra.simulated}</p>
           </div>
         </div>

@@ -6,7 +6,7 @@ import look from '../../data/look.json'
 import { recheck, seenOf, type CheckoutNotice } from '../../logic/checkout'
 import { formatINR } from '../../logic/money'
 import { formatDay, weekdayOf } from '../../logic/time'
-import { dispatch, selectCheckout, useProto, useEnterApp } from '../../store/useProto'
+import { dispatch, selectCheckout, selectGroup, useProto, useEnterApp } from '../../store/useProto'
 import { UpiSheetMock } from '../mocks/UpiSheetMock'
 import { RetailerSheet } from '../shared/RetailerSheet'
 import { LAZY_LOAD, SIZES, packshotSrc } from '../shared/images'
@@ -25,7 +25,7 @@ const noticeText = (n: CheckoutNotice) =>
  * A3 · Checkout. Delivery first (the real cut-off, no countdown), then what changed, the one new piece, what he
  * already owns (not added), the seller as text, the opt-in reminder, total and Pay. Price and stock are checked
  * again on Pay: if anything moved since he looked, he sees the new total before any payment step.
- * Sold out never swaps for him: the family voted on the maroon, so he picks another (or asks again); Pay waits.
+ * Sold out never swaps for him: the people he asked voted on the maroon, so he picks another (or asks again); Pay waits.
  */
 export function Checkout() {
   const navigate = useNavigate()
@@ -119,7 +119,7 @@ export function Checkout() {
                       />
                     ))}
                   </div>
-                  <p className="type-label-m px-4 font-normal text-on-surface-variant">{x.soldoutVoted(x.colourOf(soldOut.from.id))}</p>
+                  <p className="type-label-m px-4 font-normal text-on-surface-variant">{x.soldoutVoted(selectGroup(s).chat, x.colourOf(soldOut.from.id))}</p>
                   <div className="px-1 pb-1">
                     <Button variant="text" size="s" icon="groups" onClick={() => navigate('/app/ask')}>
                       {x.soldoutAskAgain}

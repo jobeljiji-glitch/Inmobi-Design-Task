@@ -11,7 +11,15 @@ export type ShowMode = 'moments' | 'less' | 'off'
 
 export type Consent = { photo: boolean; calendar: boolean; orders: boolean }
 
+/** How he usually decides (in a real product: whether he asked someone before most past purchases). */
+export type DecisionStyle = 'asksFirst' | 'decidesAlone'
+
+/** Who "Get opinions" goes to: a recent chat or group. Member ids only; names never reach the lock screen. */
+export type AskGroup = { id: string; label: string; chat: string; members: string[] }
+
 export type Settings = {
+  /** Picks the A1 primary action (logic/votes primaryAction). */
+  decisionStyle: DecisionStyle
   showMode: ShowMode
   hidePhoto: boolean
   /** Quiet hours 22:00–08:00 on/off. */

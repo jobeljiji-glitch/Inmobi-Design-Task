@@ -271,7 +271,7 @@ export function CaseStudy() {
             <Qr />
             <div>
               <p className="type-body-m max-w-[56ch]">
-                The 90-second path: card → look → ask family → vote → buy → ordered. On a laptop a reviewer panel sits beside the
+                The 90-second path: card → look → get opinions → vote → buy → ordered. On a laptop a reviewer panel sits beside the
                 phone; on a phone, open it from the tab on the right edge.
               </p>
               <p className="type-body-m mt-1 break-all text-on-surface-variant">{LINKS.prototypeAbs}</p>

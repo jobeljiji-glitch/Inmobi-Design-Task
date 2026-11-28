@@ -18,11 +18,21 @@ import { LockShortcuts } from './LockShortcuts'
 import { LongPressMenu } from './LongPressMenu'
 import { UnlockTransition } from './UnlockTransition'
 
-type CardCopy = { eyebrow: string; headline: string; sub: string; cta: string; dismiss: string; to: string; hero: boolean }
+type CardCopy = {
+  eyebrow: string
+  headline: string
+  sub: string
+  cta: string
+  dismiss: string
+  to: string
+  hero: boolean
+  /** LS2: the count is shown, not only described. */
+  showSub?: boolean
+}
 
 type Glance2 = ReturnType<typeof selectGlance2>
 
-/** LS2 shows counts only, never names: "3 of 3", or the try-another variant whose CTA opens the swap sheet. */
+/** LS2 shows counts only, never names or the group: "They said yes · 3 of 3", or "They'd pick another" (opens the swap strip). */
 const ls2Card = (g: Glance2): CardCopy =>
   g.variant === 'tryAnother'
     ? {
@@ -33,8 +43,9 @@ const ls2Card = (g: Glance2): CardCopy =>
         dismiss: copy.ls1.dismiss,
         to: '/app/look?sheet=swap',
         hero: false,
+        showSub: true,
       }
-    : { ...copy.ls2, sub: copy.lockExtra.ls2Sub(g.yes, g.total), dismiss: copy.ls1.dismiss, to: '/app/checkout', hero: false }
+    : { ...copy.ls2, sub: copy.lockExtra.ls2Sub(g.yes, g.total), dismiss: copy.ls1.dismiss, to: '/app/checkout', hero: false, showSub: true }
 
 const cardFor = (p: Exclude<ScenarioPoint, 'ls0'>, g: Glance2): CardCopy =>
   p === 'ls1'
@@ -150,6 +161,7 @@ function Lock({ point }: { point: ScenarioPoint }) {
               eyebrow={card.eyebrow}
               headline={card.headline}
               sub={card.sub}
+              showSub={card.showSub}
               primary={{ label: card.cta, onClick: () => startUnlock(card.to, card.hero) }}
               dismiss={{ label: card.dismiss, onClick: () => onDismiss('notNow') }}
               onMore={openMenu}

@@ -17,8 +17,9 @@ export const copy = {
   },
   ls2: {
     eyebrow: 'SANGEET · SAT 5 DEC',
-    headline: 'Family says yes',
-    sub: '3 of 3 · arrives Wed if you order today',
+    /** Step 14: neutral (anyone can be asked), counts only. Supersedes §8 "Family says yes" (docs/decisions.md). */
+    headline: 'They said yes',
+    sub: '3 of 3',
     cta: 'Buy in L',
   },
   ls3: {
@@ -61,11 +62,11 @@ export const copy = {
       sub: '38 overs · chase on',
       cta: 'Open scorecard',
     },
-    /** LS2 sub with the live count: ls2Sub(3, 3) is §8 ls2.sub verbatim. Counts only, never names. */
-    ls2Sub: (n: number, total: number) => `${n} of ${total} · arrives Wed if you order today`,
-    /** LS2 when the family voted "Try another" (edge). The CTA opens the swap sheet. */
+    /** LS2 sub with the live count, shown on the card. Counts only, never names or the group (step 14). */
+    ls2Sub: (n: number, total: number) => `${n} of ${total}`,
+    /** LS2 when most of the people asked voted "Try another" (edge). The CTA opens the swap strip. */
     ls2Another: {
-      headline: 'Family suggests another option',
+      headline: "They'd pick another",
       cta: 'See options',
     },
     /** Step 13: the try-another sub-line is counts only and never pushes a purchase. */
@@ -86,7 +87,8 @@ export const copy = {
       wedding: 'Same jacket over your white shirt for the morning ceremony. One buy, two looks.',
     },
     row: { worth: 'Worth it? · ₹1,699', fit: 'Fit · L, from orders you kept' },
-    cta: 'Ask family',
+    /** Step 14: "Get opinions" (anyone can be asked; the user wants a verdict back). Supersedes §8 "Ask family". */
+    cta: 'Get opinions',
     secondary: 'Buy',
     preview: 'Preview, not a photo',
     ownedAlt: 'You already own a navy Nehru jacket that works with your cream kurta. No need to buy.',
@@ -170,7 +172,7 @@ export const copy = {
     cta: 'Choose',
   },
   a2: {
-    title: 'Ask the family',
+    title: 'Get opinions',
     question: "Jacket for Rohan's wedding?",
     answers: ['Looks good', 'Try another'],
     to: 'Family (WhatsApp)',
@@ -195,14 +197,19 @@ export const copy = {
     shareTitle: 'Share · (simulated)',
     targets: ['WhatsApp', 'Messages', 'Email', 'Copy link'],
     notInDemo: 'Not in this demo',
-    chatTitle: 'Family',
+    /** Step 14: recipients row + "Change" sheet (single choice). Group labels and chat titles come from look.json askGroups. */
+    change: 'Change',
+    changeAria: (group: string) => `Change who you ask. Now: ${group}`,
+    groupsTitle: 'Ask who?',
+    groupSub: (n: number) => `${n} people`,
+    contactsSub: (n: number) => `${n} contacts (simulated)`,
     simulated: '(simulated)',
     send: 'Send',
     sent: 'Sent',
     back: 'Back to Glance',
     /** A1 status row after sending. */
-    waiting: (n: number, total: number) => `Waiting for votes · ${n} of ${total}`,
-    votesIn: (n: number, total: number) => `Votes in · ${n} of ${total}`,
+    waiting: (group: string, n: number, total: number) => `Waiting for ${group} · ${n} of ${total}`,
+    votesIn: (group: string, n: number, total: number) => `${group} voted · ${n} of ${total}`,
   },
   w1Extra: {
     /** w1Count(2, 3) is §8 w1.count verbatim. */
@@ -260,8 +267,8 @@ export const copy = {
     soldoutOption: (id: string, price: number, day: string) =>
       `${copy.a1Extra.swapParts(id).desc} · ${formatINR(price)} · arrives ${day}`,
     soldoutChoose: 'Choose another jacket',
-    soldoutAskAgain: 'Ask family again',
-    soldoutVoted: (colour: string) => `Your family voted on the ${colour.toLowerCase()}.`,
+    soldoutAskAgain: 'Ask again',
+    soldoutVoted: (group: string, colour: string) => `${group} voted on the ${colour.toLowerCase()}.`,
     /** Pay while nothing is chosen (disabled). */
     ctaDisabled: 'Pay via UPI',
     /** Shown when the pre-pay re-check finds something moved. */

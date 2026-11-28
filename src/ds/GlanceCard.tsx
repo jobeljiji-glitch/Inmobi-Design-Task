@@ -13,6 +13,8 @@ type Props = {
   headline: string
   /** Supporting line: the card's accessible description (the notification layout has no room for it). */
   sub: string
+  /** Show the supporting line under the headline (LS2: the vote count stays readable). Default: description only. */
+  showSub?: boolean
   primary: Action
   /** "Not now": swipe the card sideways, or the focusable action for keyboard / screen-reader users. */
   dismiss: Action
@@ -44,7 +46,7 @@ const sentence = (s: string) => s.toLowerCase().replace(/\b[a-z]/g, (c) => c.toU
  * Heights are content-driven, so 200 % text grows the card instead of clipping it.
  */
 export function GlanceCard(props: Props) {
-  const { eyebrow, headline, sub, primary, dismiss, onMore, className = '' } = props
+  const { eyebrow, headline, sub, showSub = false, primary, dismiss, onMore, className = '' } = props
   guard(props)
   const subId = useId()
   const reduce = useReducedMotion()
@@ -115,7 +117,7 @@ export function GlanceCard(props: Props) {
           {primary.label}
         </Button>
       </div>
-      <p id={subId} className="sr-only">
+      <p id={subId} className={showSub ? 'type-card-meta -mt-1 pb-1 tabular-nums text-lock-text-muted' : 'sr-only'}>
         {sub}
       </p>
       {/* Keyboard / screen-reader equivalents of swipe and long-press; shown when focused. */}

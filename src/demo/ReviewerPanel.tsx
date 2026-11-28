@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import look from '../data/look.json'
 import { Button, Icon, Switch } from '../ds'
 import type { EdgeFlags } from '../logic/types'
-import { dispatch, productById, selectVoted, useProto } from '../store/useProto'
+import { dispatch, productById, selectGroup, selectVoted, useProto } from '../store/useProto'
 import { pageScreens, phoneScreens, type ScreenDef } from './screens'
 
 /** Reviewer-only labels (outside the product, not product copy). */
@@ -11,11 +10,12 @@ const edgeLabels: Record<keyof EdgeFlags, { label: string; sub: string }> = {
   priceChanged: { label: 'Price changed', sub: 'Checkout: ₹1,699 → ₹1,759' },
   soldOut: { label: 'Sold out in L', sub: 'Checkout: maroon gone, he picks another' },
   cutOffPassed: { label: 'Delivery cut-off passed', sub: 'Nothing arrives before Friday' },
-  familyTryAnother: { label: 'Family says try another', sub: 'Simulated votes come back "Try another"' },
+  familyTryAnother: { label: 'They say try another', sub: 'Simulated votes come back "Try another"' },
   ownedWorks: { label: 'Something he owns works', sub: 'Look hub: "No need to buy" banner' },
 }
 
-const FAMILY_IDS = look.family.map((f) => f.id)
+/** The members of the group he asks on A2 (family by default). */
+const askedIds = () => selectGroup(useProto.getState()).members
 
 const setupLabel: Record<NonNullable<ScreenDef['setup']>, string> = {
   ls2: '(sets up votes)',
@@ -24,7 +24,7 @@ const setupLabel: Record<NonNullable<ScreenDef['setup']>, string> = {
 
 /** LS2 / LS3 are gated (votes; order + reminder): set that up before the jump, so it never lands on an empty lock. */
 const prepare = (setup: ScreenDef['setup']) => {
-  if (setup === 'ls2') dispatch({ type: 'prepareJump', to: 'ls2', memberIds: FAMILY_IDS })
+  if (setup === 'ls2') dispatch({ type: 'prepareJump', to: 'ls2', memberIds: askedIds() })
   if (setup === 'ls3') {
     const s = useProto.getState()
     dispatch({ type: 'prepareJump', to: 'ls3', productId: s.swapChoice, price: productById(s.swapChoice).price })
@@ -32,12 +32,12 @@ const prepare = (setup: ScreenDef['setup']) => {
 }
 
 /**
- * "Simulate votes": 0 → 2 of 3 → 3 of 3 over 1.5 s (respects the try-another edge), then a link to LS2.
+ * "Simulate votes" from the group he asks: 0 → most → all over 1.5 s (respects the try-another edge), then a link to LS2.
  * Reviewer-only demo control; the timers never appear in product UI.
  */
-function FamilyVotes({ onNavigate }: { onNavigate?: () => void }) {
+function SimulatedVotes({ onNavigate }: { onNavigate?: () => void }) {
   const voted = useProto(selectVoted)
-  const total = FAMILY_IDS.length
+  const total = useProto(selectGroup).members.length
   const [running, setRunning] = useState(false)
   const timers = useRef<number[]>([])
   useEffect(() => () => timers.current.forEach((t) => window.clearTimeout(t)), [])
@@ -45,11 +45,12 @@ function FamilyVotes({ onNavigate }: { onNavigate?: () => void }) {
   const simulate = () => {
     timers.current.forEach((t) => window.clearTimeout(t))
     setRunning(true)
-    dispatch({ type: 'simulateFamilyVotes', memberIds: [] })
+    const ids = askedIds()
+    dispatch({ type: 'simulateVotes', memberIds: [] })
     timers.current = [
-      window.setTimeout(() => dispatch({ type: 'simulateFamilyVotes', memberIds: FAMILY_IDS.slice(0, 2) }), 750),
+      window.setTimeout(() => dispatch({ type: 'simulateVotes', memberIds: ids.slice(0, Math.floor(ids.length / 2) + 1) }), 750),
       window.setTimeout(() => {
-        dispatch({ type: 'simulateFamilyVotes', memberIds: FAMILY_IDS })
+        dispatch({ type: 'simulateVotes', memberIds: ids })
         setRunning(false)
       }, 1500),
     ]
@@ -143,6 +144,12 @@ export function ReviewerPanel({ inFrame = false, onNavigate, hideTitle = false }
           />
         ))}
         <Switch
+          label="Decides alone (no asking first)"
+          sub="Look hub leads with Buy; Get opinions is secondary"
+          checked={settings.decisionStyle === 'decidesAlone'}
+          onChange={(value) => dispatch({ type: 'setSettings', patch: { decisionStyle: value ? 'decidesAlone' : 'asksFirst' } })}
+        />
+        <Switch
           label="Hide my photo"
           sub="Lock screen, A2 and the vote page show the jacket only"
           checked={settings.hidePhoto}
@@ -156,8 +163,8 @@ export function ReviewerPanel({ inFrame = false, onNavigate, hideTitle = false }
         />
       </div>
 
-      <h2 className="type-title-m mt-8">Family votes</h2>
-      <FamilyVotes onNavigate={onNavigate} />
+      <h2 className="type-title-m mt-8">Votes</h2>
+      <SimulatedVotes onNavigate={onNavigate} />
 
       <h2 className="type-title-m mt-8">Jump to a screen</h2>
       <ul className="mt-2 flex flex-col gap-2">

@@ -1,5 +1,5 @@
 import { toMinutes } from './time'
-import type { Instant, Vote } from './types'
+import type { DecisionStyle, Instant, Vote } from './types'
 
 export const VOTE_WINDOW_HOURS = 24
 
@@ -19,7 +19,7 @@ export type VoteSummary = {
  */
 export function voteSummary(
   votes: Vote[],
-  familySize: number,
+  groupSize: number,
   opts: { now?: Instant; sentAt?: Instant } = {},
 ): VoteSummary {
   const latest = new Map<string, Vote>()
@@ -27,7 +27,7 @@ export function voteSummary(
   const all = [...latest.values()]
   const yes = all.filter((v) => v.choice === 'yes').length
   const tryAnother = all.length - yes
-  const pending = Math.max(0, familySize - all.length)
+  const pending = Math.max(0, groupSize - all.length)
   const expired =
     !!opts.now && !!opts.sentAt && toMinutes(opts.now) - toMinutes(opts.sentAt) >= VOTE_WINDOW_HOURS * 60
   const closed = pending === 0 || expired
@@ -38,7 +38,7 @@ export function voteSummary(
     else if (tryAnother > yes) verdict = 'tryAnother'
     else verdict = 'split'
   }
-  return { yes, tryAnother, pending, total: familySize, closed, verdict }
+  return { yes, tryAnother, pending, total: groupSize, closed, verdict }
 }
 
 /** Glance 2 only if votes are in AND before the cut-off AND not yet bought. */
@@ -49,9 +49,9 @@ export function shouldShowGlance2(summary: VoteSummary, now: Instant, cutoff: In
 
 /**
  * Which LS2 card the votes honestly support, if any:
- * - "Family says yes" only with a majority of the whole family (2 of 3, 3 of 3), never 1 of 3.
- * - "Family suggests another option" (CTA opens the swap sheet) if most of the votes cast said try another.
- * - otherwise null: no Glance 2, the family photo stays.
+ * - "They said yes" only with a majority of the whole group asked (2 of 3, 3 of 3), never 1 of 3.
+ * - "They'd pick another" (CTA opens the swap strip) if most of the votes cast said try another.
+ * - otherwise null: no Glance 2, his wallpaper stays.
  */
 export const glance2Variant = (s: VoteSummary): 'yes' | 'tryAnother' | null => {
   if (!s.closed) return null
@@ -71,19 +71,19 @@ export type Glance2 = {
 }
 
 /**
- * LS2 ("Family says yes" / "Family suggests another option") from the raw state. Never shown before the
+ * LS2 ("They said yes" / "They'd pick another") from the raw state. Never shown before the
  * question was sent or before any vote is in, after the cut-off (real or the reviewer edge), or once bought.
  */
 export function glance2(input: {
   votes: Vote[]
-  familySize: number
+  groupSize: number
   sentAt?: Instant
   now: Instant
   cutoff: Instant
   purchased: boolean
   cutOffPassed?: boolean
 }): Glance2 {
-  const summary = voteSummary(input.votes, input.familySize, { now: input.now, sentAt: input.sentAt })
+  const summary = voteSummary(input.votes, input.groupSize, { now: input.now, sentAt: input.sentAt })
   const variant = glance2Variant(summary)
   const show =
     !!input.sentAt &&
@@ -104,7 +104,20 @@ export const nextVoter = (votes: Vote[], family: { id: string }[]): string | nul
   family.find((f) => !votes.some((v) => v.memberId === f.id))?.id ?? null
 
 /**
- * A1's bottom bar flips from "Ask family" to "Buy in L · ₹…" once a majority of the whole family said yes
- * (2 of 3 is enough, even while the third vote is pending). Counts only.
+ * Most of the people asked said yes: more than half of the whole group (2 of 3, 3 of 4, 3 of 5), even while
+ * votes are pending. Counts only.
  */
-export const familyApproves = (s: VoteSummary): boolean => s.yes > s.total / 2
+export const majorityYes = (s: VoteSummary): boolean => s.yes > s.total / 2
+
+export type PrimaryAction = { primary: 'ask' | 'buy'; secondary: 'buy' | 'ask' | 'askAgain' }
+
+/**
+ * A1's bottom bar follows how he decides:
+ * - asksFirst, before a majority yes: primary "Get opinions", secondary "Buy".
+ * - decidesAlone: primary "Buy in L · ₹…", secondary "Get opinions".
+ * - any style, after a majority yes: primary "Buy in L · ₹…", secondary "Ask again".
+ */
+export function primaryAction(style: DecisionStyle, majority: boolean): PrimaryAction {
+  if (majority) return { primary: 'buy', secondary: 'askAgain' }
+  return style === 'decidesAlone' ? { primary: 'buy', secondary: 'ask' } : { primary: 'ask', secondary: 'buy' }
+}

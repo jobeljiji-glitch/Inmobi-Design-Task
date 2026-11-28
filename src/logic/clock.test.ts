@@ -15,8 +15,8 @@ const checkoutAt = (s: ProtoState) =>
 const happyPath: Action[] = [
   { type: 'setPoint', point: 'ls1' },
   { type: 'enterApp' },
-  { type: 'sendToFamily' },
-  { type: 'simulateFamilyVotes', memberIds: ['f1', 'f2', 'f3'] },
+  { type: 'sendToGroup' },
+  { type: 'simulateVotes', memberIds: ['f1', 'f2', 'f3'] },
   { type: 'setPoint', point: 'ls2' },
   { type: 'enterApp' },
 ]
@@ -38,7 +38,7 @@ describe('scenario clock (11f)', () => {
   it('appPoint: before an order, LS3 / LS0 go back to the last pre-cut-off moment; after it, the point stays', () => {
     expect(appPoint(run({ type: 'setPoint', point: 'ls3' }))).toBe('ls1')
     expect(appPoint(run({ type: 'setPoint', point: 'ls0' }))).toBe('ls1')
-    expect(appPoint(run({ type: 'sendToFamily' }, { type: 'setPoint', point: 'ls3' }))).toBe('ls2')
+    expect(appPoint(run({ type: 'sendToGroup' }, { type: 'setPoint', point: 'ls3' }))).toBe('ls2')
     expect(appPoint(run({ type: 'setPoint', point: 'ls2' }))).toBe('ls2')
     const bought = run({ type: 'purchase', productId: 'j1', price: 1699 }, { type: 'setPoint', point: 'ls3' })
     expect(appPoint(bought)).toBe('ls3')

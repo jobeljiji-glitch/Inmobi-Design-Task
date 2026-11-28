@@ -134,7 +134,7 @@ describe('checkout copy (BUILD_KIT §8 verbatim for j1)', () => {
     expect(x.priceChanged(1699, CHANGED_PRICE)).toBe(copy.a3.priceChanged)
     expect(x.soldout('Maroon', 'L')).toBe(copy.a3.soldout)
     expect(x.soldoutOption('j3', 1819, formatDay(j3.arrives))).toBe('Black wool · ₹1,819 · arrives Thu 3 Dec')
-    expect(x.soldoutVoted(x.colourOf('j1'))).toBe('Your family voted on the maroon.')
+    expect(x.soldoutVoted('Family', x.colourOf('j1'))).toBe('Family voted on the maroon.')
     expect(x.soldoutOption('j2', 1899, formatDay(j2.arrives))).toBe('Mustard print · ₹1,899 · arrives Wed 2 Dec')
     expect(copy.a4Extra.delivery(formatDay(r.arrives!))).toBe(copy.a4.delivery)
   })
