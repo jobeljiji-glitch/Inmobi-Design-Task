@@ -270,6 +270,29 @@ export const copy = {
     lateTitle: 'Too late to order for Friday',
     packshotAlt: (name: string) => `Product photo: ${name}.`,
   },
+  /**
+   * Not in BUILD_KIT §8: step 13 commerce model (docs/decisions.md). Glance styles, the retailer sells: Myntra is the
+   * merchant of record, his Myntra account is linked once on the first order, and every path can hand off to the
+   * Myntra app. Text names only, no logos.
+   */
+  retailer: {
+    account: 'Ordering from your Myntra account',
+    accountSub: 'Home, Pune · linked on your first order',
+    change: 'Change',
+    changeAria: 'Change Myntra account or delivery address',
+    handoffLink: 'Prefer the Myntra app? Continue there',
+    handoffTitle: 'Continue in the Myntra app',
+    handoffLead: (name: string, size: string) =>
+      `We'll put the ${name} in ${size} into your Myntra cart. You pay there.`,
+    handoffNote: 'Same price and delivery date. Glance only passes on the item and size.',
+    stay: 'Stay here',
+    moreTile: 'More on Myntra',
+    moreTitle: 'More on Myntra',
+    moreLead: (size: string, day: string) => `Opens Myntra filtered to Nehru jackets · ${size} · arrives by ${day}`,
+    moreNote: 'Three picks for this moment, on purpose. There is no search inside Glance.',
+    cancel: 'Cancel',
+    open: 'Open Myntra (simulated)',
+  },
   upi: {
     title: 'Pay with UPI (simulated)',
     amount: (price: number) => `Paying ${formatINR(price)} to Myntra`,

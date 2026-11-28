@@ -12,6 +12,7 @@ import { familyApproves } from '../../logic/votes'
 import { dispatch, productById, selectVoted, selectVotes, useProto, useEnterApp } from '../../store/useProto'
 import { lockClockParts } from '../../store/clock'
 import { LAZY_LOAD, SIZES, packshotSrc } from '../shared/images'
+import { RetailerSheet } from '../shared/RetailerSheet'
 import { LookHero } from './look/LookHero'
 import { FitSheet, NotMeSheet, WhySheet, WorthSheet } from './look/sheets'
 import { useSheet } from './look/useSheet'
@@ -40,6 +41,7 @@ export function LookHub() {
   const [snack, setSnack] = useState<Snack>(null)
   const [shimmer, setShimmer] = useState(false)
   const [solid, setSolid] = useState(false)
+  const [more, setMore] = useState(false)
   const scroller = useRef<HTMLDivElement>(null)
   const hero = useRef<HTMLDivElement>(null)
   const header = useRef<HTMLDivElement>(null)
@@ -147,8 +149,10 @@ export function LookHub() {
             <p className="type-price shrink-0 text-on-surface">{formatINR(product.price)}</p>
           </div>
 
-          {/* Three jackets inline (was the swap sheet): 56 dp thumbnails, the chosen one ringed. */}
-          <div ref={strip} role="radiogroup" aria-label={copy.a1Extra.swapLabel} className="mt-3 flex gap-3">
+          {/* Three jackets inline (a deliberate cap: one default + two swaps), the chosen one ringed, then a hand-off
+              tile to the retailer for anything else. No search inside Glance. */}
+          <div className="mt-3 grid grid-cols-4 gap-3">
+          <div ref={strip} role="radiogroup" aria-label={copy.a1Extra.swapLabel} className="col-span-3 grid grid-cols-3 gap-3">
             {products.map((p) => {
               const on = p.id === s.swapChoice
               return (
@@ -170,7 +174,7 @@ export function LookHub() {
                       strip.current?.querySelector<HTMLElement>('[aria-checked=true]')?.focus(),
                     )
                   }}
-                  className={`relative h-thumb-m w-thumb-m shrink-0 rounded-m p-[2px] transition-shadow duration-short focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                  className={`relative aspect-square w-full rounded-m p-[2px] transition-shadow duration-short focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
                     on ? 'ring-2 ring-accent' : 'ring-1 ring-outline-variant'
                   }`}
                 >
@@ -191,11 +195,24 @@ export function LookHub() {
                 </button>
               )
             })}
-            <p className="type-label-m min-w-0 flex-1 self-center font-normal text-on-surface-variant">
-              <span className="block font-medium text-on-surface">{copy.a1Extra.swapParts(product.id).label}</span>
-              {copy.a1Extra.swapParts(product.id).desc}
-            </p>
           </div>
+            <button
+              type="button"
+              onClick={() => {
+                setSnack(null)
+                setMore(true)
+              }}
+              className="flex aspect-square w-full flex-col items-center justify-center gap-1 rounded-m px-1 text-center text-on-surface-variant ring-1 ring-outline-variant focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              <Icon name="open_in_new" size="s" />
+              <span className="type-label-m font-normal">{copy.retailer.moreTile}</span>
+            </button>
+          </div>
+          <p className="type-label-m mt-1 font-normal text-on-surface-variant">
+            <span className="font-medium text-on-surface">{copy.a1Extra.swapParts(product.id).label}</span>
+            {' · '}
+            {copy.a1Extra.swapParts(product.id).desc}
+          </p>
 
           {/* Details live in sheets (progressive disclosure). */}
           <div className="-mx-1 mt-1 flex flex-wrap gap-x-2">
@@ -274,6 +291,18 @@ export function LookHub() {
         />
       </div>
 
+      <RetailerSheet
+        open={more}
+        onClose={() => setMore(false)}
+        title={copy.retailer.moreTitle}
+        lead={copy.retailer.moreLead(SIZE, formatDay(look.event.deliverBy))}
+        note={copy.retailer.moreNote}
+        cancelLabel={copy.retailer.cancel}
+        onOpen={() => {
+          setMore(false)
+          setSnack({ message: copy.a2Extra.notInDemo })
+        }}
+      />
       <WorthSheet open={sheet === 'worth'} onClose={close} product={product} />
       <FitSheet open={sheet === 'fit'} onClose={close} onNotMe={() => replace('notme')} />
       <WhySheet open={sheet === 'why'} onClose={close} part={part} />

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
-import { Button, Icon, RadioRow, Switch, TopAppBar } from '../../ds'
+import { Button, Icon, RadioRow, Snackbar, Switch, TopAppBar } from '../../ds'
 import { copy } from '../../data/copy'
 import look from '../../data/look.json'
 import { recheck, seenOf, type CheckoutNotice } from '../../logic/checkout'
@@ -8,9 +8,11 @@ import { formatINR } from '../../logic/money'
 import { formatDay, weekdayOf } from '../../logic/time'
 import { dispatch, selectCheckout, useProto, useEnterApp } from '../../store/useProto'
 import { UpiSheetMock } from '../mocks/UpiSheetMock'
+import { RetailerSheet } from '../shared/RetailerSheet'
 import { LAZY_LOAD, SIZES, packshotSrc } from '../shared/images'
 
 const x = copy.a3Extra
+const rt = copy.retailer
 
 const noticeText = (n: CheckoutNotice) =>
   n.key === 'a3.price-changed'
@@ -33,6 +35,9 @@ export function Checkout() {
   const [seen, setSeen] = useState(() => seenOf(r))
   const [rechecked, setRechecked] = useState(false)
   const [upi, setUpi] = useState(false)
+  const [handoff, setHandoff] = useState(false)
+  /** "Not in this demo" for the simulated account change and the Myntra hand-off. No timer: the next action clears it. */
+  const [snack, setSnack] = useState(false)
 
   if (s.purchased) return <Navigate to="/app/ordered" replace />
 
@@ -43,6 +48,7 @@ export function Checkout() {
   }
 
   const onPay = () => {
+    setSnack(false)
     const fresh = selectCheckout(useProto.getState())
     const check = recheck(seen, fresh)
     if (check.ok) {
@@ -163,7 +169,19 @@ export function Checkout() {
                 <Icon name="check_circle" size="m" fill className="shrink-0 text-success" />
               </p>
 
-              {/* 6 · Opt-in reminder, off by default. */}
+              {/* 6 · Where it ships from: his Myntra account, linked once on the first order (Myntra sells). */}
+              <div className="flex min-h-row items-center gap-2 border-b border-outline-variant pl-4 pr-1">
+                <Icon name="home" size="m" className="shrink-0 text-on-surface-variant" />
+                <p className="min-w-0 flex-1 py-2">
+                  <span className="type-body-m block text-on-surface">{rt.account}</span>
+                  <span className="type-label-m block font-normal text-on-surface-variant">{rt.accountSub}</span>
+                </p>
+                <Button variant="text" size="s" aria-label={rt.changeAria} onClick={() => setSnack(true)}>
+                  {rt.change}
+                </Button>
+              </div>
+
+              {/* 7 · Opt-in reminder, off by default. */}
               <Switch
                 label={copy.a3.remind}
                 checked={s.remindMe}
@@ -171,7 +189,7 @@ export function Checkout() {
                 className="min-h-row border-b border-outline-variant px-4"
               />
 
-              {/* 7 · Seller, as text (no logos). */}
+              {/* 8 · Seller, as text (no logos). */}
               <p className="type-label-m flex items-center gap-1 px-4 pt-3 font-normal text-on-surface-variant">
                 <Icon name="storefront" size="s" className="shrink-0" />
                 {copy.a3.seller} · {x.sellerNote}
@@ -182,6 +200,7 @@ export function Checkout() {
 
       {r.status !== 'late' && (
         <div className="sticky bottom-0 bg-surface px-4 pb-2 pt-2 shadow-bar">
+          <Snackbar open={snack} message={copy.a2Extra.notInDemo} className="pb-2" />
           {priced && (
             <p className="type-body-m mb-2 flex gap-2 border-l-2 border-accent pl-3 text-on-surface" aria-live="polite">
               <Icon name="sell" size="m" className="shrink-0 text-accent" />
@@ -199,7 +218,34 @@ export function Checkout() {
               {r.canPay ? x.cta(r.total) : x.ctaDisabled}
             </Button>
           </div>
+          {/* Quiet fallback: the same item and size, finished in the Myntra app. */}
+          {r.item && (
+            <div className="flex justify-center">
+              <button
+                type="button"
+                onClick={() => setHandoff(true)}
+                className="type-label-m min-h-touch px-2 font-normal text-on-surface-variant underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+              >
+                {rt.handoffLink}
+              </button>
+            </div>
+          )}
         </div>
+      )}
+
+      {r.item && (
+        <RetailerSheet
+          open={handoff}
+          onClose={() => setHandoff(false)}
+          title={rt.handoffTitle}
+          lead={rt.handoffLead(x.itemName(r.item.product.id), r.item.size)}
+          note={rt.handoffNote}
+          cancelLabel={rt.stay}
+          onOpen={() => {
+            setHandoff(false)
+            setSnack(true)
+          }}
+        />
       )}
 
       <UpiSheetMock open={upi} amount={r.total} onClose={() => setUpi(false)} onPaid={onPaid} />
