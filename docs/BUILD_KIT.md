@@ -52,7 +52,7 @@ Anything in `[brackets]` is something you fill in.
 11 Retire          day after the event: card removed, family photo is the only thing left
 ```
 
-**Edge states to prototype** (reachable from the reviewer menu): price changed · sold out in L (swapped) · cut-off passed (wear what you own) · family said "Try another" · hide-my-photo mode.
+**Edge states to prototype** (reachable from the reviewer menu): price changed · sold out in L (he picks a replacement) · cut-off passed (wear what you own) · family said "Try another" · hide-my-photo mode.
 
 ---
 
@@ -345,7 +345,7 @@ The palette takes its warmth from the sangeet image (marigold and dusk). Every t
 | a1.cta | Ask family |
 | a1.secondary | Buy |
 | a1.preview | Preview, not a photo |
-| a1.owned-alt (edge) | You already own a navy blazer that works with your kurta. No need to buy. See how to wear it → |
+| a1.owned-alt (edge) | You already own a navy Nehru jacket that works with your cream kurta. No need to buy. See how to wear it → |
 | a1.alt.sangeet | Preview: you in a woven Nehru jacket over your cream kurta at an evening sangeet. |
 | a1.alt.wedding | Preview: you in the same jacket over a white shirt at a morning wedding. |
 
@@ -418,7 +418,7 @@ The palette takes its warmth from the sangeet image (marigold and dusk). Every t
 | a3.total | Total ₹1,699 |
 | a3.cta | Pay ₹1,699 via UPI |
 | a3.price-changed (edge) | Price updated from ₹1,699 to ₹1,759 since this morning. |
-| a3.soldout (edge) | Swapped: the original is sold out in L. This is the closest match at ₹1,819. |
+| a3.soldout (edge) | Maroon is sold out in L. Pick one: Black wool · ₹1,819 · arrives Thu 3 Dec, or Mustard print · ₹1,899 · arrives Wed 2 Dec. "Your family voted on the maroon." · Ask family again. Pay stays disabled until he picks; never auto-swap. |
 | a3.late (edge) | Nothing can reach you before Friday now. Here's how to wear what you own → |
 | a4.title | Ordered |
 | a4.delivery | Arrives Wed 2 Dec |
@@ -460,7 +460,7 @@ The palette takes its warmth from the sangeet image (marigold and dusk). Every t
   "owned": [
     { "id": "o1", "name": "Cream cotton kurta + white pyjama", "usedIn": ["sangeet"] },
     { "id": "o2", "name": "White formal shirt + beige trousers", "usedIn": ["wedding"] },
-    { "id": "o3", "name": "Navy blazer (2019)", "usedIn": [], "note": "used for the 'don't buy' edge state" }
+    { "id": "o3", "name": "Navy Nehru jacket (2023)", "usedIn": [], "note": "used for the 'don't buy' edge state" }
   ],
   "products": [
     { "id": "j1", "role": "usual", "label": "Usual", "name": "Men Pure Cotton Nehru Jacket", "brand": "Fabindia", "store": "Myntra",
@@ -616,7 +616,7 @@ Acceptance: the vote page works standalone at /v/sanjay on a phone; the vote cou
 Read sections 2 (steps 8–11), 3 (LS2, A3, A3u, A4, LS3, LS0), 8.
 - LS2 per copy; "Buy in L" → UnlockTransition → /app/checkout.
 - Checkout: delivery banner first (tonal success), item row (packshot, name, size, brand, price), owned row ("Yours, not added", with a ✓ icon), seller line, reminder checkbox (unchecked by default), total, filled "Pay ₹1,699 via UPI".
-- Edge toggles: price changed (shows a3.price-changed above the total, with the new total), sold out (a3.soldout, swaps to j3), cut-off passed (disables purchase and shows a3.late linking to the owned-items look).
+- Edge toggles: price changed (shows a3.price-changed above the total, with the new total), sold out (a3.soldout: he chooses black wool or mustard; no auto-swap), cut-off passed (disables purchase and shows a3.late linking to the owned-items look).
 - Pay → UpiSheetMock (3 neutral UPI app rows) → 1s processing → /app/ordered.
 - Ordered: check animation, a4.* copy, Sunday look card (image 06), Done → LS3 if the reminder is ticked, else LS0.
 Acceptance: the whole happy path in section 3 runs without dead ends; Back works on every app screen.
