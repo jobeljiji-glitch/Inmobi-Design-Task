@@ -129,6 +129,13 @@ export function LookHub() {
 
         {/* The panel overlaps the hero by 16 dp. */}
         <section aria-label={copy.a3Extra.itemName(product.id)} className="relative z-10 -mt-4 shrink-0 rounded-t-sheet bg-surface px-4 pb-2 pt-4">
+          {/* "Something he owns works": the honest answer goes first, above the jacket (no need to buy). */}
+          {s.edges.ownedWorks && (
+            <p className="type-body-m mb-3 flex gap-2 rounded-m bg-surface-container px-3 py-2 text-on-surface">
+              <Icon name="checkroom" size="m" className="shrink-0 text-accent" />
+              {copy.a1.ownedAlt}
+            </p>
+          )}
           <div className="flex items-start gap-3">
             <div className="min-w-0 flex-1">
               <h2 className="type-title-m text-on-surface">{copy.a3Extra.itemName(product.id)}</h2>
@@ -197,12 +204,6 @@ export function LookHub() {
             <Chip label={copy.a1Extra.chips.why} chevron onClick={() => openSheet('why')} />
           </div>
 
-          {s.edges.ownedWorks && (
-            <p className="type-label-m mt-2 flex gap-1 font-normal text-on-surface-variant">
-              <Icon name="checkroom" size="s" className="shrink-0 text-accent" />
-              {copy.a1.ownedAlt}
-            </p>
-          )}
         </section>
 
         {/* Sticky action bar: one primary. After asking, the vote status rides on it, always in view (QA B5). */}

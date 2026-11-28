@@ -3,19 +3,33 @@ import { Link, useNavigate } from 'react-router-dom'
 import look from '../data/look.json'
 import { Button, Icon, Switch } from '../ds'
 import type { EdgeFlags } from '../logic/types'
-import { dispatch, selectVoted, useProto } from '../store/useProto'
-import { pageScreens, phoneScreens } from './screens'
+import { dispatch, productById, selectVoted, useProto } from '../store/useProto'
+import { pageScreens, phoneScreens, type ScreenDef } from './screens'
 
 /** Reviewer-only labels (outside the product, not product copy). */
 const edgeLabels: Record<keyof EdgeFlags, { label: string; sub: string }> = {
   priceChanged: { label: 'Price changed', sub: 'Checkout: ₹1,699 → ₹1,759' },
-  soldOut: { label: 'Sold out in L', sub: 'Checkout swaps to the closest match' },
+  soldOut: { label: 'Sold out in L', sub: 'Checkout: maroon gone, he picks another' },
   cutOffPassed: { label: 'Delivery cut-off passed', sub: 'Nothing arrives before Friday' },
   familyTryAnother: { label: 'Family says try another', sub: 'Simulated votes come back "Try another"' },
   ownedWorks: { label: 'Something he owns works', sub: 'Look hub: "No need to buy" banner' },
 }
 
 const FAMILY_IDS = look.family.map((f) => f.id)
+
+const setupLabel: Record<NonNullable<ScreenDef['setup']>, string> = {
+  ls2: '(sets up votes)',
+  ls3: '(sets up order + reminder)',
+}
+
+/** LS2 / LS3 are gated (votes; order + reminder): set that up before the jump, so it never lands on an empty lock. */
+const prepare = (setup: ScreenDef['setup']) => {
+  if (setup === 'ls2') dispatch({ type: 'prepareJump', to: 'ls2', memberIds: FAMILY_IDS })
+  if (setup === 'ls3') {
+    const s = useProto.getState()
+    dispatch({ type: 'prepareJump', to: 'ls3', productId: s.swapChoice, price: productById(s.swapChoice).price })
+  }
+}
 
 /**
  * "Simulate votes": 0 → 2 of 3 → 3 of 3 over 1.5 s (respects the try-another edge), then a link to LS2.
@@ -151,11 +165,17 @@ export function ReviewerPanel({ inFrame = false, onNavigate, hideTitle = false }
           <li key={s.path}>
             <Link
               to={s.path}
-              onClick={onNavigate}
+              onClick={() => {
+                prepare(s.setup)
+                onNavigate?.()
+              }}
               className="flex min-h-touch items-center gap-3 rounded-m bg-surface-container px-4 py-2 hover:bg-surface-container-high"
             >
               <span className="type-label-m w-10 shrink-0 text-primary">{s.id}</span>
-              <span className="type-body-m flex-1">{s.name}</span>
+              <span className="type-body-m flex-1">
+                {s.name}
+                {s.setup && <span className="text-on-surface-variant"> {setupLabel[s.setup]}</span>}
+              </span>
               {!inFrame && <code className="type-label-m shrink-0 text-on-surface-variant">#{s.path}</code>}
             </Link>
           </li>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { checkout, closestInBand, cutoffFor, ownedFor, recheck, seenOf, type CheckoutState } from './checkout'
+import { alternativesInBand, checkout, closestInBand, cutoffFor, ownedFor, recheck, seenOf, type CheckoutState } from './checkout'
 import { CHANGED_PRICE, SCENARIO_TIMES } from './scenario'
 import { event, j1, j2, j3, owned, products } from './fixtures'
 import { formatDay, weekdayOf } from './time'
@@ -30,19 +30,30 @@ describe('checkout', () => {
   it('price "changed" to the same price shows no notice', () => {
     expect(checkout(base, { priceChangedTo: 1699 }).notices).toEqual([])
   })
-  it('sold out in L: swaps to the closest in-band product', () => {
+  it('sold out in L: never swaps for him; nothing in the cart, Pay disabled, options closest first', () => {
     const r = checkout(base, { soldOut: true })
+    expect(r).toMatchObject({ status: 'soldOut', canPay: false, total: 0 })
+    expect(r.item).toBeUndefined()
+    expect(r.notices).toEqual([{ key: 'a3.soldout', from: j1, options: [j3, j2] }])
+  })
+  it('sold out, he picks black wool: payable at ₹1,819, arrives Thu 3 Dec; the notice stays', () => {
+    const r = checkout({ ...base, product: j3, original: j1 }, { soldOut: true })
+    expect(r).toMatchObject({ status: 'ready', canPay: true, total: 1819, arrives: '2026-12-03' })
     expect(r.item?.product.id).toBe('j3')
-    expect(r.total).toBe(1819)
-    expect(r.notices).toEqual([{ key: 'a3.soldout', from: j1, to: j3 }])
-    expect(r.arrives).toBe(j3.arrives)
+    expect(r.notices[0]).toMatchObject({ key: 'a3.soldout', from: j1 })
+  })
+  it('sold out, he picks mustard print: ₹1,899, arrives Wed 2 Dec', () => {
+    const r = checkout({ ...base, product: j2, original: j1 }, { soldOut: true })
+    expect(r).toMatchObject({ status: 'ready', canPay: true, total: 1899, arrives: '2026-12-02' })
   })
   it('sold out is also detected from stock data', () => {
-    const r = checkout({ ...base, product: { ...j1, inStock: ['M', 'XL'] } })
+    const gone = { ...j1, inStock: ['M', 'XL'] }
+    const r = checkout({ ...base, product: gone })
+    expect(r.status).toBe('soldOut')
     expect(r.notices[0].key).toBe('a3.soldout')
   })
-  it('sold out and price changed together', () => {
-    const r = checkout(base, { soldOut: true, priceChangedTo: 1879 })
+  it('sold out, picked, and price changed together', () => {
+    const r = checkout({ ...base, product: j3, original: j1 }, { soldOut: true, priceChangedTo: 1879 })
     expect(r.notices.map((n) => n.key)).toEqual(['a3.soldout', 'a3.price-changed'])
     expect(r.total).toBe(1879)
   })
@@ -68,6 +79,10 @@ describe('closestInBand', () => {
     expect(closestInBand(j1, [{ ...j3, inStock: ['M'] }, j2], 'L')?.id).toBe('j2')
     expect(closestInBand(j1, [{ ...j3, price: 9999 }], 'L')).toBeUndefined()
   })
+  it('alternativesInBand lists every option, closest first', () => {
+    expect(alternativesInBand(j1, products, 'L').map((p) => p.id)).toEqual(['j3', 'j2'])
+    expect(alternativesInBand(j1, [j1], 'L')).toEqual([])
+  })
 })
 
 describe('owned items are never in the cart', () => {
@@ -89,8 +104,8 @@ describe('recheck before Pay', () => {
   it('price moved since he looked: blocked, he sees the new total first', () => {
     expect(recheck(seenOf(ready), checkout(base, { priceChangedTo: CHANGED_PRICE }))).toEqual({ ok: false, reason: 'changed' })
   })
-  it('sold out since he looked: blocked (swapped piece)', () => {
-    expect(recheck(seenOf(ready), checkout(base, { soldOut: true }))).toEqual({ ok: false, reason: 'changed' })
+  it('sold out since he looked: blocked until he picks another', () => {
+    expect(recheck(seenOf(ready), checkout(base, { soldOut: true }))).toEqual({ ok: false, reason: 'unavailable' })
   })
   it('the new state, once seen, can be paid', () => {
     const changed = checkout(base, { priceChangedTo: CHANGED_PRICE })
@@ -117,11 +132,14 @@ describe('checkout copy (BUILD_KIT §8 verbatim for j1)', () => {
     expect(x.total(1699)).toBe(copy.a3.total)
     expect(x.cta(1699)).toBe(copy.a3.cta)
     expect(x.priceChanged(1699, CHANGED_PRICE)).toBe(copy.a3.priceChanged)
-    expect(x.soldout('L', 1819)).toBe(copy.a3.soldout)
+    expect(x.soldout('Maroon', 'L')).toBe(copy.a3.soldout)
+    expect(x.soldoutOption('j3', 1819, formatDay(j3.arrives))).toBe('Black wool · ₹1,819 · arrives Thu 3 Dec')
+    expect(x.soldoutVoted(x.colourOf('j1'))).toBe('Your family voted on the maroon.')
+    expect(x.soldoutOption('j2', 1899, formatDay(j2.arrives))).toBe('Mustard print · ₹1,899 · arrives Wed 2 Dec')
     expect(copy.a4Extra.delivery(formatDay(r.arrives!))).toBe(copy.a4.delivery)
   })
-  it('the sold-out swap still arrives before Friday travel', () => {
-    const r = checkout(base, { soldOut: true })
+  it('both sold-out options still arrive before Friday travel', () => {
+    const r = checkout({ ...base, product: j3, original: j1 }, { soldOut: true })
     expect(copy.a3Extra.delivery(formatDay(r.arrives!), weekdayOf(event.travelDate))).toBe(
       'Arrives Thu 3 Dec · before you leave on Fri',
     )

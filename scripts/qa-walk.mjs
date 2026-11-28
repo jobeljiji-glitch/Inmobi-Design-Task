@@ -199,7 +199,7 @@ for (const [w, h] of SIZES) {
   // 4 · Edge toggles through the reviewer panel (Demo pill on the phone).
   const EDGES = [
     ['Price changed', 'app/checkout', /1,759/],
-    ['Sold out in L', 'app/checkout', /closest match/],
+    ['Sold out in L', 'app/checkout', /Maroon is sold out in L/],
     ['Delivery cut-off passed', 'app/checkout', /Nothing can reach you before Friday/],
     ['Family says try another', 'app/look', /another option/i],
     ['Something he owns works', 'app/look', /No need to buy/],
@@ -223,6 +223,14 @@ for (const [w, h] of SIZES) {
         await page.getByRole('button', { name: 'Simulate votes' }).click({ timeout: 4000 }); await settle(page, 2000)
         await page.keyboard.press('Escape'); await page.goto(base + '#/lock/2'); await settle(page, 900)
       }
+      if (label === 'Sold out in L') {
+        // Never swapped for him: Pay waits until he picks another jacket.
+        if (!(await page.getByRole('button', { name: /^Pay / }).isDisabled())) throw new Error('Pay enabled before a pick')
+        await page.getByText(/^Black wool · /).click({ timeout: 4000 }); await settle(page, 400)
+        if (await page.getByRole('button', { name: /^Pay ₹1,819/ }).isDisabled()) throw new Error('Pay still disabled after the pick')
+      }
+      if (label === 'Family says try another' && !/suggest another jacket/.test(await page.evaluate(() => document.body.textContent)))
+        throw new Error('LS2 sub-line is not "suggest another jacket"')
       const text = await page.evaluate(() => document.body.innerText)
       res.ok = expect ? expect.test(text) : true
       if (label === 'Hide my photo') res.ok = !(await page.locator('img[src*="sangeet"], img[src*="wedding"]').count()) && (await page.locator('img[src*="flatlay"]').count()) > 0

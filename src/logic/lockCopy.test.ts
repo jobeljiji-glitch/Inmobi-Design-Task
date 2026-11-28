@@ -16,6 +16,8 @@ const lockStrings: string[] = [
   ...Object.values(copy.lockExtra.ls2Another),
   copy.lockExtra.ls2Sub(3, 3),
   copy.lockExtra.ls2Sub(2, 3),
+  copy.lockExtra.ls2AnotherSub(2, 3),
+  copy.lockExtra.ls2AnotherSub(3, 3),
   copy.lockExtra.hint,
   copy.lockExtra.moreOptions,
   ...Object.values(copy.lockExtra.shortcuts),

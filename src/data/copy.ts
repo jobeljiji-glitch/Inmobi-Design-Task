@@ -68,6 +68,8 @@ export const copy = {
       headline: 'Family suggests another option',
       cta: 'See options',
     },
+    /** Step 13: the try-another sub-line is counts only and never pushes a purchase. */
+    ls2AnotherSub: (n: number, total: number) => `${n} of ${total} suggest another jacket`,
     alt: {
       family: 'Your wallpaper: family walking on a beach at sunset.',
       flatlay: 'The maroon cotton Nehru jacket over a cream kurta.',
@@ -87,8 +89,7 @@ export const copy = {
     cta: 'Ask family',
     secondary: 'Buy',
     preview: 'Preview, not a photo',
-    ownedAlt:
-      'You already own a navy blazer that works with your kurta. No need to buy. See how to wear it →',
+    ownedAlt: 'You already own a navy Nehru jacket that works with your cream kurta. No need to buy.',
     alt: {
       sangeet: 'Preview: you in a woven Nehru jacket over your cream kurta at an evening sangeet.',
       wedding: 'Preview: you in the same jacket over a white shirt at a morning wedding.',
@@ -223,7 +224,7 @@ export const copy = {
     total: 'Total ₹1,699',
     cta: 'Pay ₹1,699 via UPI',
     priceChanged: 'Price updated from ₹1,699 to ₹1,759 since this morning.',
-    soldout: 'Swapped: the original is sold out in L. This is the closest match at ₹1,819.',
+    soldout: 'Maroon is sold out in L',
     late: "Nothing can reach you before Friday now. Here's how to wear what you own →",
   },
   /**
@@ -252,8 +253,17 @@ export const copy = {
       `${copy.a3Extra.ownedTitle}: ${ids.map((id) => (copy.a3Extra.owned[id] ?? id).split(' · ')[0].toLowerCase()).join(', ')}`,
     priceChanged: (from: number, to: number) =>
       `Price updated from ${formatINR(from)} to ${formatINR(to)} since this morning.`,
-    soldout: (size: string, price: number) =>
-      `Swapped: the original is sold out in ${size}. This is the closest match at ${formatINR(price)}.`,
+    /** Step 13: sold out never swaps for him. soldout('Maroon', 'L') is a3.soldout. */
+    soldout: (colour: string, size: string) => `${colour} is sold out in ${size}`,
+    /** First word of the swap description: "Maroon cotton" → "Maroon". */
+    colourOf: (id: string) => copy.a1Extra.swapParts(id).desc.split(' ')[0],
+    soldoutOption: (id: string, price: number, day: string) =>
+      `${copy.a1Extra.swapParts(id).desc} · ${formatINR(price)} · arrives ${day}`,
+    soldoutChoose: 'Choose another jacket',
+    soldoutAskAgain: 'Ask family again',
+    soldoutVoted: (colour: string) => `Your family voted on the ${colour.toLowerCase()}.`,
+    /** Pay while nothing is chosen (disabled). */
+    ctaDisabled: 'Pay via UPI',
     /** Shown when the pre-pay re-check finds something moved. */
     recheck: 'We checked again just now. Review the new total, then pay.',
     sellerNote: 'Returns and delivery handled by the seller.',

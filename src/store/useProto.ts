@@ -83,6 +83,10 @@ export const selectVoted = (s: ProtoState) => new Set(s.votes.map((v) => v.membe
 /** The "price changed" edge raises the chosen piece by the same ₹60 as the copy (₹1,699 → ₹1,759). */
 const PRICE_BUMP = CHANGED_PRICE - products[0].price
 
+/**
+ * The "sold out in L" edge is about the piece the family voted on: the maroon (j1). Checkout then offers the
+ * other jackets for him to choose; it never swaps for him.
+ */
 export const selectCheckout = (s: ProtoState) =>
   checkout(
     {
@@ -90,12 +94,12 @@ export const selectCheckout = (s: ProtoState) =>
       size: look.user.size,
       ownedInLook: ownedFor(look.owned as OwnedItem[], 'sangeet'),
       catalog: products,
+      original: products[0],
       now: nowOf({ ...s, point: appPoint(s) }),
       cutoff: CUTOFF,
     },
     {
-      priceChangedTo:
-        s.edges.priceChanged && !s.edges.soldOut ? productById(s.swapChoice).price + PRICE_BUMP : undefined,
+      priceChangedTo: s.edges.priceChanged ? productById(s.swapChoice).price + PRICE_BUMP : undefined,
       soldOut: s.edges.soldOut,
       cutOffPassed: s.edges.cutOffPassed,
     },

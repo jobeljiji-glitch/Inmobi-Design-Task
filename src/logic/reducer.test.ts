@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { initialState, nowOf, reducer, type Action, type ProtoState } from './reducer'
 import { canShowCard } from './caps'
-import { voteSummary } from './votes'
+import { glance2, voteSummary } from './votes'
 import { family } from './fixtures'
+import { lockView } from './lock'
+import { SCENARIO_TIMES } from './scenario'
 
 const run = (...actions: Action[]): ProtoState => actions.reduce(reducer, initialState)
 
@@ -71,6 +73,24 @@ describe('reducer', () => {
   it('one order per event: a second purchase is ignored', () => {
     const s = run({ type: 'purchase', productId: 'j1', price: 1699 })
     expect(reducer(s, { type: 'purchase', productId: 'j3', price: 1819 })).toBe(s)
+  })
+  it('jump to LS2 sets up a full yes vote so the card shows (try-another with that edge on)', () => {
+    const at = (st: ProtoState) => ({ ...st, point: 'ls2' as const })
+    const show = (st: ProtoState) =>
+      glance2({ votes: st.votes, familySize: 3, sentAt: st.votesSentAt, now: SCENARIO_TIMES.ls2, cutoff: '2026-12-01T23:59', purchased: st.purchased })
+    const s = at(run({ type: 'purchase', productId: 'j1', price: 1699 }, { type: 'prepareJump', to: 'ls2', memberIds: family }))
+    expect(s.purchased).toBe(false)
+    expect(show(s)).toMatchObject({ show: true, variant: 'yes', yes: 3 })
+    expect(lockView({ point: 'ls2', history: s.cardHistory, now: SCENARIO_TIMES.ls2, settings: s.settings, eventId: s.eventId, glance2Show: show(s).show })).toBe('card')
+    const t = run({ type: 'setEdge', edge: 'familyTryAnother', value: true }, { type: 'prepareJump', to: 'ls2', memberIds: family })
+    expect(show(t)).toMatchObject({ show: true, variant: 'tryAnother', tryAnother: 3 })
+  })
+  it('jump to LS3 sets up the order and the reminder so the card shows', () => {
+    const s = run({ type: 'prepareJump', to: 'ls3', productId: 'j1', price: 1699 })
+    expect(s).toMatchObject({ purchased: true, purchasedId: 'j1', purchasedPrice: 1699, remindMe: true })
+    expect(lockView({ point: 'ls3', history: [], now: SCENARIO_TIMES.ls3, settings: s.settings, eventId: s.eventId, reminderOn: s.purchased && s.remindMe })).toBe('card')
+    const bought = run({ type: 'purchase', productId: 'j3', price: 1819 }, { type: 'prepareJump', to: 'ls3', productId: 'j1', price: 1699 })
+    expect(bought).toMatchObject({ purchasedId: 'j3', remindMe: true })
   })
   it('undo with nothing to undo is a no-op', () => {
     expect(reducer(initialState, { type: 'undo' })).toBe(initialState)

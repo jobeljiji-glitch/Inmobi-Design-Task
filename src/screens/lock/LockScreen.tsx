@@ -28,7 +28,7 @@ const ls2Card = (g: Glance2): CardCopy =>
     ? {
         ...copy.ls2,
         headline: copy.lockExtra.ls2Another.headline,
-        sub: copy.lockExtra.ls2Sub(g.tryAnother, g.total),
+        sub: copy.lockExtra.ls2AnotherSub(g.tryAnother, g.total),
         cta: copy.lockExtra.ls2Another.cta,
         dismiss: copy.ls1.dismiss,
         to: '/app/look?sheet=swap',
@@ -277,7 +277,7 @@ function Lock({ point }: { point: ScenarioPoint }) {
                 >
                   <LockDeck cards={cards} index={page} onIndex={setPage} />
                   {!s.lockHintSeen && page === 0 && card && (
-                    <p className="type-caption -mt-1 text-center text-lock-text-muted">{copy.lockExtra.hint}</p>
+                    <p className={`type-caption ${cards.length > 1 ? '-mt-1' : 'mt-1'} text-center text-lock-text-muted`}>{copy.lockExtra.hint}</p>
                   )}
                 </motion.div>
               )}

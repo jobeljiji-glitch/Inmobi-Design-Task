@@ -44,6 +44,9 @@ export type Action =
   | { type: 'setEdge'; edge: keyof EdgeFlags; value: boolean }
   | { type: 'retirePreview' }
   | { type: 'lockHintSeen' }
+  /** Reviewer jump list: set up what LS2 / LS3 are gated on, so the jump never lands on an empty lock screen. */
+  | { type: 'prepareJump'; to: 'ls2'; memberIds: string[] }
+  | { type: 'prepareJump'; to: 'ls3'; productId: string; price: number }
   | { type: 'reset' }
 
 export const initialSettings: Settings = {
@@ -141,6 +144,25 @@ export function reducer(s: ProtoState, a: Action): ProtoState {
       return { ...s, previewRetired: true }
     case 'lockHintSeen':
       return s.lockHintSeen ? s : { ...s, lockHintSeen: true }
+    case 'prepareJump': {
+      if (a.to === 'ls2') {
+        // Everyone voted (yes, or "try another" with that edge on), asked on Saturday; not bought yet.
+        const choice: VoteChoice = s.edges.familyTryAnother ? 'tryAnother' : 'yes'
+        const sentAt = s.votesSentAt ?? SCENARIO_TIMES.ls1
+        return {
+          ...s,
+          votesSentAt: sentAt,
+          votes: a.memberIds.map((memberId) => ({ memberId, choice, at: sentAt })),
+          purchased: false,
+          purchasedId: undefined,
+          purchasedPrice: undefined,
+        }
+      }
+      // LS3: bought, with "Remind me what to wear" on.
+      return s.purchased
+        ? { ...s, remindMe: true }
+        : { ...s, purchased: true, purchasedId: a.productId, purchasedPrice: a.price, remindMe: true, undo: undefined }
+    }
     case 'reset':
       return initialState
   }
